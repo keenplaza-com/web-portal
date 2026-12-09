@@ -29,14 +29,14 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 const cssVar = (name: string, value: string | number) => ({ [name]: value }) as CSSProperties
 
 const FEATURES: { icon: IconName; title: string; text: string; size?: 'big' | 'wide' }[] = [
-  { icon: 'globe', title: 'Your own online store', text: 'A storefront on your subdomain or your own domain, with your colours, your home page and your catalog: products, variants, brands, categories, specifications.', size: 'big' },
+  { icon: 'globe', title: 'Your own online store', text: 'A storefront at yourstore.shop.keenplaza.com with your colours, your home page and your catalog: products, variants, brands, categories, specifications.', size: 'big' },
   { icon: 'percent', title: 'Pricing that sells', text: 'Offers on products or whole categories, coupon codes, GST on every bill, free delivery above an amount you set. Every total is computed server-side.' },
   { icon: 'box', title: 'Stock you can trust', text: 'Per-warehouse ledger, checkout holds that expire on their own, low-stock alerts, transfers.' },
   { icon: 'card', title: 'Cash or online', text: 'Cash on delivery and online payment through your own Razorpay account. Turn either off per store.' },
   { icon: 'truck', title: 'Delivery, tracked', text: 'Ship with your courier and record each step: shipped, out for delivery, delivered. Customers follow the same timeline. Courier booking from the admin is coming soon.', size: 'wide' },
   { icon: 'undo', title: 'Returns and refunds', text: 'Customers request a return within 7 days; you accept or decline. Online orders refund automatically.' },
   { icon: 'tools', title: 'Services · coming soon', text: 'Bookings, slots and professionals in the same cart: buy the AC, book the installation. Not available yet.' },
-  { icon: 'shield', title: 'Email and password login', text: 'You and your customers sign in with email and a password. A WhatsApp code login is coming soon.' }
+  { icon: 'shield', title: 'Email and password login', text: 'You and your customers sign in with email and a password; you can also continue with Google. A WhatsApp code login is coming soon.' }
 ]
 
 const STORE_TYPES = ['Kirana & grocery', 'Fashion', 'Electronics', 'Home & kitchen', 'Beauty', 'Furniture', 'Pharmacy', 'Books & stationery', 'Sports']
@@ -59,14 +59,15 @@ const ORDER = ['Awaiting payment', 'Paid · ₹31,099 online', 'Confirmed', 'Pac
 
 const FAQ = [
   { q: 'Do I need my own Razorpay account?', a: 'Yes for online payments: you connect your keys in Settings → Payments and money settles straight to you. Cash on delivery works without it.' },
-  { q: 'Can I use my own domain?', a: 'Yes. Add it under Online store → Domains, point a CNAME at your KeenPlaza subdomain, and verify.' },
+  { q: 'Can I use my own domain?', a: 'Not yet. Every store runs at yourstore.shop.keenplaza.com with its own https address; your own domain is coming soon.' },
   { q: 'How do customers log in?', a: 'With email and a password. Login with a one-time code on WhatsApp is coming soon.' },
+  { q: 'How do I log in to my store admin?', a: 'At admin.keenplaza.com with your email and password, or Continue with Google.' },
   { q: 'What does it cost to start?', a: 'Nothing during early access. Paid plans are announced before billing launches.' }
 ]
 
 // One plan until billing exists: nothing enforces tiers, so selling them would promise gates that aren't there.
-const EARLY_ACCESS = ['Your storefront on a KeenPlaza subdomain or your own domain', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST on every bill', 'Staff logins with roles', 'Returns within 7 days, refunds for online orders']
-const COMING_SOON = ['Services and bookings', 'Marketplace listings', 'WhatsApp code login', 'Courier booking from the admin']
+const EARLY_ACCESS = ['Your storefront at yourstore.shop.keenplaza.com', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST on every bill', 'Staff logins with roles', 'Returns within 7 days, refunds for online orders']
+const COMING_SOON = ['Your own domain', 'Services and bookings', 'Marketplace listings', 'WhatsApp code login', 'Courier booking from the admin']
 
 // Adds .is-in to every .reveal once it scrolls into view (all at once under reduced motion).
 function useReveal() {
