@@ -1,6 +1,35 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap");
 @import "tailwindcss";
 @import "@keenvector/kvcl/theme.css";
 
+/* The redesign prototype is its own app; its class names must not reach this build. */
+@source not "../design-prototype";
+
 
 body { margin: 0; font-family: var(--font-sans); background: var(--color-page); color: var(--color-fg); }
+
+/* Redesign 2026-12-19 (design-prototype/): Anek Latin, narrow headings and figures, the console kit's
+   light grounds. Bricolage stays loaded only for the KeenPlaza wordmark (never restyled). */
+html[data-kv-brand] {
+  --kv-font: "Anek Latin", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--kv-font);
+  --kv-button-radius: 8px;
+  /* flat violet buttons: no brand gradient or glow */
+  --kv-gradient-from: var(--kv-brand) !important;
+  --kv-gradient-via: var(--kv-brand) !important;
+  --kv-gradient-to: var(--kv-brand) !important;
+  --kv-brand-shadow: none !important;
+}
+html[data-kv-brand][data-kv-mode="light"] {
+  --kv-page: #edeef1;
+  --kv-surface: #ffffff;
+  --kv-surface-2: #f3f4f6;
+  --kv-fg: #000000;
+  --kv-fg-muted: #2e3138;
+  --kv-fg-subtle: #676c77;
+  --kv-line: #dadde3;
+  --kv-line-strong: #c5c9d1;
+}
+body { font-size: 16px; }
+.kp-heading { font-stretch: 88%; font-weight: 650; letter-spacing: -0.01em; }
+.kp-figure { font-stretch: 75%; font-weight: 600; font-variant-numeric: tabular-nums; }
