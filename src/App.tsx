@@ -1,491 +1,238 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent } from 'react'
-import { useMutation } from '@tanstack/react-query'
-import { Button, ColorModeToggle, Icon, LogoMark, TextArea, TextField, Wordmark } from '@keenvector/kvcl'
-import type { ApiError, IconName } from '@keenvector/kvcl'
-import { leads, leadsOnline } from './api'
-import './site.css'
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
+import { Button, ColorModeToggle, Icon, LogoMark, Wordmark } from '@keenvector/kvcl'
+import { leadsOnline } from './api'
+import { WHATSAPP_URL } from './Contact'
+import { FeaturesPage, HomePage, PricingPage, UseCasesPage } from './pages'
 
-// KeenPlaza's marketing site (ADR 0016): one page — what KeenPlaza is, what a store gets, early access, and a
-// contact form that creates a lead the platform team works in the super admin portal. Copy comes
-// from keenplaza-claude/README.md (owner decision 2026-09-17). Public, no login, no tenant.
-// Motion is CSS + IntersectionObserver only; everything settles to its final state under
-// prefers-reduced-motion.
-// Every claim here must hold today: anything NOT_IN_V1.md lists as missing or unproven is either
-// absent or says "coming soon" (services, marketplace, WhatsApp login, a named courier).
+// KeenPlaza's marketing site (ADR 0016), redesigned 2026-12-19 from design-prototype/: home, features,
+// use cases and pricing (owner decision on docs/01_Platform/architecture/redesign-port-gap-analysis.md).
+// Public, no login, no tenant; the only call is the lead form. Paths are real (/features …): nginx
+// (plaza-chart) and vercel.json send every path to index.html.
 
-const ADMIN_URL = import.meta.env.VITE_ADMIN_URL ?? 'http://localhost:5173'
-// The prototype's `.container`: centred, 1320px, 24px gutters.
-const CONTAINER = 'mx-auto w-full max-w-[1320px] px-6'
-// Who a visitor reaches without the lead form: an E.164 number, e.g. +917285082801.
-const CONTACT_PHONE = (import.meta.env.VITE_CONTACT_PHONE as string | undefined) ?? ''
-const WHATSAPP_URL = CONTACT_PHONE
-  ? `https://wa.me/${CONTACT_PHONE.replace(/\D/g, '')}?text=${encodeURIComponent("Hi KeenPlaza, I'd like to open my store online.")}`
-  : ''
-const prettyPhone = (e164: string) => e164.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2')
-/** kvcl fields carry a bottom margin for stacked forms; the lead form is a grid with its own gap. */
-const FIELD = { marginBottom: 0 }
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-/** Inline CSS custom property, e.g. cssVar('--d', '80ms'). */
-const cssVar = (name: string, value: string | number) => ({ [name]: value }) as CSSProperties
+export const ADMIN_URL = import.meta.env.VITE_ADMIN_URL ?? 'http://localhost:5173'
+export const WRAP = 'mx-auto w-full max-w-[1240px] px-5 md:px-10'
 
-const FEATURES: { icon: IconName; title: string; text: string; size?: 'big' | 'wide' }[] = [
-  { icon: 'globe', title: 'Your own online store', text: 'A storefront at yourstore.shop.keenplaza.com with your colours, your home page and your catalog: products, variants, brands, categories, specifications.', size: 'big' },
-  { icon: 'percent', title: 'Pricing that sells', text: 'Offers on products or whole categories, coupon codes, GST on every bill, free delivery above an amount you set. Every total is computed server-side.' },
-  { icon: 'box', title: 'Stock you can trust', text: 'Per-warehouse ledger, checkout holds that expire on their own, low-stock alerts, transfers.' },
-  { icon: 'card', title: 'Cash or online', text: 'Cash on delivery and online payment through your own Razorpay account. Turn either off per store.' },
-  { icon: 'truck', title: 'Delivery, tracked', text: 'Ship with your courier and record each step: shipped, out for delivery, delivered. Customers follow the same timeline. Courier booking from the admin is coming soon.', size: 'wide' },
-  { icon: 'undo', title: 'Returns and refunds', text: 'Customers request a return within 7 days; you accept or decline. Online orders refund automatically.' },
-  { icon: 'tools', title: 'Services · coming soon', text: 'Bookings, slots and professionals in the same cart: buy the AC, book the installation. Not available yet.' },
-  { icon: 'shield', title: 'Email and password login', text: 'You and your customers sign in with email and a password; you can also continue with Google. A WhatsApp code login is coming soon.' }
-]
+const ROUTES: Record<string, { title: string; page: () => ReactNode }> = {
+  '/': { title: 'KeenPlaza — Online store for Indian businesses', page: HomePage },
+  '/features': { title: 'Features — KeenPlaza', page: FeaturesPage },
+  '/use-cases': { title: 'Use cases — KeenPlaza', page: UseCasesPage },
+  '/pricing': { title: 'Pricing — KeenPlaza', page: PricingPage }
+}
+const NAV = [
+  ['/features', 'Features'],
+  ['/use-cases', 'Use cases'],
+  ['/pricing', 'Pricing']
+] as const
 
-const STORE_TYPES = ['Kirana & grocery', 'Fashion', 'Electronics', 'Home & kitchen', 'Beauty', 'Furniture', 'Pharmacy', 'Books & stationery', 'Sports']
+const clean = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p)
 
-// Facts about the product, not traction: shown still, never counted up like a metric.
-const STATS = [
-  { value: '₹0', label: 'to open your store during early access' },
-  { value: '7', label: 'order steps on one timeline' },
-  { value: 'Same week', label: 'from first call to selling' },
-  { value: 'Your Razorpay', label: 'online payments settle to you' }
-]
-
-const STEPS: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'phone', title: 'Tell us about your business', text: 'Leave your WhatsApp number below. We call you back within a working day.' },
-  { icon: 'palette', title: 'We set up your store with you', text: 'Your catalog, colours, domain, payments and couriers, done together.' },
-  { icon: 'zap', title: 'Start selling the same week', text: 'Share your link. Orders, stock and delivery run from one admin.' }
-]
-
-const ORDER = ['Awaiting payment', 'Paid · ₹31,099 online', 'Confirmed', 'Packed', 'Shipped · your courier', 'Out for delivery', 'Delivered']
-
-const FAQ = [
-  { q: 'Do I need my own Razorpay account?', a: 'Yes for online payments: you connect your keys in Settings → Payments and money settles straight to you. Cash on delivery works without it.' },
-  { q: 'Can I use my own domain?', a: 'Not yet. Every store runs at yourstore.shop.keenplaza.com with its own https address; your own domain is coming soon.' },
-  { q: 'How do customers log in?', a: 'With email and a password. Login with a one-time code on WhatsApp is coming soon.' },
-  { q: 'How do I log in to my store admin?', a: 'At admin.keenplaza.com with your email and password, or Continue with Google.' },
-  { q: 'What does it cost to start?', a: 'Nothing during early access. Paid plans are announced before billing launches.' }
-]
-
-// One plan until billing exists: nothing enforces tiers, so selling them would promise gates that aren't there.
-const EARLY_ACCESS = ['Your storefront at yourstore.shop.keenplaza.com', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST on every bill', 'Staff logins with roles', 'Returns within 7 days, refunds for online orders']
-const COMING_SOON = ['Your own domain', 'Services and bookings', 'Marketplace listings', 'WhatsApp code login', 'Courier booking from the admin']
-
-// Adds .is-in to every .reveal once it scrolls into view (all at once under reduced motion).
-function useReveal() {
+/** Path routing without a router: a link inside the site pushes history; Back and Forward re-render. */
+function usePath() {
+  const [path, setPath] = useState(() => clean(window.location.pathname))
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
-    if (reducedMotion()) {
-      els.forEach((el) => el.classList.add('is-in'))
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))),
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
-    )
-    els.forEach((el) => io.observe(el))
-    // A zero-height viewport (some embeds, headless renders) never intersects; show everything.
-    if (!window.innerHeight) els.forEach((el) => el.classList.add('is-in'))
-    return () => io.disconnect()
+    const on = () => setPath(clean(window.location.pathname))
+    window.addEventListener('popstate', on)
+    return () => window.removeEventListener('popstate', on)
   }, [])
+  useEffect(() => {
+    const r = ROUTES[path]
+    document.title = r?.title ?? 'Page not found — KeenPlaza'
+    // canonical and og:url follow the page; the site's origin comes from index.html (VITE_SITE_URL)
+    const canon = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (canon) {
+      const origin = new URL(canon.href).origin
+      canon.href = origin + (path === '/' ? '/' : path)
+      document.querySelector('meta[property="og:url"]')?.setAttribute('content', canon.href)
+    }
+  }, [path])
+  return path
 }
 
-// Cursor spotlight on the bento cards: writes the pointer position into CSS vars.
-function spotlight(e: PointerEvent<HTMLElement>) {
-  const card = (e.target as HTMLElement).closest<HTMLElement>('.mk-bento-card')
-  if (!card) return
-  const r = card.getBoundingClientRect()
-  card.style.setProperty('--mx', `${e.clientX - r.left}px`)
-  card.style.setProperty('--my', `${e.clientY - r.top}px`)
-}
-
-function Brand({ slogan = false }: { slogan?: boolean }) {
+/** In-site link: plain <a href> (works without JS and in a new tab), pushState on a normal click. */
+export function Go({ to, className, children, onClick }: { to: string; className?: string; children: ReactNode; onClick?: () => void }) {
+  const go = (e: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.()
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+    const [p, hash] = to.split('#')
+    e.preventDefault()
+    if (p && p !== clean(window.location.pathname)) {
+      window.history.pushState(null, '', to)
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    }
+    if (hash) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' }))
+    else window.scrollTo(0, 0)
+  }
   return (
-    <a href="#top" className="mk-logo">
-      <LogoMark variant="tile" size={slogan ? 40 : 34} />
-      <Wordmark slogan={slogan} />
+    <a href={to} className={className} onClick={go}>
+      {children}
     </a>
   )
 }
 
-const NAV = [
-  { href: '#features', label: 'Features' },
-  { href: '#how', label: 'How it works' },
-  { href: '#plans', label: 'Plans' },
-  { href: '#faq', label: 'FAQ' }
-]
-
-/** Below 900px the nav links fold into this native <details> menu, with Store login in it. */
-function MobileMenu() {
-  const ref = useRef<HTMLDetailsElement>(null)
-  const close = () => ref.current && (ref.current.open = false)
+// The official KeenPlaza logo exactly as the app draws it (owner rule: never restyle the logo).
+function Brand({ slogan = false }: { slogan?: boolean }) {
   return (
-    <details ref={ref} className="mk-menu">
-      <summary aria-label="Menu"><Icon name="menu" size={20} /></summary>
-      <div className="mk-menu-panel" onClick={close}>
-        {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
-        <a href={ADMIN_URL}>Store login</a>
+    <Go to="/" className="inline-flex items-center gap-2.5 text-fg no-underline">
+      <LogoMark variant="tile" size={slogan ? 40 : 34} />
+      <Wordmark slogan={slogan} />
+    </Go>
+  )
+}
+
+function Header({ path }: { path: string }) {
+  const [open, setOpen] = useState(false)
+  useEffect(() => setOpen(false), [path])
+  const link = (to: string) =>
+    `rounded-md px-3 py-2 text-[15px] no-underline transition-colors hover:bg-fg/5 ${path === to ? 'font-semibold text-fg' : 'text-fg-muted hover:text-fg'}`
+  return (
+    <header className="sticky top-0 z-30 border-b border-line bg-surface">
+      <nav aria-label="Main" className={`${WRAP} flex h-[68px] items-center gap-2`}>
+        <Brand />
+        <span className="flex-1" />
+        <span className="hidden items-center gap-1 md:flex">
+          {NAV.map(([to, label]) => (
+            <Go key={to} to={to} className={link(to)}>
+              {label}
+            </Go>
+          ))}
+          <a href={ADMIN_URL} className={link('')}>
+            Store login
+          </a>
+        </span>
+        <ColorModeToggle />
+        <Button as="a" href="/#contact" size="sm" className="max-md:hidden" onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+          if (clean(window.location.pathname) === '/') {
+            e.preventDefault()
+            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+          }
+        }}>
+          Start free
+        </Button>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="mk-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((o) => !o)}
+          className="grid size-11 place-items-center rounded-full bg-fg text-page md:hidden"
+        >
+          <Icon name={open ? 'close' : 'menu'} size={20} />
+        </button>
+      </nav>
+      {open ? (
+        <div id="mk-menu" className="border-t border-line bg-surface md:hidden">
+          <div className={`${WRAP} grid py-3`}>
+            {[...NAV, ['/#contact', 'Request a callback'] as const].map(([to, label]) => (
+              <Go key={to} to={to} className="kp-heading border-b border-line py-3 text-[26px] text-fg no-underline last:border-0">
+                {label}
+              </Go>
+            ))}
+            <a href={ADMIN_URL} className="py-3 text-[17px] text-fg-muted no-underline">
+              Store login
+            </a>
+          </div>
+        </div>
+      ) : null}
+    </header>
+  )
+}
+
+function Footer() {
+  const col = 'grid content-start gap-2.5 text-[15px]'
+  const a = 'text-white/75 no-underline hover:text-white'
+  return (
+    <footer className="bg-[#000] pt-16 pb-8 text-white md:pt-24" data-kv-mode="dark">
+      <div className={WRAP}>
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-1">
+            <Brand slogan />
+            <p className="mt-5 max-w-[32ch] text-[15px] text-white/65">Online stores for Indian businesses. ₹, GST and cash on delivery built in.</p>
+          </div>
+          <div className={col}>
+            <b className="mb-1 font-semibold">KeenPlaza</b>
+            {NAV.map(([to, label]) => (
+              <Go key={to} to={to} className={a}>
+                {label}
+              </Go>
+            ))}
+          </div>
+          <div className={col}>
+            <b className="mb-1 font-semibold">Your store</b>
+            <a href={ADMIN_URL} className={a}>
+              Store login
+            </a>
+            <Go to="/#contact" className={a}>
+              Request a callback
+            </Go>
+          </div>
+        </div>
+        <p className="mt-14 border-t border-white/15 pt-6 text-sm text-white/60">© {new Date().getFullYear()} KeenPlaza. Online stores for Indian businesses.</p>
       </div>
-    </details>
+    </footer>
   )
 }
 
 // Phones: the form sits several screens down, so a bar keeps it one tap away until it is on screen.
-function CallbackBar() {
+function CallbackBar({ path }: { path: string }) {
   const [hidden, setHidden] = useState(false)
   useEffect(() => {
     const form = document.getElementById('contact')
-    if (!form) return
+    if (!form) return setHidden(false)
     const io = new IntersectionObserver(([e]) => setHidden(e.isIntersecting))
     io.observe(form)
     return () => io.disconnect()
-  }, [])
+  }, [path])
+  const direct = !leadsOnline && WHATSAPP_URL
   return (
-    <div className={'mk-callback-bar' + (hidden ? ' is-hidden' : '')} aria-hidden={hidden || undefined}>
-      {leadsOnline || !WHATSAPP_URL ? (
-        <Button as="a" href="#contact" block className="mk-shine" tabIndex={hidden ? -1 : undefined}>Request a callback</Button>
+    <div
+      className={`fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface p-3 transition-transform md:hidden motion-reduce:transition-none ${hidden ? 'translate-y-full' : ''}`}
+      aria-hidden={hidden || undefined}
+    >
+      {direct ? (
+        <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noreferrer" block tabIndex={hidden ? -1 : undefined}>
+          Message us on WhatsApp
+        </Button>
       ) : (
-        <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noreferrer" block className="mk-shine" tabIndex={hidden ? -1 : undefined}>Message us on WhatsApp</Button>
+        <Button as="a" href="/#contact" block tabIndex={hidden ? -1 : undefined}>
+          Request a callback
+        </Button>
       )}
     </div>
   )
 }
 
+function NotFound() {
+  return (
+    <section className={`${WRAP} py-28`}>
+      <h1 className="kp-heading m-0 text-[clamp(42px,5.4vw,84px)] leading-none">That page isn’t here.</h1>
+      <p className="mt-5 text-lg text-fg-muted">
+        <Go to="/" className="font-semibold text-brand-500">
+          Go to the home page
+        </Go>
+      </p>
+    </section>
+  )
+}
+
 export function App() {
-  useReveal()
+  const path = usePath()
+  const Page = ROUTES[path]?.page ?? NotFound
+  // a link to /#contact from another page lands on the form
+  useEffect(() => {
+    if (window.location.hash) requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView())
+  }, [path])
   return (
     <>
-      <header className="mk-header">
-        <div className={`${CONTAINER} mk-header-row`}>
-          <Brand />
-          <nav className="mk-nav" aria-label="Main">
-            {NAV.map((n) => <a key={n.href} href={n.href} className="mk-link">{n.label}</a>)}
-            <ColorModeToggle />
-            <Button as="a" href={ADMIN_URL} size="sm" variant="outline" className="mk-hide-sm">Store login</Button>
-            <Button as="a" href="#contact" size="sm" className="mk-shine">Start free</Button>
-            <MobileMenu />
-          </nav>
-        </div>
-      </header>
-
-      <main>
-        <section className="mk-hero" id="top">
-          <div className="mk-aurora" aria-hidden="true"><i /><i /><i /></div>
-          <div className="mk-grid-bg" aria-hidden="true" />
-          <div className={`${CONTAINER} mk-hero-grid`}>
-            <div>
-              <span className="mk-pill mk-in" style={cssVar('--d', '0ms')}>
-                <span className="mk-dot" /> Online stores for Indian businesses
-              </span>
-              <h1 className="mk-h1 mk-in" style={cssVar('--d', '80ms')}>
-                Your own online store, <span className="mk-grad">ready to sell.</span>
-              </h1>
-              <p className="mk-lead mk-in" style={cssVar('--d', '160ms')}>
-                KeenPlaza runs your online store: catalog, stock, pricing, payments, delivery and returns, built for Indian businesses. Your brand, your domain, your Razorpay, your couriers.
-              </p>
-              <div className="mk-ctas mk-in" style={cssVar('--d', '240ms')}>
-                <Button as="a" href="#contact" size="lg" className="mk-shine" iconEnd={<Icon name="chevron" size={18} />}>
-                  Start your store
-                </Button>
-                <Button as="a" href="#features" size="lg" variant="outline" className="mk-glass-btn">See what you get</Button>
-              </div>
-              <ul className="mk-badges mk-in" style={cssVar('--d', '320ms')}>
-                <li><Icon name="pin" size={14} /> Built for India: ₹, GST, cash on delivery</li>
-                <li><Icon name="shield" size={14} /> Your data stays yours</li>
-                <li><Icon name="zap" size={14} /> Selling the same week</li>
-              </ul>
-            </div>
-
-            <div className="mk-hero-visual mk-in" style={cssVar('--d', '200ms')}>
-              <div className="mk-float mk-float-a" aria-hidden="true">
-                <span className="mk-float-ic mk-ic-green"><Icon name="wallet" size={16} /></span>
-                <span><b>₹31,099</b><small>Paid via UPI</small></span>
-              </div>
-              <div className="mk-float mk-float-b" aria-hidden="true">
-                <span className="mk-float-ic mk-ic-orange"><Icon name="truck" size={16} /></span>
-                <span><b>Shipped</b><small>Your courier · AWB recorded</small></span>
-              </div>
-              <div className="mk-order mk-glass">
-                <div className="mk-order-head">
-                  <div>
-                    <small>Order</small>
-                    <b>#1C162AB9</b>
-                  </div>
-                  <span className="mk-delivered">Delivered</span>
-                </div>
-                <ol className="mk-steps">
-                  {ORDER.map((step, i) => (
-                    <li key={step} style={cssVar('--i', i)}>
-                      <i><Icon name="check" size={10} /></i>
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ol>
-                <p className="mk-order-note">Every step recorded, visible to you and the customer.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mk-marquee" aria-label="Built for every kind of store">
-          <div className="mk-marquee-track">
-            {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1 || undefined}>
-                {STORE_TYPES.map((t) => (
-                  <li key={t}><span className="mk-dot mk-dot-static" />{t}</li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </section>
-
-        <section className="mk-section" id="features">
-          <div className={CONTAINER}>
-            <div className="mk-head reveal">
-              <span className="mk-eyebrow">What a store gets</span>
-              <h2 className="mk-h2">Run the whole business <span className="mk-grad">from one admin</span></h2>
-              <p className="mk-sub">Every module talks to the others: an order holds stock, prices come from your offers, delivery updates the timeline.</p>
-            </div>
-            <div className="mk-bento" onPointerMove={spotlight}>
-              {FEATURES.map((f, i) => (
-                <article key={f.title} className={'mk-bento-card reveal' + (f.size ? ` is-${f.size}` : '')} style={{ transitionDelay: `${(i % 4) * 70}ms` }}>
-                  <div className="mk-feature-icon"><Icon name={f.icon} size={22} /></div>
-                  <h3>{f.title}</h3>
-                  <p>{f.text}</p>
-                  {f.size === 'big' ? <StoreMock /> : null}
-                  {f.size === 'wide' ? <RouteMock /> : null}
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mk-stats-wrap">
-          <div className={`${CONTAINER} mk-stats`}>
-            {STATS.map((s, i) => (
-              <div key={s.label} className="mk-stat reveal" style={{ transitionDelay: `${i * 80}ms` }}>
-                <b className="mk-grad">{s.value}</b>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mk-section" id="how">
-          <div className={CONTAINER}>
-            <div className="mk-head mk-head-center reveal">
-              <span className="mk-eyebrow">How it works</span>
-              <h2 className="mk-h2">From a phone call to your first order</h2>
-            </div>
-            <ol className="mk-how reveal">
-              {STEPS.map((s, i) => (
-                <li key={s.title} style={cssVar('--i', i)}>
-                  <span className="mk-how-num"><Icon name={s.icon} size={22} /></span>
-                  <small>Step {i + 1}</small>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="mk-section mk-section-alt" id="plans">
-          <div className={CONTAINER}>
-            <div className="mk-head mk-head-center reveal">
-              <span className="mk-eyebrow">Plans</span>
-              <h2 className="mk-h2">Free while we're in early access</h2>
-            </div>
-            <div className="mk-plans mk-plans-one">
-              <div className="mk-plan is-featured reveal">
-                <span className="mk-plan-flag">Early access</span>
-                <b className="mk-plan-name">Everything that works today</b>
-                <div className="mk-plan-price">₹0</div>
-                <p className="mk-plan-blurb">No card, no setup fee. Paid plans are announced before billing launches.</p>
-                <ul>
-                  {EARLY_ACCESS.map((pt) => (
-                    <li key={pt}><Icon name="check" size={14} /> {pt}</li>
-                  ))}
-                </ul>
-                <p className="mk-plan-blurb"><b>Coming soon:</b> {COMING_SOON.join(', ')}.</p>
-                <Button as="a" href="#contact" className="mt-auto mk-shine">Request a callback</Button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mk-section" id="faq">
-          <div className={`${CONTAINER} mk-faq`}>
-            <div className="reveal">
-              <span className="mk-eyebrow">Questions</span>
-              <h2 className="mk-h2">Before you start</h2>
-              <p className="mk-sub">Anything else? Ask on the form below and we'll call you back on WhatsApp.</p>
-            </div>
-            <div className="mk-faq-list">
-              {FAQ.map((f, i) => (
-                <details key={f.q} className="mk-faq-item reveal" style={{ transitionDelay: `${i * 60}ms` }}>
-                  <summary>{f.q}<span className="mk-faq-plus" aria-hidden="true" /></summary>
-                  <p>{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mk-section" id="contact">
-          <div className={CONTAINER}>
-            <div className="mk-cta-band reveal">
-              <div className="mk-aurora mk-aurora-soft" aria-hidden="true"><i /><i /><i /></div>
-              <div className="mk-contact">
-                <div>
-                  <span className="mk-eyebrow">Talk to us</span>
-                  <h2 className="mk-h2">Tell us about your business</h2>
-                  <p className="mk-lead">
-                    {leadsOnline
-                      ? "Leave your number. We'll call you back on WhatsApp within a working day, set up your store with you, and you're selling the same week."
-                      : "Message us on WhatsApp or call. We'll set up your store with you, and you're selling the same week."}
-                  </p>
-                  <ul className="mk-checks">
-                    <li><Icon name="check" size={16} /> No card, no setup fee</li>
-                    <li><Icon name="check" size={16} /> Your Razorpay, your money</li>
-                    <li><Icon name="check" size={16} /> Real people, on WhatsApp</li>
-                  </ul>
-                </div>
-                {leadsOnline ? <LeadForm /> : <DirectContact />}
-              </div>
-            </div>
-          </div>
-        </section>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-3">
+        Skip to content
+      </a>
+      <Header path={path} />
+      <main id="main">
+        <Page />
       </main>
-      <CallbackBar />
-
-      <footer className="mk-footer">
-        <div className={`${CONTAINER} mk-footer-row`}>
-          <Brand slogan />
-          <span>© {new Date().getFullYear()} KeenPlaza · Online stores for Indian businesses</span>
-          <span className="mk-footer-links">
-            <a href="#features">Features</a>
-            <a href="#plans">Plans</a>
-            <a href={ADMIN_URL}>Store login</a>
-          </span>
-        </div>
-      </footer>
+      <CallbackBar path={path} />
+      <Footer />
+      <div className="h-[72px] md:hidden" aria-hidden="true" />
     </>
-  )
-}
-
-// Little storefront drawing inside the big bento card: tiles rise one by one.
-function StoreMock() {
-  return (
-    <div className="mk-store" aria-hidden="true">
-      <div className="mk-store-bar"><i /><i /><i /><span>yourstore.in</span></div>
-      <div className="mk-store-hero" />
-      <div className="mk-store-grid">
-        {[0, 1, 2, 3].map((n) => (
-          <div key={n} style={cssVar('--i', n)}><span /><b /><em /></div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-// Courier route in the wide bento card: the path draws itself, the truck rides it.
-function RouteMock() {
-  return (
-    <div className="mk-route" aria-hidden="true">
-      <svg viewBox="0 0 400 70" preserveAspectRatio="none">
-        <path className="mk-route-bg" d="M10 50 C 90 10, 150 70, 210 35 S 330 10, 390 30" />
-        <path className="mk-route-line" d="M10 50 C 90 10, 150 70, 210 35 S 330 10, 390 30" pathLength={1} />
-      </svg>
-      <span className="mk-route-pin mk-route-from">Warehouse</span>
-      <span className="mk-route-pin mk-route-to">Customer</span>
-      <span className="mk-route-truck"><Icon name="truck" size={16} /></span>
-    </div>
-  )
-}
-
-/**
- * The number as the API wants it (E.164), or '' if it isn't one. A bare Indian mobile is the common
- * case, so 10 digits (or 0 + 10, or 91 + 10) gets +91; anything starting with + is taken as typed.
- */
-function toE164(raw: string) {
-  const v = raw.replace(/[\s()-]/g, '')
-  if (v.startsWith('+')) return /^\+[1-9]\d{7,14}$/.test(v) ? v : ''
-  const m = /^(?:0|91)?([6-9]\d{9})$/.exec(v)
-  return m ? `+91${m[1]}` : ''
-}
-
-/** The contact card when there is no lead API to post to: WhatsApp and a phone call, nothing to fail. */
-function DirectContact() {
-  if (!CONTACT_PHONE) return null
-  return (
-    <div className="mk-form mk-form-direct">
-      <h3 className="m-0 text-lg font-bold">Talk to a person</h3>
-      <p className="mt-1 text-sm text-fg-muted">Tell us what you sell and where — we'll take it from there.</p>
-      <div className="mt-5 grid gap-3">
-        <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noreferrer" size="lg" block className="mk-shine" icon={<Icon name="share" size={17} />}>
-          Message us on WhatsApp
-        </Button>
-        <Button as="a" href={`tel:${CONTACT_PHONE}`} size="lg" block variant="outline" icon={<Icon name="phone" size={17} />}>
-          Call {prettyPhone(CONTACT_PHONE)}
-        </Button>
-      </div>
-    </div>
-  )
-}
-
-function LeadForm() {
-  const [form, setForm] = useState({ name: '', phone: '', business: '', city: '', message: '' })
-  const [touched, setTouched] = useState(false)
-  const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }))
-  const phone = toE164(form.phone)
-  const clean = { name: form.name.trim(), business: form.business.trim(), city: form.city.trim(), message: form.message.trim() }
-  const send = useMutation({ mutationFn: () => leads.create({ ...clean, phone }) })
-  const missing = [!clean.name && 'your name', !phone && 'a WhatsApp number', !clean.business && 'your business name'].filter(Boolean) as string[]
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    if (!missing.length) send.mutate()
-  }
-  if (send.isSuccess) {
-    const first = clean.name.split(/\s+/)[0]
-    return (
-      <div className="mk-form mk-glass mk-form-done" role="status">
-        <div className="mk-tick"><Icon name="check" size={30} /></div>
-        <b>Thanks{first ? `, ${first}` : ''}!</b>
-        <p className="text-fg-muted">We'll call you back on WhatsApp at {phone} within a working day.</p>
-      </div>
-    )
-  }
-  const err = send.error as ApiError | null
-  // A validation answer from the server is worth showing; a dropped connection or a 5xx is not ours to explain.
-  const errText = err && err.status >= 400 && err.status < 500 && err.message ? err.message : "We couldn't send that just now. Check your connection and try again in a minute."
-  return (
-    <form className="mk-form mk-glass" onSubmit={submit} id="lead-form" noValidate>
-      <TextField id="lead-name" label="Your name" style={FIELD} value={form.name} onChange={set('name')} required maxLength={120} autoComplete="name" />
-      <TextField
-        id="lead-phone"
-        label="WhatsApp number"
-        style={FIELD}
-        type="tel"
-        inputMode="tel"
-        value={form.phone}
-        onChange={set('phone')}
-        onBlur={() => setTouched(true)}
-        placeholder="98765 43210"
-        required
-        maxLength={20}
-        autoComplete="tel"
-        hint="10-digit Indian mobile. Outside India, start with + and the country code."
-        error={touched && form.phone.trim() && !phone ? 'That doesn’t look like a mobile number — 10 digits, like 98765 43210.' : undefined}
-      />
-      <TextField id="lead-business" label="Business name" style={FIELD} value={form.business} onChange={set('business')} required maxLength={120} autoComplete="organization" />
-      <TextField id="lead-city" label="City" style={FIELD} value={form.city} onChange={set('city')} maxLength={80} autoComplete="address-level2" />
-      <TextArea id="lead-message" label="What do you sell? (optional)" className="mk-field-full" style={FIELD} rows={3} value={form.message} onChange={set('message')} maxLength={2000} />
-      {send.isError ? <div className="mk-error" role="alert">{errText}</div> : null}
-      <Button type="submit" size="lg" className="mk-field-full mk-shine" disabled={send.isPending || missing.length > 0} aria-describedby="lead-missing">
-        {send.isPending ? 'Sending\u2026' : 'Request a callback'}
-      </Button>
-      <small id="lead-missing" className="mk-field-full mk-form-foot" aria-live="polite">
-        {missing.length ? `To send, add ${missing.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'We use your number only to call you back about KeenPlaza.'}
-      </small>
-    </form>
   )
 }
