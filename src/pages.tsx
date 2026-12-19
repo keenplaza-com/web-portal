@@ -4,7 +4,7 @@ import { leadsOnline } from './api'
 import { ArtCard, type Kind, type Tone } from './Art'
 import { DirectContact, LeadForm } from './Contact'
 import { COMING_SOON, EARLY_ACCESS, FACTS, FAQ, FEATURES, ORDER_STEPS, STEPS, USE_CASES } from './content'
-import { ADMIN_URL, Go, WRAP } from './App'
+import { ADMIN_URL, Go, SIGNUP_URL, WRAP } from './App'
 
 /* ------------------------------------------------------------------ shared pieces */
 const H1 = 'kp-heading m-0 text-[clamp(42px,5.4vw,84px)] leading-[0.98]'
@@ -118,11 +118,11 @@ export function HomePage() {
               KeenPlaza runs your online store: catalog, stock, pricing, payments, delivery and returns, built for Indian businesses.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button as="a" href="#contact" size="lg">
+              <Button as="a" href={SIGNUP_URL} size="lg">
                 Start your store
               </Button>
-              <Button as={Go} to="/features" size="lg" variant="outline">
-                See what you get
+              <Button as="a" href="#contact" size="lg" variant="outline">
+                Request a callback
               </Button>
             </div>
             <p className="mt-8 max-w-[52ch] text-[15px] text-fg-subtle">Prices in rupees with GST and cash on delivery. Online payments go to your own Razorpay. Selling the same week.</p>
@@ -348,9 +348,12 @@ export function PricingPage() {
                 </li>
               ))}
             </ul>
-            <Button as={Go} to="/#contact" size="lg">
-              Request a callback
+            <Button as="a" href={SIGNUP_URL} size="lg">
+              Sign up free
             </Button>
+            <Go to="/#contact" className="mt-3 text-center text-[15px] text-white/80 underline-offset-4 hover:underline">
+              Or request a callback
+            </Go>
           </article>
           <div>
             <h2 className="kp-heading m-0 text-[30px]">Coming soon</h2>

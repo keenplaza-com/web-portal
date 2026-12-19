@@ -10,6 +10,8 @@ import { FeaturesPage, HomePage, PricingPage, UseCasesPage } from './pages'
 // (plaza-chart) and vercel.json send every path to index.html.
 
 export const ADMIN_URL = import.meta.env.VITE_ADMIN_URL ?? 'http://localhost:5173'
+// Self sign-up lives in the store admin; ?signup opens its Sign up tab.
+export const SIGNUP_URL = `${ADMIN_URL}/?signup`
 export const WRAP = 'mx-auto w-full max-w-[1240px] px-5 md:px-10'
 
 const ROUTES: Record<string, { title: string; page: () => ReactNode }> = {
@@ -95,18 +97,15 @@ function Header({ path }: { path: string }) {
               {label}
             </Go>
           ))}
-          <a href={ADMIN_URL} className={link('')}>
-            Store login
-          </a>
         </span>
-        <ColorModeToggle />
-        <Button as="a" href="/#contact" size="sm" className="max-md:hidden" onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-          if (clean(window.location.pathname) === '/') {
-            e.preventDefault()
-            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-          }
-        }}>
-          Start free
+        <span className="max-sm:hidden">
+          <ColorModeToggle />
+        </span>
+        <a href={ADMIN_URL} className={`${link('')} font-semibold !text-fg max-sm:hidden`}>
+          Log in
+        </a>
+        <Button as="a" href={SIGNUP_URL} size="sm" className="whitespace-nowrap">
+          Sign up
         </Button>
         <button
           type="button"
@@ -128,7 +127,7 @@ function Header({ path }: { path: string }) {
               </Go>
             ))}
             <a href={ADMIN_URL} className="py-3 text-[17px] text-fg-muted no-underline">
-              Store login
+              Log in to your store
             </a>
           </div>
         </div>
@@ -158,8 +157,11 @@ function Footer() {
           </div>
           <div className={col}>
             <b className="mb-1 font-semibold">Your store</b>
+            <a href={SIGNUP_URL} className={a}>
+              Sign up
+            </a>
             <a href={ADMIN_URL} className={a}>
-              Store login
+              Log in
             </a>
             <Go to="/#contact" className={a}>
               Request a callback
