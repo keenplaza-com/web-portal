@@ -17,7 +17,7 @@ export const THEMES: Record<string, StoreTheme> = {
 
 const soft = (hex: string) => hex + '22'
 
-export function StoreFront({ variant, w = 1200, theme }: { variant: 'general' | 'fashion' | 'rental'; w?: number; theme?: StoreTheme }) {
+export function StoreFront({ variant, w = 1200, theme, name }: { variant: 'general' | 'fashion' | 'rental'; w?: number; theme?: StoreTheme; name?: string }) {
   const t = theme ?? THEMES[variant]
   const m = w < 600
   const meta = MERCHANTS[variant]
@@ -28,7 +28,7 @@ export function StoreFront({ variant, w = 1200, theme }: { variant: 'general' | 
   return (
     <Box sx={{ width: w, bgcolor: variant === 'fashion' ? '#FBF6F1' : C.bg, color: C.charcoal, fontFamily: FONT.body, '& *': { boxSizing: 'border-box' } }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: m ? 2 : 6, height: m ? 56 : 76, borderBottom: `1px solid ${C.line}` }}>
-        <Typography sx={{ fontFamily: serif ? FONT.display : FONT.body, fontWeight: serif ? 500 : 800, fontSize: m ? 18 : 26, letterSpacing: '-0.02em' }}>{meta.name}</Typography>
+        <Typography sx={{ fontFamily: serif ? FONT.display : FONT.body, fontWeight: serif ? 500 : 800, fontSize: m ? 18 : 26, letterSpacing: '-0.02em' }}>{name || meta.name}</Typography>
         {!m && (
           <Box sx={{ display: 'flex', gap: 4, fontSize: 15, fontWeight: 500 }}>
             {(variant === 'rental' ? ['Wedding', 'Sangeet', 'Cocktail', 'How it works'] : variant === 'fashion' ? ['New in', 'Dresses', 'Jackets', 'Journal'] : ['Living', 'Kitchen', 'Beauty', 'Offers']).map((l) => <span key={l}>{l}</span>)}

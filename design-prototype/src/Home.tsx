@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Box, Typography } from '@mui/material'
+import { Box, TextField, Typography } from '@mui/material'
 import { AnimatePresence, motion } from 'motion/react'
-import { Check, CreditCard, Truck, Wallet, ArrowRight } from 'lucide-react'
+import { Check, CreditCard, Truck, Wallet, ArrowRight, ShoppingCart, Package, Percent } from 'lucide-react'
 import { gsap, ScrollTrigger, useScrollScene } from './gsap'
 import { ArtCard } from './Art'
 import { BrowserFrame, Btn, Display, Eyebrow, Lead, RevealLines, Scaled, SectionHead, Wrap, Badge } from './ui'
@@ -192,6 +192,8 @@ function FeatureShowcase() {
 function Themes() {
   const [i, setI] = useState(1)
   const [r, setR] = useState(1)
+  const [name, setName] = useState('')
+  const host = (name.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 24) || 'aarna') + '.shop.keenplaza.com'
   const ref = useScrollScene<HTMLElement>(() => {
     gsap.from('.theme-frame', { clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'power4.inOut', scrollTrigger: { trigger: '.theme-frame', start: 'top 80%' } })
     gsap.from('.swatch', { y: 30, opacity: 0, stagger: 0.07, duration: 0.7, scrollTrigger: { trigger: '.swatch-row', start: 'top 85%' } })
@@ -203,6 +205,7 @@ function Themes() {
         <SectionHead eyebrow="Storefront themes" title="Pick a look. Make it yours in a minute." text="Colours, corner style and sections change live in the preview. Your customers see a brand, not a template." />
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '0.34fr 0.66fr' }, gap: { xs: 4, md: 6 }, alignItems: 'start' }}>
           <Box>
+            <TextField label="Your store name" placeholder="Aarna Atelier" value={name} onChange={(e) => setName(e.target.value)} fullWidth autoComplete="off" slotProps={{ htmlInput: { maxLength: 28 } }} sx={{ mb: 2.5, '& .MuiOutlinedInput-root': { borderRadius: '16px', bgcolor: '#fff' } }} />
             <Box className="swatch-row" sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 1.5 }}>
               {SWATCHES.map((s, k) => (
                 <motion.button key={s.name} className="swatch" aria-pressed={k === i} onClick={() => setI(k)} whileHover={{ y: -4 }} whileTap={{ scale: 0.97 }} style={{ textAlign: 'left', cursor: 'pointer', font: `600 14px ${FONT.body}`, color: C.charcoal, background: '#fff', borderRadius: 18, padding: 14, border: `2px solid ${k === i ? C.charcoal : C.line}` }}>
@@ -215,7 +218,7 @@ function Themes() {
               {['Sharp', 'Soft', 'Round'].map((c, k) => <Box key={c} component="button" onClick={() => setR(k)} aria-pressed={k === r} sx={{ flex: 1, font: 'inherit', fontWeight: 600, fontSize: 14, py: 1.25, borderRadius: 99, cursor: 'pointer', border: `1.5px solid ${k === r ? C.charcoal : C.line}`, bgcolor: k === r ? C.charcoal : '#fff', color: k === r ? '#fff' : C.charcoal }}>{c}</Box>)}
             </Box>
           </Box>
-          <Box className="theme-frame"><BrowserFrame url="aarna.shop.keenplaza.com"><Scaled w={1200} h={820}><StoreFront variant="fashion" theme={theme} /></Scaled></BrowserFrame></Box>
+          <Box className="theme-frame"><BrowserFrame url={host}><Scaled w={1200} h={820}><StoreFront variant="fashion" theme={theme} name={name.trim()} /></Scaled></BrowserFrame></Box>
         </Box>
       </Wrap>
     </Box>
@@ -278,6 +281,49 @@ function Orders() {
           <Counter to={96} suffix="%" label="shipped within a day" />
         </Box>
         <Box className="ord-dash" sx={{ borderRadius: '24px', overflow: 'hidden', boxShadow: '0 40px 90px -30px rgba(0,0,0,.6)' }}><Scaled w={1200} h={760}><OrdersDash /></Scaled></Box>
+      </Wrap>
+    </Box>
+  )
+}
+
+/* ------------------------------------------------------------------ 7b. order workflow diagram */
+const FLOW = [
+  { I: ShoppingCart, title: 'Customer orders', text: 'on your storefront' },
+  { I: Package, title: 'Stock is held', text: 'the hold expires on its own' },
+  { I: Percent, title: 'Priced with GST', text: 'from your offers and coupons' },
+  { I: Wallet, title: 'Paid', text: 'cash on delivery or your Razorpay' },
+  { I: Truck, title: 'Shipped', text: 'your courier, every step recorded' },
+  { I: Check, title: 'Delivered', text: 'returns within 7 days' }
+]
+function OrderFlow() {
+  // The connector fills with scroll (scaleX on desktop, scaleY on phones); each node lights up as the
+  // fill reaches it. Reduced motion builds nothing, and the media query below shows the end state.
+  const ref = useScrollScene<HTMLElement>(({ desktop }) => {
+    const nodes = gsap.utils.toArray<HTMLElement>('.of-node')
+    gsap.fromTo('.of-fill', { [desktop ? 'scaleX' : 'scaleY']: 0 }, {
+      [desktop ? 'scaleX' : 'scaleY']: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: '.of-track', start: 'top 75%', end: 'bottom 40%', scrub: 0.4, onUpdate: (s) => nodes.forEach((n, i) => n.classList.toggle('is-on', s.progress >= i / (nodes.length - 1) - 0.02)) }
+    })
+    gsap.from('.of-head > *', { y: 40, opacity: 0, stagger: 0.12, duration: 0.9, scrollTrigger: { trigger: '.of-head', start: 'top 85%' } })
+  })
+  const on = { '& .of-ic': { bgcolor: C.teal, color: '#fff', borderColor: C.teal, transform: 'scale(1.06)' }, '& .of-t': { color: C.charcoal } }
+  return (
+    <Box ref={ref} component="section" sx={{ bgcolor: C.bg, borderRadius: { xs: '28px 28px 0 0', md: '48px 48px 0 0' }, mt: { xs: -3, md: -6 }, py: { xs: 10, md: 16 }, position: 'relative', zIndex: 3 }}>
+      <Wrap>
+        <Box className="of-head"><SectionHead center eyebrow="Under the hood" title="One order, every module in step." text="You don't wire anything together. An order holds stock, takes its price from your offers, and delivery updates the timeline your customer sees." /></Box>
+        <Box component="ol" className="of-track" sx={{ position: 'relative', listStyle: 'none', m: 0, p: 0, display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(6, 1fr)' }, gap: { xs: 3, md: 2 } }}>
+          <Box component="li" aria-hidden sx={{ position: 'absolute', bgcolor: C.line, borderRadius: 2, top: { xs: 32, md: 31 }, bottom: { xs: 32, md: 'auto' }, left: { xs: 31, md: 'calc(100% / 12)' }, right: { md: 'calc(100% / 12)' }, width: { xs: 3, md: 'auto' }, height: { md: 3 } }}>
+            <Box className="of-fill" sx={{ position: 'absolute', inset: 0, borderRadius: 2, bgcolor: C.teal, transformOrigin: { xs: 'top', md: 'left' }, transform: { xs: 'scaleY(0)', md: 'scaleX(0)' }, '@media (prefers-reduced-motion: reduce)': { transform: 'none' } }} />
+          </Box>
+          {FLOW.map(({ I, title, text }) => (
+            <Box component="li" key={title} className="of-node" sx={{ position: 'relative', display: { xs: 'grid', md: 'flex' }, gridTemplateColumns: '64px 1fr', columnGap: 2.25, flexDirection: 'column', alignItems: 'center', textAlign: { xs: 'left', md: 'center' }, '&.is-on': on, '@media (prefers-reduced-motion: reduce)': on }}>
+              <Box className="of-ic" sx={{ gridRow: 'span 2', width: 64, height: 64, borderRadius: '20px', display: 'grid', placeItems: 'center', mb: { md: 1.5 }, bgcolor: '#fff', color: C.muted, border: `1px solid ${C.line}`, boxShadow: `0 0 0 8px ${C.bg}`, transition: 'background-color .4s, color .4s, border-color .4s, transform .5s cubic-bezier(.22,1,.36,1)' }}><I size={22} /></Box>
+              <Typography className="of-t" sx={{ fontFamily: FONT.display, fontSize: 20, lineHeight: 1.2, color: C.muted, transition: 'color .4s', alignSelf: { xs: 'end', md: 'auto' } }}>{title}</Typography>
+              <Typography sx={{ color: C.muted, fontSize: 14, lineHeight: 1.45, mt: { md: 0.5 }, maxWidth: { md: '18ch' }, alignSelf: { xs: 'start', md: 'auto' } }}>{text}</Typography>
+            </Box>
+          ))}
+        </Box>
       </Wrap>
     </Box>
   )
@@ -390,6 +436,7 @@ export function Home() {
       <Themes />
       <ProductMgmt />
       <Orders />
+      <OrderFlow />
       <Rental />
       <Onboarding />
       <FinalCta />

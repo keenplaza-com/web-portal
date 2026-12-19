@@ -4,7 +4,7 @@ import { Box, Typography } from '@mui/material'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { LogoMark } from '@keenvector/kvcl'
-import { ScrollTrigger } from './gsap'
+import { ScrollTrigger, scrollToTop, useSmoothScroll } from './gsap'
 import { C, FONT, SHADOW } from './tokens'
 import { Btn, Wrap } from './ui'
 
@@ -133,8 +133,9 @@ function Footer() {
 
 export function Shell() {
   const { pathname } = useLocation()
+  useSmoothScroll()
   useEffect(() => {
-    window.scrollTo(0, 0)
+    scrollToTop()
     const t = setTimeout(() => ScrollTrigger.refresh(), 120)
     return () => clearTimeout(t)
   }, [pathname])
