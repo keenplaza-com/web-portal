@@ -20,5 +20,18 @@
       "source": "/(features|use-cases|pricing|privacy|terms|contact)",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?indoia\\.in"
+        }
+      ],
+      "destination": "https://keenplaza.com/:path*",
+      "permanent": true
+    }
   ]
 }
