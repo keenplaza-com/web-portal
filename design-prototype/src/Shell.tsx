@@ -3,7 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Box, Typography } from '@mui/material'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown, Menu, X } from 'lucide-react'
-import { LogoMark } from '@keenvector/kvcl'
+import { Wordmark } from './Brand'
 import { ScrollTrigger, scrollToTop } from './gsap'
 import { C, FONT, SHADOW } from './tokens'
 import { Btn, Wrap } from './ui'
@@ -29,12 +29,14 @@ export const PAGES = [
 ]
 const MAIN = [['/platform', 'Platform'], ['/features', 'Features'], ['/use-cases', 'Use cases'], ['/pricing', 'Pricing']]
 
-// The logo is kept exactly as it was before the restyle (teal tile, sand mark, Fraunces wordmark):
-// the page restyle never touches the logo.
+// The official KeenPlaza logo (plaza/brand): the Arcade tile mark (public/logo-mark.svg, copied
+// from brand/logo-mark.svg) and the wordmark, "keen" 800 + "plaza" 500 in violet, Bricolage
+// Grotesque, -0.035em. "plaza" mixes 30% of the text colour into #5B3DF5, as kvcl's Wordmark does.
+// The page restyle never touches the logo.
 export const Logo = ({ light }: { light?: boolean }) => (
   <Box component={Link} to="/" aria-label="KeenPlaza home" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1.25, textDecoration: 'none', color: light ? '#fff' : C.charcoal }}>
-    <Box sx={{ width: 34, height: 34, borderRadius: '11px', bgcolor: '#367C78', color: '#D9A66C', display: 'grid', placeItems: 'center' }}><LogoMark size={22} /></Box>
-    <Typography sx={{ fontFamily: "'Fraunces Variable', Georgia, serif", fontSize: 24, letterSpacing: '-0.02em', fontWeight: 500 }}>keenplaza</Typography>
+    <Box component="img" src="./logo-mark.svg" alt="" sx={{ width: 34, height: 34, display: 'block' }} />
+    <Wordmark />
   </Box>
 )
 

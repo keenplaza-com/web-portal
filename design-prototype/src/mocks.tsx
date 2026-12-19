@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Box, Typography } from '@mui/material'
 import { Bell, Search, ShoppingBag, Package, LayoutDashboard, Warehouse, Users, Tag, Paintbrush, Settings, GripVertical, Check, Plus, CalendarDays } from 'lucide-react'
-import { LogoMark } from '@keenvector/kvcl'
+import { Wordmark } from './Brand'
 import { ArtCard, ProductArt } from './Art'
 import { C, FONT, SHADOW } from './tokens'
 import { PRODUCTS, ORDERS, RENTALS, MERCHANTS, inr } from './data'
@@ -112,9 +112,9 @@ export function DashFrame({ active, title, action, children }: { active: string;
   return (
     <Box sx={{ width: 1200, height: 760, display: 'flex', bgcolor: '#F4F2EC', fontFamily: FONT.body, color: C.charcoal, '& *': { boxSizing: 'border-box' } }}>
       <Box sx={{ width: 220, bgcolor: C.charcoal, color: '#fff', p: 2.5, display: 'flex', flexDirection: 'column', gap: 0.5 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 3, color: C.sand }}>
-          <LogoMark size={26} />
-          <Typography sx={{ fontFamily: FONT.display, fontSize: 20, color: '#fff' }}>keenplaza</Typography>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 3, color: '#fff' }}>
+          <Box component="img" src="./logo-mark.svg" alt="" sx={{ width: 28, height: 28 }} />
+          <Wordmark size={20} />
         </Box>
         {NAV.map(([l, I]) => (
           <Box key={l} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 1.5, py: 1.15, borderRadius: '12px', fontSize: 14, fontWeight: 500, bgcolor: l === active ? 'rgba(217,166,108,.18)' : 'transparent', color: l === active ? C.sand : 'rgba(255,255,255,.72)' }}>
