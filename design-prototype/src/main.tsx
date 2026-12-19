@@ -4,6 +4,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom'
 import { CssBaseline, ThemeProvider } from '@mui/material'
 import { MotionConfig } from 'motion/react'
 import '@fontsource-variable/anek-latin/wdth.css'
+import '@fontsource-variable/fraunces' // logo wordmark only
 // kvcl's CSS is a full Tailwind build: it is loaded inside a low-priority cascade layer (index.css)
 // so it can never override MUI or this prototype's styles.
 import './index.css'
@@ -15,7 +16,7 @@ import { System } from './System'
 import { Previews } from './Previews'
 
 // Render once the bundled font is in (capped at 800 ms), so a font swap can't shift the page.
-const fonts = ["400 1em 'Anek Latin Variable'", "650 1em 'Anek Latin Variable'"].map((f) => document.fonts.load(f))
+const fonts = ["400 1em 'Anek Latin Variable'", "650 1em 'Anek Latin Variable'", "500 1em 'Fraunces Variable'"].map((f) => document.fonts.load(f))
 Promise.race([Promise.all(fonts), new Promise((r) => setTimeout(r, 800))]).finally(() =>
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

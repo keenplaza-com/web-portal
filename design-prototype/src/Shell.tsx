@@ -29,10 +29,12 @@ export const PAGES = [
 ]
 const MAIN = [['/platform', 'Platform'], ['/features', 'Features'], ['/use-cases', 'Use cases'], ['/pricing', 'Pricing']]
 
+// The logo is kept exactly as it was before the restyle (teal tile, sand mark, Fraunces wordmark):
+// the page restyle never touches the logo.
 export const Logo = ({ light }: { light?: boolean }) => (
   <Box component={Link} to="/" aria-label="KeenPlaza home" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1.25, textDecoration: 'none', color: light ? '#fff' : C.charcoal }}>
-    <Box sx={{ width: 34, height: 34, borderRadius: '11px', bgcolor: C.teal, color: C.sand, display: 'grid', placeItems: 'center' }}><LogoMark size={22} /></Box>
-    <Typography sx={{ fontFamily: FONT.display, fontSize: 24, letterSpacing: '-0.02em', fontWeight: 500 }}>keenplaza</Typography>
+    <Box sx={{ width: 34, height: 34, borderRadius: '11px', bgcolor: '#367C78', color: '#D9A66C', display: 'grid', placeItems: 'center' }}><LogoMark size={22} /></Box>
+    <Typography sx={{ fontFamily: "'Fraunces Variable', Georgia, serif", fontSize: 24, letterSpacing: '-0.02em', fontWeight: 500 }}>keenplaza</Typography>
   </Box>
 )
 
