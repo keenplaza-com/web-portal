@@ -1,16 +1,16 @@
 // KeenPlaza prototype brand tokens. Single source for the MUI theme, the /system page and every mock.
 export const C = {
-  charcoal: '#242A2E',
-  charcoal2: '#323A3F',
-  teal: '#367C78',
-  tealDeep: '#24524F',
-  tealSoft: '#DCEBE9',
-  sand: '#D9A66C',
-  sandSoft: '#F4E7D5',
-  bg: '#FAF9F6',
+  charcoal: '#000000',
+  charcoal2: '#1E2025',
+  teal: '#5B3DF5',
+  tealDeep: '#4128C9',
+  tealSoft: '#EFECFF',
+  sand: '#C9820F',
+  sandSoft: '#FBEFD9',
+  bg: '#EDEEF1',
   card: '#FFFFFF',
-  muted: '#566066',
-  line: '#E6E2D9',
+  muted: '#676C77',
+  line: '#DADDE3',
   terracotta: '#C4684A',
   sage: '#A9C1B1',
   blush: '#EBCFC4',
@@ -19,15 +19,16 @@ export const C = {
 } as const
 
 export const FONT = {
-  display: "'Fraunces Variable', Georgia, 'Times New Roman', serif",
-  body: "'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
+  // Anek Latin, as in the KeenPlaza admin and console; headings set it narrow (fontStretch 88%)
+  display: "'Anek Latin Variable', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  body: "'Anek Latin Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
 } as const
 
 export const RADIUS = { sm: 10, md: 16, lg: 24, xl: 32, pill: 999 } as const
 export const SHADOW = {
-  card: '0 1px 2px rgba(36,42,46,.05), 0 12px 32px -12px rgba(36,42,46,.14)',
-  float: '0 24px 60px -20px rgba(36,42,46,.35)',
-  frame: '0 40px 90px -30px rgba(36,42,46,.45)'
+  card: '0 1px 2px rgba(20,22,28,.06)',
+  float: '0 2px 8px rgba(20,22,28,.10)',
+  frame: '0 1px 3px rgba(20,22,28,.08)'
 } as const
 export const SPACE = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128] as const
 

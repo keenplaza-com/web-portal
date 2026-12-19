@@ -9,13 +9,13 @@ export const Wrap = ({ children, sx }: { children: ReactNode; sx?: object }) => 
 )
 
 export const Eyebrow = ({ children, light }: { children: ReactNode; light?: boolean }) => (
-  <Typography sx={{ fontSize: 13, fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase', color: light ? C.sand : C.teal, mb: 2 }}>{children}</Typography>
+  <Typography sx={{ fontSize: 17, fontWeight: 600, color: light ? '#C8BCFF' : C.teal, mb: 1.5 }}>{children}</Typography>
 )
 
 export const Display = ({ children, size = 'lg', light, sx, component = 'h2' }: { children: ReactNode; size?: 'xl' | 'lg' | 'md'; light?: boolean; sx?: object; component?: 'h1' | 'h2' | 'h3' }) => {
   const fs = { xl: 'clamp(42px, 5.4vw, 84px)', lg: 'clamp(34px, 4.6vw, 64px)', md: 'clamp(26px, 3vw, 40px)' }[size]
   return (
-    <Typography component={component} sx={{ fontFamily: FONT.display, fontWeight: 400, fontSize: fs, lineHeight: 1.04, letterSpacing: '-0.03em', color: light ? '#fff' : C.charcoal, m: 0, ...sx }}>
+    <Typography component={component} sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: fs, lineHeight: 0.98, letterSpacing: '-0.01em', color: light ? '#fff' : C.charcoal, m: 0, ...sx }}>
       {children}
     </Typography>
   )
@@ -25,28 +25,15 @@ export const Lead = ({ children, light, sx }: { children: ReactNode; light?: boo
   <Typography sx={{ fontSize: { xs: 17, md: 19 }, lineHeight: 1.6, color: light ? 'rgba(255,255,255,.78)' : C.muted, maxWidth: 560, ...sx }}>{children}</Typography>
 )
 
-/** Headline whose lines slide up out of a mask: GSAP animates every `.rl`. */
-export const RevealLines = ({ lines, size = 'xl', light }: { lines: ReactNode[]; size?: 'xl' | 'lg' | 'md'; light?: boolean }) => (
-  <Display component="h1" size={size} light={light}>
-    {lines.map((l, i) => (
-      <Box key={i} component="span" sx={{ display: 'block', overflow: 'hidden', pb: '.08em', mb: '-.08em' }}>
-        <Box component="span" className="rl" sx={{ display: 'block' }}>
-          {l}
-        </Box>
-      </Box>
-    ))}
-  </Display>
-)
-
 type BtnProps = { children: ReactNode; href?: string; onClick?: () => void; kind?: 'primary' | 'light' | 'ghost' | 'sand'; arrow?: boolean; small?: boolean }
 const BTN = {
-  primary: { bg: C.charcoal, hover: C.teal, fg: '#fff', bd: 'transparent' },
+  primary: { bg: C.teal, hover: C.tealDeep, fg: '#fff', bd: 'transparent' },
   light: { bg: '#fff', hover: C.sandSoft, fg: C.charcoal, bd: 'transparent' },
   sand: { bg: C.sand, hover: '#E4B77F', fg: C.charcoal, bd: 'transparent' },
-  ghost: { bg: 'rgba(255,255,255,0)', hover: 'rgba(54,124,120,.1)', fg: C.charcoal, bd: C.charcoal }
+  ghost: { bg: 'rgba(255,255,255,0)', hover: 'rgba(20,22,28,.05)', fg: C.charcoal, bd: '#C5C9D1' }
 }
 /** Motion for React button: lift on hover, press on tap, arrow nudges forward. */
-export function Btn({ children, href, onClick, kind = 'primary', arrow = true, small }: BtnProps) {
+export function Btn({ children, href, onClick, kind = 'primary', arrow = false, small }: BtnProps) {
   const t = BTN[kind]
   const Tag: any = href ? motion.a : motion.button
   return (
@@ -57,9 +44,9 @@ export function Btn({ children, href, onClick, kind = 'primary', arrow = true, s
       animate="rest"
       whileHover="hover"
       whileTap="tap"
-      variants={{ rest: { scale: 1, backgroundColor: t.bg }, hover: { scale: 1.03, backgroundColor: t.hover }, tap: { scale: 0.97 } }}
+      variants={{ rest: { scale: 1, backgroundColor: t.bg }, hover: { backgroundColor: t.hover }, tap: { scale: 0.98 } }}
       transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-      style={{ display: 'inline-flex', alignItems: 'center', gap: 10, border: `1.5px solid ${t.bd}`, color: t.fg, padding: small ? '10px 18px' : '15px 28px', borderRadius: RADIUS.pill, font: `600 ${small ? 14 : 16}px ${FONT.body}`, cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap' }}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 10, border: `1.5px solid ${t.bd}`, color: t.fg, padding: small ? '10px 18px' : '15px 28px', borderRadius: 8, font: `600 ${small ? 14 : 16}px ${FONT.body}`, cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap' }}
     >
       {children}
       {arrow && (
@@ -84,7 +71,7 @@ export function Scaled({ w, h, children, sx }: { w: number; h: number; children:
     return () => ro.disconnect()
   }, [w])
   return (
-    <Box ref={ref} sx={{ width: '100%', height: h * s, position: 'relative', overflow: 'hidden', ...sx }}>
+    <Box ref={ref} sx={{ width: '100%', aspectRatio: `${w} / ${h}`, position: 'relative', overflow: 'hidden', ...sx }}>
       <Box sx={{ width: w, height: h, transform: `scale(${s})`, transformOrigin: 'top left', position: 'absolute', top: 0, left: 0 }}>{children}</Box>
     </Box>
   )
@@ -92,7 +79,7 @@ export function Scaled({ w, h, children, sx }: { w: number; h: number; children:
 
 export const BrowserFrame = ({ url, children, sx }: { url: string; children: ReactNode; sx?: object }) => (
   <Box sx={{ bgcolor: '#fff', borderRadius: '18px', overflow: 'hidden', boxShadow: SHADOW.frame, border: `1px solid ${C.line}`, ...sx }}>
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 2, height: 40, bgcolor: '#F1EEE7', borderBottom: `1px solid ${C.line}` }}>
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 2, height: 40, bgcolor: '#F3F4F6', borderBottom: `1px solid ${C.line}` }}>
       {['#E9A9A0', '#EBCB8B', '#A9C9A4'].map((c) => (
         <Box key={c} sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: c }} />
       ))}
@@ -112,14 +99,18 @@ export const PhoneFrame = ({ children, sx }: { children: ReactNode; sx?: object 
 )
 
 export const Badge = ({ children, tone = 'teal' }: { children: ReactNode; tone?: 'teal' | 'sand' | 'ok' | 'warn' | 'grey' | 'dark' }) => {
-  const m = { teal: [C.tealSoft, C.tealDeep], sand: [C.sandSoft, '#7A4F1B'], ok: ['#DDEFE4', '#1F5A38'], warn: ['#F8E9CC', '#7A4F0B'], grey: ['#EDEAE3', C.charcoal2], dark: [C.charcoal, '#fff'] }[tone]
+  const m = { teal: [C.tealSoft, C.tealDeep], sand: [C.sandSoft, '#7A4F1B'], ok: ['#DDEFE4', '#1F5A38'], warn: ['#F8E9CC', '#7A4F0B'], grey: ['#EEF0F2', C.charcoal2], dark: [C.charcoal, '#fff'] }[tone]
   return <Box component="span" sx={{ display: 'inline-block', px: 1.25, py: '3px', borderRadius: 99, fontSize: 12, fontWeight: 600, bgcolor: m[0], color: m[1], whiteSpace: 'nowrap' }}>{children}</Box>
 }
 
-export const SectionHead = ({ eyebrow, title, text, light, center }: { eyebrow: string; title: ReactNode; text?: ReactNode; light?: boolean; center?: boolean }) => (
+// `eyebrow` is no longer shown: headings stand on their own. Kept in the props as the section's name.
+// Section heads are always left-aligned; `center` is accepted and ignored.
+export const SectionHead = ({ title, text, light }: { eyebrow: string; title: ReactNode; text?: ReactNode; light?: boolean; center?: boolean }) => {
+  const center = false
+  return (
   <Box sx={{ textAlign: center ? 'center' : 'left', mb: { xs: 5, md: 8 }, mx: center ? 'auto' : 0, maxWidth: center ? 760 : 'none' }}>
-    <Eyebrow light={light}>{eyebrow}</Eyebrow>
     <Display light={light} sx={{ maxWidth: center ? 'none' : 820 }}>{title}</Display>
     {text && <Lead light={light} sx={{ mt: 3, mx: center ? 'auto' : 0 }}>{text}</Lead>}
   </Box>
-)
+  )
+}

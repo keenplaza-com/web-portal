@@ -9,7 +9,7 @@ import { Logo, CONCEPTS } from './Shell'
 
 const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <Box sx={{ py: { xs: 5, md: 7 }, borderTop: `1px solid ${C.line}` }}>
-    <Typography sx={{ fontFamily: FONT.display, fontSize: 32, mb: 3 }}>{title}</Typography>
+    <Typography sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 32, mb: 3 }}>{title}</Typography>
     {children}
   </Box>
 )
@@ -50,7 +50,7 @@ export function System() {
 
         <Block title="Typography">
           <Box sx={{ display: 'grid', gap: 3 }}>
-            {[['Display XL', 'Fraunces 400 · clamp 46 to 104', FONT.display, 'clamp(40px, 6vw, 84px)', -0.03], ['Display L', 'Fraunces 400 · clamp 34 to 64', FONT.display, 'clamp(32px, 4vw, 56px)', -0.03], ['Heading', 'Fraunces 400 · 26 to 32', FONT.display, '30px', -0.02], ['Body', 'Inter 400 · 16 to 19 · line 1.6', FONT.body, '18px', 0], ['Label', 'Inter 600 · 13 · caps +14%', FONT.body, '13px', 0.14]].map(([n, spec, f, s, ls]: any) => (
+            {[['Display XL', 'Anek Latin 650 narrow · clamp 46 to 104', FONT.display, 'clamp(40px, 6vw, 84px)', -0.03], ['Display L', 'Anek Latin 650 narrow · clamp 34 to 64', FONT.display, 'clamp(32px, 4vw, 56px)', -0.03], ['Heading', 'Anek Latin 650 narrow · 26 to 32', FONT.display, '30px', -0.02], ['Body', 'Anek Latin 400 · 16 to 19 · line 1.6', FONT.body, '18px', 0], ['Label', 'Anek Latin 600 · 13 · caps +14%', FONT.body, '13px', 0.14]].map(([n, spec, f, s, ls]: any) => (
               <Box key={n} sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '200px 1fr' }, gap: 1, alignItems: 'baseline' }}>
                 <Box><b>{n}</b><Box sx={{ fontSize: 12, color: C.muted }}>{spec}</Box></Box>
                 <Box sx={{ fontFamily: f, fontSize: s, letterSpacing: `${ls}em`, textTransform: n === 'Label' ? 'uppercase' : 'none', fontWeight: n === 'Label' ? 600 : 400, lineHeight: 1.1 }}>Buy it. Book it. One cart.</Box>

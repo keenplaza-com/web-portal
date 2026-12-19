@@ -4,18 +4,14 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Boxes, Check, CreditCard, Globe, Layers, Package, RotateCcw, ShieldCheck, Store, Tag, Truck, Users, Warehouse, CalendarDays, X, ChevronLeft, ChevronRight, LayoutDashboard, ShoppingBag } from 'lucide-react'
 import { gsap, useScrollScene } from './gsap'
 import { ArtCard } from './Art'
-import { Badge, BrowserFrame, Btn, Display, Eyebrow, Lead, PhoneFrame, RevealLines, Scaled, SectionHead, Wrap } from './ui'
+import { Badge, BrowserFrame, Btn, Display, Eyebrow, Lead, PhoneFrame, Scaled, SectionHead, Wrap } from './ui'
 import { AreaChart, BuilderDash, MerchantDash, OrdersDash, ProductsDash, StoreFront } from './mocks'
 import { FEATURES, MERCHANTS, ORDERS, PRODUCTS, RENTALS, USECASES, inr } from './data'
 import { C, FONT, SHADOW } from './tokens'
 
 /* ------------------------------------------------------------------ shared page chrome */
 function Page({ children }: { children: ReactNode }) {
-  const ref = useScrollScene<HTMLDivElement>(() => {
-    gsap.from('.rl', { yPercent: 110, duration: 1, ease: 'power4.out', stagger: 0.1 })
-    gsap.from('.ph-fade', { opacity: 0, y: 20, duration: 0.8, stagger: 0.1, delay: 0.4 })
-    gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => gsap.from(el, { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }))
-  })
+  const ref = useScrollScene<HTMLDivElement>()
   return <Box ref={ref}>{children}</Box>
 }
 
@@ -23,8 +19,7 @@ function PageHero({ eyebrow, lines, text, bg = C.bg, children }: { eyebrow: stri
   return (
     <Box sx={{ bgcolor: bg, pt: { xs: 15, md: 20 }, pb: { xs: 6, md: 10 } }}>
       <Wrap>
-        <Box className="ph-fade"><Eyebrow>{eyebrow}</Eyebrow></Box>
-        <RevealLines size="lg" lines={lines} />
+        <Display component="h1" size="xl">{lines.map((l, i) => <Box key={i} component="span" sx={{ display: 'block' }}>{l}</Box>)}</Display>
         <Lead sx={{ mt: 3 }}><span className="ph-fade" style={{ display: 'block' }}>{text}</span></Lead>
         {children && <Box className="ph-fade" sx={{ mt: 4, display: 'flex', gap: 2, flexWrap: 'wrap' }}>{children}</Box>}
       </Wrap>
@@ -34,7 +29,7 @@ function PageHero({ eyebrow, lines, text, bg = C.bg, children }: { eyebrow: stri
 
 const Note = ({ title, text }: { title: string; text: string }) => (
   <Box className="reveal" sx={{ bgcolor: '#fff', borderRadius: '24px', p: 3, boxShadow: SHADOW.card }}>
-    <Typography sx={{ fontFamily: FONT.display, fontSize: 22, mb: 1 }}>{title}</Typography>
+    <Typography sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 22, mb: 1 }}>{title}</Typography>
     <Typography sx={{ color: C.muted, lineHeight: 1.6, fontSize: 15 }}>{text}</Typography>
   </Box>
 )
@@ -55,14 +50,14 @@ function MobileAdmin({ kind }: { kind: 'overview' | 'orders' | 'products' }) {
   return (
     <Box sx={{ width: 390, height: 800, bgcolor: '#F4F2EC', fontFamily: FONT.body, color: C.charcoal, display: 'flex', flexDirection: 'column', '& *': { boxSizing: 'border-box' } }}>
       <Box sx={{ pt: 6, px: 2.5, pb: 1.5, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Typography sx={{ fontFamily: FONT.display, fontSize: 28 }}>{kind === 'overview' ? 'Today' : kind === 'orders' ? 'Orders' : 'Products'}</Typography>
+        <Typography sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 28 }}>{kind === 'overview' ? 'Today' : kind === 'orders' ? 'Orders' : 'Products'}</Typography>
         <Box sx={{ width: 36, height: 36, borderRadius: '50%', bgcolor: C.teal, color: '#fff', display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 700 }}>SH</Box>
       </Box>
       <Box sx={{ flex: 1, overflow: 'hidden', px: 2.5, display: 'grid', alignContent: 'start', gap: 1.5 }}>
         {kind === 'overview' && (
           <>
             <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.5 }}>
-              {[['Revenue', '₹86,420'], ['Orders', '148'], ['Avg order', '₹584'], ['Low stock', '7']].map(([k, v]) => <Box key={k} sx={{ bgcolor: '#fff', borderRadius: '18px', p: 2 }}><Box sx={{ fontSize: 12, color: C.muted }}>{k}</Box><Box sx={{ fontFamily: FONT.display, fontSize: 26 }}>{v}</Box></Box>)}
+              {[['Revenue', '₹86,420'], ['Orders', '148'], ['Avg order', '₹584'], ['Low stock', '7']].map(([k, v]) => <Box key={k} sx={{ bgcolor: '#fff', borderRadius: '18px', p: 2 }}><Box sx={{ fontSize: 12, color: C.muted }}>{k}</Box><Box sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 26 }}>{v}</Box></Box>)}
             </Box>
             <Box sx={{ bgcolor: '#fff', borderRadius: '18px', p: 2 }}><Box sx={{ fontSize: 13, fontWeight: 600, mb: 1 }}>Last 7 days</Box><AreaChart data={[42, 51, 47, 63, 58, 74, 86]} w={300} h={110} /></Box>
           </>
@@ -107,9 +102,9 @@ export function Platform() {
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: { xs: 5, md: 8 }, alignItems: 'center' }}>
           <Box sx={{ display: 'grid', gap: 2 }}>
             {layers.map(([I, t, x], i) => (
-              <motion.div key={t} className="reveal" whileHover={{ x: 8 }} style={{ background: i === 2 ? C.charcoal : '#fff', color: i === 2 ? '#fff' : C.charcoal, borderRadius: 24, padding: 24, boxShadow: SHADOW.card, display: 'flex', gap: 16, alignItems: 'center', marginLeft: i * 12 }}>
+              <motion.div key={t} className="reveal" style={{ background: i === 2 ? C.charcoal : '#fff', color: i === 2 ? '#fff' : C.charcoal, borderRadius: 24, padding: 24, boxShadow: SHADOW.card, display: 'flex', gap: 16, alignItems: 'center' }}>
                 <Box sx={{ width: 52, height: 52, borderRadius: '16px', bgcolor: i === 2 ? 'rgba(217,166,108,.2)' : C.tealSoft, display: 'grid', placeItems: 'center', flex: 'none' }}><I size={24} color={i === 2 ? C.sand : C.tealDeep} /></Box>
-                <Box><Typography sx={{ fontFamily: FONT.display, fontSize: 24 }}>{t}</Typography><Typography sx={{ opacity: 0.75, fontSize: 15 }}>{x}</Typography></Box>
+                <Box><Typography sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 24 }}>{t}</Typography><Typography sx={{ opacity: 0.75, fontSize: 15 }}>{x}</Typography></Box>
               </motion.div>
             ))}
           </Box>
@@ -128,7 +123,7 @@ export function Platform() {
           <SectionHead light eyebrow="Three kinds of people" title="Built for everyone in the shop." />
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 3 }}>
             {[[Users, 'Shoppers', 'Browse, pay by UPI, card or cash on delivery, and follow the same order timeline the merchant sees.'], [Store, 'Store teams', 'Staff logins with roles manage products, stock, orders and returns.'], [ShieldCheck, 'KeenPlaza team', 'Onboards new businesses, sets them up with you and keeps the platform running.']].map(([I, t, x]: any) => (
-              <Box key={t} className="reveal" sx={{ border: '1px solid rgba(255,255,255,.16)', borderRadius: '24px', p: 3 }}><I size={26} color={C.sand} /><Typography sx={{ fontFamily: FONT.display, fontSize: 26, my: 1.5 }}>{t}</Typography><Typography sx={{ color: 'rgba(255,255,255,.72)', lineHeight: 1.6 }}>{x}</Typography></Box>
+              <Box key={t} className="reveal" sx={{ border: '1px solid rgba(255,255,255,.16)', borderRadius: '24px', p: 3 }}><I size={26} color={C.sand} /><Typography sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 26, my: 1.5 }}>{t}</Typography><Typography sx={{ color: 'rgba(255,255,255,.72)', lineHeight: 1.6 }}>{x}</Typography></Box>
             ))}
           </Box>
         </Wrap>
@@ -148,9 +143,9 @@ export function Features() {
           {FEATURES.map((f, i) => {
             const I = FICON[f.id]
             return (
-              <motion.div key={f.id} className="reveal" whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }} style={{ background: i === 0 ? C.charcoal : f.soon ? 'transparent' : '#fff', color: i === 0 ? '#fff' : C.charcoal, border: f.soon ? `2px dashed ${C.sand}` : '1px solid ' + C.line, borderRadius: 28, padding: 28, boxShadow: f.soon ? 'none' : SHADOW.card, gridColumn: i === 0 ? 'span 2' : undefined }}>
+              <motion.div key={f.id} className="reveal" transition={{ type: 'spring', stiffness: 300, damping: 22 }} style={{ background: i === 0 ? C.charcoal : f.soon ? 'transparent' : '#fff', color: i === 0 ? '#fff' : C.charcoal, border: f.soon ? `2px dashed ${C.sand}` : '1px solid ' + C.line, borderRadius: 28, padding: 28, boxShadow: f.soon ? 'none' : SHADOW.card, gridColumn: i === 0 ? 'span 2' : undefined }}>
                 <Box sx={{ width: 52, height: 52, borderRadius: '16px', bgcolor: i === 0 ? 'rgba(217,166,108,.2)' : C.tealSoft, display: 'grid', placeItems: 'center', mb: 2.5 }}><I size={24} color={i === 0 ? C.sand : C.tealDeep} /></Box>
-                <Typography sx={{ fontFamily: FONT.display, fontSize: 26, mb: 1 }}>{f.title} {f.soon && <Badge tone="sand">Coming soon</Badge>}</Typography>
+                <Typography sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 26, mb: 1 }}>{f.title} {f.soon && <Badge tone="sand">Coming soon</Badge>}</Typography>
                 <Typography sx={{ opacity: i === 0 ? 0.78 : 1, color: i === 0 ? '#fff' : C.muted, lineHeight: 1.6 }}>{f.text}</Typography>
               </motion.div>
             )
@@ -186,9 +181,9 @@ export function Pricing() {
       <Wrap sx={{ pb: { xs: 8, md: 12 } }}>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.3fr 1fr 1fr' }, gap: 3, alignItems: 'stretch' }}>
           {plans.map((p) => (
-            <motion.div key={p.n} className="reveal" whileHover={{ y: -8 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }} style={{ background: p.hot ? C.charcoal : '#fff', color: p.hot ? '#fff' : C.charcoal, borderRadius: 32, padding: 32, boxShadow: SHADOW.card, display: 'flex', flexDirection: 'column', border: p.hot ? 0 : `1px solid ${C.line}` }}>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><Typography sx={{ fontFamily: FONT.display, fontSize: 26 }}>{p.n}</Typography>{p.hot ? <Badge tone="sand">Available now</Badge> : <Badge tone="grey">Concept</Badge>}</Box>
-              <Box sx={{ my: 3 }}><Box component="span" sx={{ fontFamily: FONT.display, fontSize: 60, letterSpacing: '-0.03em' }}>{p.p}</Box><Box component="span" sx={{ ml: 1, opacity: 0.7, fontSize: 14 }}>{p.per}</Box></Box>
+            <motion.div key={p.n} className="reveal" transition={{ type: 'spring', stiffness: 300, damping: 22 }} style={{ background: p.hot ? C.charcoal : '#fff', color: p.hot ? '#fff' : C.charcoal, borderRadius: 32, padding: 32, boxShadow: SHADOW.card, display: 'flex', flexDirection: 'column', border: p.hot ? 0 : `1px solid ${C.line}` }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><Typography sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 26 }}>{p.n}</Typography>{p.hot ? <Badge tone="sand">Available now</Badge> : <Badge tone="grey">Concept</Badge>}</Box>
+              <Box sx={{ my: 3 }}><Box component="span" sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 60, letterSpacing: '-0.03em' }}>{p.p}</Box><Box component="span" sx={{ ml: 1, opacity: 0.7, fontSize: 14 }}>{p.per}</Box></Box>
               <Box sx={{ display: 'grid', gap: 1.5, flex: 1, mb: 4 }}>{p.f.map((f) => <Box key={f} sx={{ display: 'flex', gap: 1.25, fontSize: 15 }}><Check size={18} color={p.hot ? C.sand : C.teal} style={{ flex: 'none', marginTop: 2 }} />{f}</Box>)}</Box>
               <Btn href="#/features" kind={p.hot ? 'sand' : 'ghost'}>{p.cta}</Btn>
             </motion.div>
@@ -310,7 +305,7 @@ function CartDemo() {
           <>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} style={{ position: 'absolute', inset: 0, background: 'rgba(36,42,46,.4)' }} />
             <motion.aside initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', stiffness: 260, damping: 30 }} aria-label="Bag" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 'min(380px, 100%)', background: '#fff', padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between' }}><Typography sx={{ fontFamily: FONT.display, fontSize: 26 }}>Your bag</Typography><Box component="button" aria-label="Close bag" onClick={() => setOpen(false)} sx={{ border: 0, bgcolor: 'transparent', cursor: 'pointer' }}><X /></Box></Box>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between' }}><Typography sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 26 }}>Your bag</Typography><Box component="button" aria-label="Close bag" onClick={() => setOpen(false)} sx={{ border: 0, bgcolor: 'transparent', cursor: 'pointer' }}><X /></Box></Box>
               <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}><Box sx={{ width: 72 }}><ArtCard kind="lamp" tone="sand" bg={C.sandSoft} ratio="1 / 1" /></Box><Box sx={{ flex: 1 }}><b>Brass Arc Lamp</b><Box sx={{ color: C.muted, fontSize: 14 }}>Qty 1</Box></Box><b>₹6,450</b></Box>
               <Box sx={{ p: 1.5, borderRadius: '14px', bgcolor: '#DDEFE4', fontSize: 14, color: '#1F5A38' }}>You have free delivery.</Box>
               <Box sx={{ mt: 'auto', display: 'grid', gap: 1.5 }}><Box sx={{ display: 'flex', justifyContent: 'space-between' }}><span>Total incl. GST</span><b>₹6,450</b></Box><Btn onClick={() => setOpen(false)} arrow={false}>Checkout (demo)</Btn></Box>
@@ -328,8 +323,8 @@ function QuickViewDemo() {
     <Box className="reveal">
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: 3 }}>
         {items.map((x, i) => (
-          <motion.button key={x.id} onClick={() => setP(i)} whileHover={{ y: -6 }} whileTap={{ scale: 0.98 }} aria-label={`Quick view ${x.name}`} style={{ textAlign: 'left', border: 0, background: 'transparent', cursor: 'pointer', padding: 0, font: `400 16px ${FONT.body}`, color: C.charcoal }}>
-            <ArtCard kind={x.kind} tone={x.tone} bg={x.bg} sx={{ borderRadius: '4px' }} /><Box sx={{ mt: 1.5, fontFamily: FONT.display, fontSize: 22 }}>{x.name}</Box><Box sx={{ color: C.muted }}>{inr(x.price)}</Box>
+          <motion.button key={x.id} onClick={() => setP(i)} whileTap={{ scale: 0.98 }} aria-label={`Quick view ${x.name}`} style={{ textAlign: 'left', border: 0, background: 'transparent', cursor: 'pointer', padding: 0, font: `400 16px ${FONT.body}`, color: C.charcoal }}>
+            <ArtCard kind={x.kind} tone={x.tone} bg={x.bg} sx={{ borderRadius: '4px' }} /><Box sx={{ mt: 1.5, fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 22 }}>{x.name}</Box><Box sx={{ color: C.muted }}>{inr(x.price)}</Box>
           </motion.button>
         ))}
       </Box>
@@ -339,7 +334,7 @@ function QuickViewDemo() {
             <motion.div role="dialog" aria-modal="true" aria-label={items[p].name} initial={{ y: 40, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} onClick={(e) => e.stopPropagation()} style={{ background: '#FBF6F1', borderRadius: 8, maxWidth: 760, width: '100%', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', overflow: 'hidden' }}>
               <ArtCard kind={items[p].kind} tone={items[p].tone} bg={items[p].bg} ratio="1 / 1" sx={{ borderRadius: 0 }} />
               <Box sx={{ p: 4, display: 'flex', flexDirection: 'column', gap: 2 }}>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}><Typography sx={{ fontFamily: FONT.display, fontSize: 30 }}>{items[p].name}</Typography><Box component="button" aria-label="Close" onClick={() => setP(null)} sx={{ border: 0, bgcolor: 'transparent', cursor: 'pointer' }}><X /></Box></Box>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}><Typography sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 30 }}>{items[p].name}</Typography><Box component="button" aria-label="Close" onClick={() => setP(null)} sx={{ border: 0, bgcolor: 'transparent', cursor: 'pointer' }}><X /></Box></Box>
                 <b>{inr(items[p].price)}</b>
                 <Box sx={{ display: 'flex', gap: 1 }}>{['XS', 'S', 'M', 'L'].map((s, i) => <Badge key={s} tone={i === 2 ? 'dark' : 'grey'}>{s}</Badge>)}</Box>
                 <Box sx={{ mt: 'auto' }}><Btn onClick={() => setP(null)} arrow={false}>Add to bag</Btn></Box>
@@ -362,7 +357,7 @@ function DateDemo() {
   return (
     <Box className="reveal" sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 4, bgcolor: '#fff', borderRadius: '32px', p: { xs: 3, md: 5 }, boxShadow: SHADOW.card }}>
       <Box>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}><Typography sx={{ fontFamily: FONT.display, fontSize: 26 }}>January 2027</Typography><Box sx={{ display: 'flex', gap: 1 }}><ChevronLeft /><ChevronRight /></Box></Box>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}><Typography sx={{ fontFamily: FONT.display, fontStretch: '88%', fontWeight: 650, fontSize: 26 }}>January 2027</Typography><Box sx={{ display: 'flex', gap: 1 }}><ChevronLeft /><ChevronRight /></Box></Box>
         <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 0.5, textAlign: 'center', fontSize: 13 }}>
           {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <Box key={i} sx={{ color: C.muted, py: 0.5 }}>{d}</Box>)}
           {Array.from({ length: 4 }).map((_, i) => <span key={'e' + i} />)}

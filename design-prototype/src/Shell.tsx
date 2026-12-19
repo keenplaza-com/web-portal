@@ -4,7 +4,7 @@ import { Box, Typography } from '@mui/material'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { LogoMark } from '@keenvector/kvcl'
-import { ScrollTrigger, scrollToTop, useSmoothScroll } from './gsap'
+import { ScrollTrigger, scrollToTop } from './gsap'
 import { C, FONT, SHADOW } from './tokens'
 import { Btn, Wrap } from './ui'
 
@@ -53,10 +53,10 @@ function Nav() {
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [])
-  const link = { whiteSpace: 'nowrap', fontSize: 15, fontWeight: 500, color: C.charcoal, textDecoration: 'none', px: 1.5, py: 1, borderRadius: 99, '&:hover': { bgcolor: 'rgba(54,124,120,.1)' } }
+  const link = { whiteSpace: 'nowrap', fontSize: 15, fontWeight: 500, color: C.charcoal, textDecoration: 'none', px: 1.5, py: 1, borderRadius: '6px', '&:hover': { bgcolor: 'rgba(20,22,28,.05)' } }
   return (
-    <Box component="header" sx={{ position: 'fixed', top: { xs: 10, md: 16 }, left: 0, right: 0, zIndex: 50, display: 'flex', justifyContent: 'center', px: 1.5, pointerEvents: 'none' }}>
-      <Box component="nav" aria-label="Main" sx={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 1, width: '100%', maxWidth: scrolled ? 1000 : 1100, height: scrolled ? 58 : 66, pl: 2.5, pr: 1.25, borderRadius: 99, bgcolor: 'rgba(250,249,246,.82)', backdropFilter: 'blur(18px) saturate(160%)', border: `1px solid ${C.line}`, boxShadow: scrolled ? SHADOW.card : 'none', transition: 'max-width .45s cubic-bezier(.22,1,.36,1), height .3s, box-shadow .3s' }}>
+    <Box component="header" sx={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, bgcolor: '#fff', borderBottom: `1px solid ${scrolled ? C.line : 'transparent'}` }}>
+      <Box component="nav" aria-label="Main" sx={{ display: 'flex', alignItems: 'center', gap: 1, maxWidth: 1240, mx: 'auto', boxSizing: 'border-box', height: 68, px: { xs: 2.5, md: 5 } }}>
         <Logo />
         <Box sx={{ flex: 1 }} />
         <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.5 }}>
@@ -105,7 +105,7 @@ function Nav() {
 function Footer() {
   const col = (title: string, items: { to: string; label: string }[]) => (
     <Box>
-      <Box sx={{ fontSize: 13, fontWeight: 600, letterSpacing: '.12em', textTransform: 'uppercase', color: C.sand, mb: 2 }}>{title}</Box>
+      <Box sx={{ fontSize: 16, fontWeight: 650, color: '#fff', mb: 2 }}>{title}</Box>
       {items.map((i) => <Box key={i.to} component={Link} to={i.to} sx={{ display: 'block', color: 'rgba(255,255,255,.78)', textDecoration: 'none', py: 0.6, fontSize: 15, '&:hover': { color: '#fff' } }}>{i.label}</Box>)}
     </Box>
   )
@@ -123,7 +123,7 @@ function Footer() {
           {col('Storefronts', [...CONCEPTS.slice(4), { to: '/system', label: 'Design system' }])}
         </Box>
         <Box sx={{ mt: 8, pt: 3, borderTop: '1px solid rgba(255,255,255,.14)', display: 'flex', flexWrap: 'wrap', gap: 2, justifyContent: 'space-between', fontSize: 13, color: 'rgba(255,255,255,.6)' }}>
-          <span>© 2026 KeenPlaza · Design prototype, sample data only</span>
+          <span>© 2026 KeenPlaza. Design prototype, sample data only.</span>
           <span>Not connected to any live service</span>
         </Box>
       </Wrap>
@@ -133,7 +133,6 @@ function Footer() {
 
 export function Shell() {
   const { pathname } = useLocation()
-  useSmoothScroll()
   useEffect(() => {
     scrollToTop()
     const t = setTimeout(() => ScrollTrigger.refresh(), 120)

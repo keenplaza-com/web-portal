@@ -13,10 +13,10 @@ export const theme = createTheme({
   shape: { borderRadius: RADIUS.md },
   typography: {
     fontFamily: FONT.body,
-    h1: { fontFamily: FONT.display, fontWeight: 400, letterSpacing: '-0.03em', lineHeight: 1.02 },
-    h2: { fontFamily: FONT.display, fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.08 },
-    h3: { fontFamily: FONT.display, fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.15 },
-    h4: { fontFamily: FONT.display, fontWeight: 500, letterSpacing: '-0.01em' },
+    h1: { fontFamily: FONT.display, fontWeight: 650, fontStretch: '88%', letterSpacing: '-0.01em', lineHeight: 1.02 },
+    h2: { fontFamily: FONT.display, fontWeight: 650, fontStretch: '88%', letterSpacing: '-0.01em', lineHeight: 1.08 },
+    h3: { fontFamily: FONT.display, fontWeight: 650, fontStretch: '88%', letterSpacing: '-0.01em', lineHeight: 1.15 },
+    h4: { fontFamily: FONT.display, fontWeight: 650, fontStretch: '88%', letterSpacing: '-0.01em' },
     button: { textTransform: 'none', fontWeight: 600 }
   },
   components: {
