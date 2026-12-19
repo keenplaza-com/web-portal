@@ -2,6 +2,7 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
 import { Button, ColorModeToggle, Icon, LogoMark, Wordmark } from '@keenvector/kvcl'
 import { leadsOnline } from './api'
 import { WHATSAPP_URL } from './Contact'
+import { ContactPage, PrivacyPage, TermsPage } from './legal'
 import { FeaturesPage, HomePage, PricingPage, UseCasesPage } from './pages'
 
 // KeenPlaza's marketing site (ADR 0016), redesigned 2026-12-19 from design-prototype/: home, features,
@@ -18,12 +19,21 @@ const ROUTES: Record<string, { title: string; page: () => ReactNode }> = {
   '/': { title: 'KeenPlaza — Online store for Indian businesses', page: HomePage },
   '/features': { title: 'Features — KeenPlaza', page: FeaturesPage },
   '/use-cases': { title: 'Use cases — KeenPlaza', page: UseCasesPage },
-  '/pricing': { title: 'Pricing — KeenPlaza', page: PricingPage }
+  '/pricing': { title: 'Pricing — KeenPlaza', page: PricingPage },
+  '/privacy': { title: 'Privacy policy — KeenPlaza', page: PrivacyPage },
+  '/terms': { title: 'Terms of service — KeenPlaza', page: TermsPage },
+  '/contact': { title: 'Contact — KeenPlaza', page: ContactPage }
 }
 const NAV = [
   ['/features', 'Features'],
   ['/use-cases', 'Use cases'],
   ['/pricing', 'Pricing']
+] as const
+
+const LEGAL_NAV = [
+  ['/contact', 'Contact'],
+  ['/privacy', 'Privacy'],
+  ['/terms', 'Terms']
 ] as const
 
 const clean = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p)
@@ -168,7 +178,14 @@ function Footer() {
             </Go>
           </div>
         </div>
-        <p className="mt-14 border-t border-white/15 pt-6 text-sm text-white/60">© {new Date().getFullYear()} KeenPlaza. Online stores for Indian businesses.</p>
+        <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-sm text-white/60">
+          <p className="m-0 flex-1">© {new Date().getFullYear()} KeenPlaza, run by KeenVector. Online stores for Indian businesses.</p>
+          {LEGAL_NAV.map(([to, label]) => (
+            <Go key={to} to={to} className="text-white/60 no-underline hover:text-white">
+              {label}
+            </Go>
+          ))}
+        </div>
       </div>
     </footer>
   )

@@ -17,7 +17,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(features|use-cases|pricing)",
+      "source": "/(features|use-cases|pricing|privacy|terms|contact)",
       "destination": "/index.html"
     }
   ]
