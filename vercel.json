@@ -23,14 +23,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "(?:www\\.)?indoia\\.in"
         }
       ],
-      "destination": "https://keenplaza.com/:path*",
+      "destination": "https://keenplaza.com/$1",
       "permanent": true
     }
   ]
