@@ -8,7 +8,8 @@ export type FeaturePageCopy = {
   /** For search results, 50 to 160 characters. */
   description: string
   /** Files in public/screens, made by scripts/screens.mjs. */
-  screens: { file: string; alt: string }[]
+  /** `admin`: has the store admin's side menu, cropped on phones. */
+  screens: { file: string; alt: string; admin?: true }[]
   steps: string[]
   features: string[]
   faq: { q: string; a: string }[]
@@ -54,8 +55,8 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     intro: 'One count for every size and colour, so you stop selling what you no longer have.',
     description: 'One stock count for every size and colour. Add variants on a grid, count or receive stock by typing, and see what needs restocking.',
     screens: [
-      { file: 'variant-grid.jpg', alt: 'One dress in two colours and three sizes, each with its own code, price and opening stock' },
-      { file: 'stock.jpg', alt: 'The list of items that need restocking, with the count on the shelf and the alert level' }
+      { file: 'variant-grid.jpg', admin: true, alt: 'One dress in two colours and three sizes, each with its own code, price and opening stock' },
+      { file: 'stock.jpg', admin: true, alt: 'The list of items that need restocking, with the count on the shelf and the alert level' }
     ],
     steps: [
       'Add a product with photos',
@@ -88,7 +89,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     intro: 'See what to pack, what is out and what came back. Your customer sees the same steps.',
     description: 'See what to pack, what is out and what came back. Your customer follows the same steps, and online orders refund automatically.',
     screens: [
-      { file: 'orders.jpg', alt: 'Orders waiting to be packed, each with one button for the next step' },
+      { file: 'orders.jpg', admin: true, alt: 'Orders waiting to be packed, each with one button for the next step' },
       { file: 'order-timeline.jpg', alt: 'What the customer sees: each step of the order with its date, now out for delivery' }
     ],
     steps: [
@@ -120,7 +121,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     intro: 'Offers, coupons, GST and delivery charges are added up for you.',
     description: 'Cash on delivery and online payment through your own Razorpay, with offers, coupons, GST and delivery charges added up for you.',
     screens: [
-      { file: 'offers.jpg', alt: 'Running and scheduled offers: percent off, buy 2 get 1 free, and an amount off' }
+      { file: 'offers.jpg', admin: true, alt: 'Running and scheduled offers: percent off, buy 2 get 1 free, and an amount off' }
     ],
     steps: [
       'Set your prices and GST rate',
@@ -136,7 +137,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
       'Coupon codes with usage shown',
       'Delivery options with your own fees',
       'Free delivery above an amount, with "add ₹X more" at checkout',
-      'GST on every bill at your store’s rate',
+      'GST added at the rate you set for your store',
       'MRP and selling price'
     ],
     faq: [
@@ -152,7 +153,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     intro: 'Real reviews on your products, and a record of who buys from you.',
     description: 'Star ratings with a verified purchase badge, customer groups, enquiries and accounts, so new buyers have a reason to trust your shop.',
     screens: [
-      { file: 'reviews.jpg', alt: 'Reviews with stars, the customer’s words and a verified purchase badge' }
+      { file: 'reviews.jpg', admin: true, alt: 'Reviews with stars, the customer’s words and a verified purchase badge' }
     ],
     steps: [
       'A customer orders and receives the product',
@@ -183,7 +184,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     intro: 'Sales, best sellers and repeat customers, from your real orders.',
     description: 'Sales, best sellers, products that did not sell and repeat customers, from your real orders. Download sales and product reports as CSV.',
     screens: [
-      { file: 'reports-sales.jpg', alt: 'Thirty days of sales: revenue, orders, average order, refunds and a chart by day' }
+      { file: 'reports-sales.jpg', admin: true, alt: 'Thirty days of sales: revenue, orders, average order, refunds and a chart by day' }
     ],
     steps: [
       'Orders come in',

@@ -5,15 +5,19 @@ import { ContactBand, Faq, H2, PageHero } from './pages'
 
 /**
  * A picture of the real app (scripts/screens.mjs). On a phone it keeps a readable size and scrolls
- * sideways inside its frame.
+ * sideways inside its frame, starting past the admin's side menu (256 of the picture's 1280 px, so 144 of 720).
  */
-function Screen({ file, alt }: { file: string; alt: string }) {
+function Screen({ file, alt, admin }: { file: string; alt: string; admin?: true }) {
   return (
     <figure className="m-0">
-      <div tabIndex={0} role="group" aria-label={alt} className="overflow-x-auto rounded-[18px] border border-line-strong bg-white">
-        <img src={`/screens/${file}`} alt={alt} width={1280} height={800} loading="lazy" className="block h-auto w-full min-w-[720px]" />
+      <div tabIndex={0} role="group" aria-label="Screenshot, scrolls sideways" className="overflow-x-auto rounded-[18px] border border-line-strong bg-white">
+        <div className={admin ? 'overflow-hidden max-md:w-[576px]' : undefined}>
+          <img src={`/screens/${file}`} alt={alt} width={1280} height={800} loading="lazy" className={`block h-auto w-full min-w-[720px] ${admin ? 'max-md:-ml-36' : ''}`} />
+        </div>
       </div>
-      <figcaption className="mt-3 text-[15px] text-fg-muted">{alt}. Sample data.</figcaption>
+      <figcaption className="mt-3 text-[15px] text-fg-muted">
+        <span aria-hidden="true">{alt}. </span>Sample data.
+      </figcaption>
     </figure>
   )
 }

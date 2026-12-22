@@ -56,7 +56,8 @@ function usePath(initial: string) {
 }
 
 /** In-site link: plain <a href> (works without JS and in a new tab), pushState on a normal click. */
-export function Go({ to, className, children, onClick }: { to: string; className?: string; children: ReactNode; onClick?: () => void }) {
+/** `path`, in menus only: marks the link to the open page for screen readers. */
+export function Go({ to, path, className, children, onClick }: { to: string; path?: string; className?: string; children: ReactNode; onClick?: () => void }) {
   const go = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.()
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
@@ -70,7 +71,7 @@ export function Go({ to, className, children, onClick }: { to: string; className
     else window.scrollTo(0, 0)
   }
   return (
-    <a href={to} className={className} onClick={go}>
+    <a href={to} className={className} onClick={go} aria-current={to === path ? 'page' : undefined}>
       {children}
     </a>
   )
@@ -98,7 +99,7 @@ function Header({ path }: { path: string }) {
         <span className="flex-1" />
         <span className="hidden items-center gap-1 md:flex">
           {NAV.map(([to, label]) => (
-            <Go key={to} to={to} className={link(to)}>
+            <Go key={to} to={to} path={path} className={link(to)}>
               {label}
             </Go>
           ))}
@@ -127,7 +128,7 @@ function Header({ path }: { path: string }) {
         <div id="mk-menu" className="border-t border-line bg-surface md:hidden">
           <div className={`${WRAP} grid py-3`}>
             {[...NAV, [enquiry(path), 'Request a callback'] as const].map(([to, label]) => (
-              <Go key={to} to={to} onClick={() => setOpen(false)} className="kp-heading border-b border-line py-3 text-[26px] text-fg no-underline last:border-0">
+              <Go key={to} to={to} path={path} onClick={() => setOpen(false)} className="kp-heading border-b border-line py-3 text-[26px] text-fg no-underline last:border-0">
                 {label}
               </Go>
             ))}
@@ -155,7 +156,7 @@ function Footer({ path }: { path: string }) {
           <div className={col}>
             <b className="mb-1 font-semibold">KeenPlaza</b>
             {NAV.map(([to, label]) => (
-              <Go key={to} to={to} className={a}>
+              <Go key={to} to={to} path={path} className={a}>
                 {label}
               </Go>
             ))}
@@ -163,7 +164,7 @@ function Footer({ path }: { path: string }) {
           <div className={col}>
             <b className="mb-1 font-semibold">Features</b>
             {FEATURE_PAGES.map((f) => (
-              <Go key={f.slug} to={`/features/${f.slug}`} className={a}>
+              <Go key={f.slug} to={`/features/${f.slug}`} path={path} className={a}>
                 {f.nav}
               </Go>
             ))}
@@ -184,7 +185,7 @@ function Footer({ path }: { path: string }) {
         <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-sm text-white/60">
           <p className="m-0 flex-1">© {new Date().getFullYear()} KeenPlaza, run by KeenVector. Online stores for Indian businesses.</p>
           {LEGAL_NAV.map(([to, label]) => (
-            <Go key={to} to={to} className="text-white/60 no-underline hover:text-white">
+            <Go key={to} to={to} path={path} className="text-white/60 no-underline hover:text-white">
               {label}
             </Go>
           ))}

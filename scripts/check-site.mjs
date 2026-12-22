@@ -24,7 +24,7 @@ const pages = Object.fromEntries(
 const NEVER = /tracking recorded|(within|for) 7 days|Blue ?Dart|warranty reminder|birthday|campaign|workflow|mobile app|chatbot/i
 // Found wrong in review, 2026-12-22: there is no screen to add staff, sales are not in the stock history, typing
 // a count replaces it, packing moves no stock, and only the theme has a preview.
-const WRONG = [/Can my staff log in|Give your team the access/, /History of every stock change/, /type what arrived/, /Pack a red M/, /Preview at desktop/, /Those who bought it/, /With email and a password\. Login/]
+const WRONG = [/Can my staff log in|Give your team the access/, /History of every stock change/, /type what arrived/, /Pack a red M/, /Preview at desktop/, /Those who bought it/, /With email and a password\. Login/, /GST (is )?on every bill|Yes, on every bill/]
 const seen = { title: new Map(), description: new Map() }
 
 function checkImages(name, html) {
@@ -61,10 +61,19 @@ for (const [p, html] of Object.entries(pages)) {
   if (html.includes('id="contact"')) assert.ok(!html.includes('href="/#contact"'), `${p}: every enquiry link stays on this page's own form`)
   checkImages(p, html)
   if (p !== '/privacy' && p !== '/terms') {
-    const bad = NEVER.exec(text(html))
+    // What people see, plus what search results and screen readers say.
+    const said = [text(html), title, description, ...[...html.matchAll(/\b(?:alt|aria-label)="([^"]*)"/g)].map((m) => decode(m[1]))].join(' | ')
+    const bad = NEVER.exec(said)
     assert.ok(!bad, `${p}: must not say "${bad?.[0]}"`)
-    for (const w of WRONG) assert.ok(!w.test(text(html)), `${p}: wrong claim ${w}`)
+    for (const w of WRONG) assert.ok(!w.test(said), `${p}: wrong claim ${w}`)
   }
+}
+
+// The menu and footer tell screen readers which page is open.
+for (const p of paths) {
+  if (p === '/' || p === '/contact') continue
+  for (const [a] of pages[p].matchAll(/<a\b[^>]*>/g)) if (a.includes(`href="${p}"`)) assert.ok(a.includes('aria-current="page"'), `${p}: link to the open page without aria-current: ${a}`)
+  assert.ok(pages[p].includes('aria-current="page"'), `${p}: no link marked as the open page`)
 }
 
 const AREAS = ['online-store', 'products-and-stock', 'orders-and-returns', 'payments-and-pricing', 'customers-and-reviews', 'reports'].map((s) => `/features/${s}`)
@@ -73,6 +82,11 @@ for (const p of AREAS) {
   const main = /<main[\s\S]*<\/main>/.exec(pages[p])[0]
   for (const other of AREAS) if (other !== p) assert.ok(main.includes(`href="${other}"`), `${p} links to ${other}`)
   assert.ok(main.includes('id="contact"') && main.includes('href="#contact"'), `${p}: enquiry button leads to its own form`)
+  // A picture's description is announced once: by its alt text.
+  for (const [, alt] of main.matchAll(/<img\b[^>]*\balt="([^"]+)"/g)) {
+    assert.ok(!main.includes(`aria-label="${alt}"`), `${p}: picture description repeated as a label`)
+    assert.ok(!main.includes(`<figcaption`) || main.includes(`<span aria-hidden="true">${alt}`), `${p}: caption read out again: ${alt}`)
+  }
   assert.ok(/<img\b[^>]*src="\/screens\//.test(main) && text(main).includes('Sample data'), `${p}: has a labelled product screenshot`)
 }
 

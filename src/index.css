@@ -30,6 +30,8 @@ html[data-kv-brand][data-kv-mode="light"] {
   --kv-line: #dadde3;
   --kv-line-strong: #c5c9d1;
 }
+/* Violet text is too dark to read on the dark grounds (2.9:1); use the lighter step there. */
+html[data-kv-mode="dark"] .text-brand-500 { color: var(--color-brand-300); }
 body { font-size: 16px; }
 .kp-heading { font-stretch: 88%; font-weight: 650; letter-spacing: -0.01em; }
 .kp-figure { font-stretch: 75%; font-weight: 600; font-variant-numeric: tabular-nums; }
