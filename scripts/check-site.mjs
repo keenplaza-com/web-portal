@@ -71,6 +71,15 @@ for (const p of AREAS) {
   assert.ok(/<img\b[^>]*src="\/screens\//.test(main) && text(main).includes('Sample data'), `${p}: has a labelled product screenshot`)
 }
 
+const trades = ['Weekly staples, delivered by the shop people already trust.', 'Collections with variants and a brand you control.', 'High-value orders that need careful stock and payments.', 'Bulky goods, several warehouses, one clear stock count.', 'Small-batch products with launches and coupons.']
+for (const t of trades) assert.ok(text(pages['/use-cases']).includes(t), `/use-cases shows: ${t}`)
+assert.equal(count(text(pages['/use-cases']), /A sample day/g), 5, '/use-cases: a sample day for each trade')
+for (const t of ['Reviews buyers can trust', 'Reports without a spreadsheet', 'Count stock by typing']) assert.ok(text(pages['/']).includes(t), `/ shows: ${t}`)
+assert.equal(count(pages['/'], /<details/g), 15, '/: 15 questions')
+assert.equal(count(pages['/pricing'], /<details/g), 3, '/pricing: 3 questions')
+
+assert.ok(text(pages['/features']).includes('Staff logins with roles'), '/features: staff logins')
+
 assert.ok(text(read('/404.html')).includes('That page isn’t here.'), '404 page')
 
 console.log(`site check: ${paths.length} pages ok`)
