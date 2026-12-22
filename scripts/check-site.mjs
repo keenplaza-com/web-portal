@@ -101,6 +101,9 @@ assert.equal(count(pages['/pricing'], /<details/g), 3, '/pricing: 3 questions')
 assert.ok(text(pages['/']).includes('Yes. Tell us who, and we add them for you.'), '/: staff logins are added by us')
 assert.ok(!text(pages['/pricing']).includes('Staff logins with roles'), '/pricing: staff logins are not coming soon, and not self-service')
 
+// KeenPlaza adds GST to orders but makes no bill, and sellers mark delivery steps themselves.
+assert.ok(!/GST bill|delivery tracking/i.test(text(pages['/terms'])), '/terms: promises GST bills or delivery tracking')
+
 assert.ok(text(read('/404.html')).includes('That page isn’t here.'), '404 page')
 
 console.log(`site check: ${paths.length} pages ok`)
