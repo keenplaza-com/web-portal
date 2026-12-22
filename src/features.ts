@@ -97,7 +97,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
       'Mark each step; the customer’s timeline follows'
     ],
     features: [
-      'Views for to pack, payment pending, shipped, returns and closed',
+      'Separate lists for orders to pack, payment pending, shipped, returns and closed',
       'One button for the next step',
       'Today page listing what needs you',
       'Customer order page with a timeline',

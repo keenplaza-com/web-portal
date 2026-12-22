@@ -32,7 +32,7 @@ export function FeaturePage({ copy }: { copy: FeaturePageCopy }) {
       </PageHero>
 
       <section className="bg-page pb-20 md:pb-28">
-        <div className={`${WRAP} grid gap-12`}>
+        <div className={`${WRAP} grid grid-cols-1 gap-12`}>
           {copy.screens.map((s) => (
             <Screen key={s.file} {...s} />
           ))}
