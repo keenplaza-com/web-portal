@@ -10,8 +10,8 @@ const LEGAL = {
     'KeenVector, a sole proprietorship registered in India (Udyam UDYAM-GJ-09-0082566, which lists KeenPlaza as one of its units)',
   location: 'Gandhinagar, Gujarat 382041, India',
   email: 'support@keenvector.in',
-  // Bump when a legal page changes.
-  updated: '20 December 2026'
+  // Bump a page's date when its text changes. The terms date is also `termsVersion` in core-engine's tenant service.
+  updated: { terms: '22 December 2026', privacy: '20 December 2026', contact: '20 December 2026' }
 }
 const phone = CONTACT_PHONE.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2')
 const A = 'font-semibold text-brand-500 underline-offset-2 hover:underline'
@@ -27,12 +27,12 @@ const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
   </a>
 )
 
-function Page({ title, children }: { title: string; children: ReactNode }) {
+function Page({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
   return (
     <section className={`${WRAP} py-16 md:py-24`}>
       <div className="max-w-[760px]">
         <h1 className="kp-heading m-0 text-[clamp(38px,5vw,64px)] leading-none">{title}</h1>
-        <p className="mt-3 text-sm text-fg-muted">Last updated: {LEGAL.updated}</p>
+        <p className="mt-3 text-sm text-fg-muted">Last updated: {updated}</p>
         <div className="mt-10 grid gap-9 text-[17px] leading-relaxed text-fg-muted">{children}</div>
       </div>
     </section>
@@ -50,7 +50,7 @@ function Part({ heading, id, children }: { heading: string; id?: string; childre
 
 export function PrivacyPage() {
   return (
-    <Page title="Privacy policy">
+    <Page title="Privacy policy" updated={LEGAL.updated.privacy}>
       <p>
         This policy explains what data KeenPlaza collects, why, how long we keep it and the choices you have. KeenPlaza
         is operated by {LEGAL.operator}, {LEGAL.location}. "We" means KeenVector.
@@ -156,7 +156,7 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return (
-    <Page title="Terms of service">
+    <Page title="Terms of service" updated={LEGAL.updated.terms}>
       <p>
         These terms apply to KeenPlaza, operated by {LEGAL.operator}. By opening a store or using the service you agree
         to them for yourself and the business you represent. Shoppers buy from the merchant, not from us: the merchant's
@@ -164,8 +164,8 @@ export function TermsPage() {
       </p>
       <Part heading="The service">
         <p>
-          KeenPlaza lets a business run an online store: catalog, stock, offers, GST bills, cash on delivery and online
-          payments through the merchant's own Razorpay account, delivery tracking and returns.
+          KeenPlaza lets a business run an online store: catalog, stock, offers, GST on orders, cash on delivery and online
+          payments through the merchant's own Razorpay account, delivery status and returns.
         </p>
       </Part>
       <Part heading="Your account">
@@ -230,7 +230,7 @@ export function TermsPage() {
 
 export function ContactPage() {
   return (
-    <Page title="Contact">
+    <Page title="Contact" updated={LEGAL.updated.contact}>
       <Part heading="Talk to us">
         <p>
           Email <Mail />
