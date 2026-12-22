@@ -153,7 +153,7 @@ export function HomePage() {
         <div className={WRAP}>
           <h2 className={`${H2} max-w-[820px]`}>Run the whole business from one admin.</h2>
           <div className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.filter((f) => f.home).map((f) => (
+            {FEATURES.map((f) => (
                 <div key={f.title} className="border-t-2 border-fg pt-4">
                   <h3 className="kp-heading m-0 text-[26px]">{f.title}</h3>
                   <p className="mt-2 leading-relaxed text-fg-muted">{f.text}</p>
@@ -255,16 +255,7 @@ export function FeaturesPage() {
               </Go>
             ))}
           </div>
-          <h2 className="kp-heading m-0 mt-14 text-[30px]">In every store</h2>
-          <div className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-            {FEATURES.filter((f) => !f.home).map((f) => (
-              <div key={f.title} className="border-t border-line-strong pt-4">
-                <h3 className="m-0 text-[19px] font-semibold">{f.title}</h3>
-                <p className="mt-1.5 leading-relaxed text-fg-muted">{f.text}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-14 flex flex-wrap items-center gap-2.5 rounded-[24px] bg-[#FBEFD9] p-6 text-[#141414]">
+          <div className="mt-8 flex flex-wrap items-center gap-2.5 rounded-[24px] bg-[#FBEFD9] p-6 text-[#141414]">
             <b className="mr-1">On the roadmap:</b>
             {COMING_SOON.map((r) => (
               <span key={r} className="rounded-full bg-white/70 px-3 py-1 text-sm font-semibold text-[#7A4F1B]">

@@ -22,6 +22,9 @@ const pages = Object.fromEntries(
 // kb/14-market-positioning.md "Do not claim", NOT_IN_V1.md, and wording the site once got wrong
 // (the shop sets return days per product, 0 to 365; it is not a fixed 7).
 const NEVER = /tracking recorded|(within|for) 7 days|Blue ?Dart|warranty reminder|birthday|campaign|workflow|mobile app|chatbot/i
+// Found wrong in review, 2026-12-22: there is no screen to add staff, sales are not in the stock history, typing
+// a count replaces it, packing moves no stock, and only the theme has a preview.
+const WRONG = [/Can my staff log in|Give your team the access/, /History of every stock change/, /type what arrived/, /Pack a red M/, /Preview at desktop/, /Those who bought it/, /With email and a password\. Login/]
 const seen = { title: new Map(), description: new Map() }
 
 function checkImages(name, html) {
@@ -55,10 +58,12 @@ for (const [p, html] of Object.entries(pages)) {
     assert.ok(target, `${p}: dead link ${href}`)
     if (id) assert.ok(target.includes(`id="${id}"`), `${p}: ${href} has no such section`)
   }
+  if (html.includes('id="contact"')) assert.ok(!html.includes('href="/#contact"'), `${p}: every enquiry link stays on this page's own form`)
   checkImages(p, html)
   if (p !== '/privacy' && p !== '/terms') {
     const bad = NEVER.exec(text(html))
     assert.ok(!bad, `${p}: must not say "${bad?.[0]}"`)
+    for (const w of WRONG) assert.ok(!w.test(text(html)), `${p}: wrong claim ${w}`)
   }
 }
 
@@ -75,10 +80,10 @@ const trades = ['Weekly staples, delivered by the shop people already trust.', '
 for (const t of trades) assert.ok(text(pages['/use-cases']).includes(t), `/use-cases shows: ${t}`)
 assert.equal(count(text(pages['/use-cases']), /A sample day/g), 5, '/use-cases: a sample day for each trade')
 for (const t of ['Reviews buyers can trust', 'Reports without a spreadsheet', 'Count stock by typing']) assert.ok(text(pages['/']).includes(t), `/ shows: ${t}`)
-assert.equal(count(pages['/'], /<details/g), 15, '/: 15 questions')
+assert.equal(count(pages['/'], /<details/g), 14, '/: 14 questions')
 assert.equal(count(pages['/pricing'], /<details/g), 3, '/pricing: 3 questions')
 
-assert.ok(text(pages['/features']).includes('Staff logins with roles'), '/features: staff logins')
+assert.ok(!text(pages['/pricing']).split('Coming soon')[0].includes('Staff logins'), '/pricing: staff logins are not in the plan yet')
 
 assert.ok(text(read('/404.html')).includes('That page isn’t here.'), '404 page')
 

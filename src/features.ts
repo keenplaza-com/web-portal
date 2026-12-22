@@ -33,7 +33,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     features: [
       'Your address at yourstore.shop.keenplaza.com, with https',
       'Home page with announcement, banner, tiles and category rows',
-      'Preview at desktop and phone size before you save',
+      'Preview your colours and font at desktop and phone size before you save',
       'Search with suggestions',
       'Filters for category, brand, rating and details you choose, such as fabric',
       'Quick view without leaving the list',
@@ -73,7 +73,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
       'Needs restock list with your own alert level',
       'Several warehouses, with transfers',
       'Stock held during checkout and released if the order is not paid',
-      'History of every stock change'
+      'Recent history of counts, deliveries and transfers'
     ],
     faq: [
       { q: 'What if two people buy the last piece?', a: 'Checkout holds the stock, so only one order gets it.' },
@@ -172,7 +172,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     ],
     faq: [
       { q: 'Can I delete a bad review?', a: 'You can hide it. Its stars then leave the rating.' },
-      { q: 'Who can review?', a: 'Signed-in customers, once per product. Those who bought it get the badge.' },
+      { q: 'Who can review?', a: 'Signed-in customers, once per product. Those who received it get the badge.' },
       { q: 'Do customers need an account?', a: 'Yes, to order. Email and a password, or Google.' }
     ]
   },

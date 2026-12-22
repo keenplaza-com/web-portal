@@ -29,6 +29,9 @@ const LEGAL_NAV = [
 
 const clean = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p)
 
+/** The enquiry form: on this page if it has one (ContactBand), else on the home page. */
+const enquiry = (path: string) => (path === '/' || path === '/use-cases' || (path.startsWith('/features') && path in ROUTES) ? '#contact' : '/#contact')
+
 /** Path routing without a router: a link inside the site pushes history; Back and Forward re-render. */
 function usePath(initial: string) {
   const [path, setPath] = useState(() => clean(initial))
@@ -123,8 +126,8 @@ function Header({ path }: { path: string }) {
       {open ? (
         <div id="mk-menu" className="border-t border-line bg-surface md:hidden">
           <div className={`${WRAP} grid py-3`}>
-            {[...NAV, ['/#contact', 'Request a callback'] as const].map(([to, label]) => (
-              <Go key={to} to={to} className="kp-heading border-b border-line py-3 text-[26px] text-fg no-underline last:border-0">
+            {[...NAV, [enquiry(path), 'Request a callback'] as const].map(([to, label]) => (
+              <Go key={to} to={to} onClick={() => setOpen(false)} className="kp-heading border-b border-line py-3 text-[26px] text-fg no-underline last:border-0">
                 {label}
               </Go>
             ))}
@@ -138,7 +141,7 @@ function Header({ path }: { path: string }) {
   )
 }
 
-function Footer() {
+function Footer({ path }: { path: string }) {
   const col = 'grid content-start gap-2.5 text-[15px]'
   const a = 'text-white/75 no-underline hover:text-white'
   return (
@@ -173,7 +176,7 @@ function Footer() {
             <a href={ADMIN_URL} className={a}>
               Log in
             </a>
-            <Go to="/#contact" className={a}>
+            <Go to={enquiry(path)} className={a}>
               Request a callback
             </Go>
           </div>
@@ -212,7 +215,7 @@ function CallbackBar({ path }: { path: string }) {
           Message us on WhatsApp
         </Button>
       ) : (
-        <Button as="a" href="/#contact" block tabIndex={hidden ? -1 : undefined}>
+        <Button as="a" href={enquiry(path)} block tabIndex={hidden ? -1 : undefined}>
           Request a callback
         </Button>
       )}
@@ -251,7 +254,7 @@ export function App({ initialPath = window.location.pathname }: { initialPath?: 
         <Page />
       </main>
       <CallbackBar path={path} />
-      <Footer />
+      <Footer path={path} />
       <div className="h-[72px] md:hidden" aria-hidden="true" />
     </>
   )
