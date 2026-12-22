@@ -46,6 +46,7 @@ export const FAQ = [
   { q: 'Can I use my own domain?', a: 'Not yet. Every store runs at yourstore.shop.keenplaza.com with its own https address; your own domain is coming soon.' },
   { q: 'How do customers log in?', a: 'With email and a password, or with Google. Login with a one-time code on WhatsApp is coming soon.' },
   { q: 'How do I log in to my store admin?', a: 'At admin.keenplaza.com with your email and password, or Continue with Google.' },
+  { q: 'Can my staff have their own login?', a: 'Yes. Tell us who, and we add them for you.' },
   { q: 'What does it cost to start?', a: 'Nothing during early access. Paid plans are announced before billing launches.' },
   { q: 'What do I need to start?', a: 'Your product photos, prices and a phone number. We help with the rest.' },
   { q: 'Can I sell without online payment?', a: 'Yes. Turn on cash on delivery only.' },
@@ -60,7 +61,7 @@ export const FAQ = [
 
 // One plan until billing exists: nothing enforces tiers, so selling them would promise gates that aren't there.
 export const EARLY_ACCESS = ['Your storefront at yourstore.shop.keenplaza.com', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST on every bill', 'Returns within the days you set, refunds for online orders']
-export const COMING_SOON = ['Your own domain', 'Staff logins with roles', 'Services and bookings', 'Marketplace listings', 'WhatsApp code login', 'Courier booking from the admin']
+export const COMING_SOON = ['Your own domain', 'Services and bookings', 'Marketplace listings', 'WhatsApp code login', 'Courier booking from the admin']
 
 // Use cases: each point is one of the features above, said for that trade. No rental (bookings are not built).
 export const USE_CASES: { id: string; label: string; kind: Kind; tone: Tone; bg: string; head: string; points: string[]; day: { morning: string; afternoon: string; evening: string } }[] = [

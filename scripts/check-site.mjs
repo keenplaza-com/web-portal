@@ -80,10 +80,12 @@ const trades = ['Weekly staples, delivered by the shop people already trust.', '
 for (const t of trades) assert.ok(text(pages['/use-cases']).includes(t), `/use-cases shows: ${t}`)
 assert.equal(count(text(pages['/use-cases']), /A sample day/g), 5, '/use-cases: a sample day for each trade')
 for (const t of ['Reviews buyers can trust', 'Reports without a spreadsheet', 'Count stock by typing']) assert.ok(text(pages['/']).includes(t), `/ shows: ${t}`)
-assert.equal(count(pages['/'], /<details/g), 14, '/: 14 questions')
+assert.equal(count(pages['/'], /<details/g), 15, '/: 15 questions')
 assert.equal(count(pages['/pricing'], /<details/g), 3, '/pricing: 3 questions')
 
-assert.ok(!text(pages['/pricing']).split('Coming soon')[0].includes('Staff logins'), '/pricing: staff logins are not in the plan yet')
+// No screen adds a person: KeenPlaza adds staff by hand, so the site must say to ask us.
+assert.ok(text(pages['/']).includes('Yes. Tell us who, and we add them for you.'), '/: staff logins are added by us')
+assert.ok(!text(pages['/pricing']).includes('Staff logins with roles'), '/pricing: staff logins are not coming soon, and not self-service')
 
 assert.ok(text(read('/404.html')).includes('That page isn’t here.'), '404 page')
 
