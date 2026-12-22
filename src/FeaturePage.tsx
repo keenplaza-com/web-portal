@@ -3,6 +3,21 @@ import { Go, SIGNUP_URL, WRAP } from './App'
 import { FEATURE_PAGES, type FeaturePageCopy } from './features'
 import { ContactBand, Faq, H2, PageHero } from './pages'
 
+/**
+ * A picture of the real app (scripts/screens.mjs). On a phone it keeps a readable size and scrolls
+ * sideways inside its frame.
+ */
+function Screen({ file, alt }: { file: string; alt: string }) {
+  return (
+    <figure className="m-0">
+      <div tabIndex={0} role="group" aria-label={alt} className="overflow-x-auto rounded-[18px] border border-line-strong bg-white">
+        <img src={`/screens/${file}`} alt={alt} width={1280} height={800} loading="lazy" className="block h-auto w-full min-w-[720px]" />
+      </div>
+      <figcaption className="mt-3 text-[15px] text-fg-muted">{alt}. Sample data.</figcaption>
+    </figure>
+  )
+}
+
 /** One page under /features: what it is, how it works, everything in it, questions, and the other areas. */
 export function FeaturePage({ copy }: { copy: FeaturePageCopy }) {
   return (
@@ -15,6 +30,14 @@ export function FeaturePage({ copy }: { copy: FeaturePageCopy }) {
           Request a callback
         </Button>
       </PageHero>
+
+      <section className="bg-page pb-20 md:pb-28">
+        <div className={`${WRAP} grid gap-12`}>
+          {copy.screens.map((s) => (
+            <Screen key={s.file} {...s} />
+          ))}
+        </div>
+      </section>
 
       <section className="bg-surface py-20 md:py-28">
         <div className={WRAP}>

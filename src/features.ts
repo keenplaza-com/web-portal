@@ -21,7 +21,10 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     head: 'A shop that looks like yours.',
     intro: 'Customers stop asking for photos and prices in chat. They open your link, browse and order.',
     description: 'Your own online store on KeenPlaza: your colours and home page, search and filters, quick view, and pages for your story and policies.',
-    screens: [],
+    screens: [
+      { file: 'store-home.jpg', alt: 'A clothing store’s home page: its name, a large banner and its product categories' },
+      { file: 'product-page.jpg', alt: 'A dress on the store, with colour dots, sizes, rating, price and stock' }
+    ],
     steps: [
       'Pick your colours, corners and heading font',
       'Fill your home page: banner, tiles, shop details',
@@ -50,7 +53,10 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     head: 'Know what is on the shelf.',
     intro: 'One count for every size and colour, so you stop selling what you no longer have.',
     description: 'One stock count for every size and colour. Add variants on a grid, count or receive stock by typing, and see what needs restocking.',
-    screens: [],
+    screens: [
+      { file: 'variant-grid.jpg', alt: 'One dress in two colours and three sizes, each with its own code, price and opening stock' },
+      { file: 'stock.jpg', alt: 'The list of items that need restocking, with the count on the shelf and the alert level' }
+    ],
     steps: [
       'Add a product with photos',
       'Tick its colours and sizes; each gets its own price and stock',
@@ -81,7 +87,10 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     head: 'Every order, one clear next step.',
     intro: 'See what to pack, what is out and what came back. Your customer sees the same steps.',
     description: 'See what to pack, what is out and what came back. Your customer follows the same steps, and online orders refund automatically.',
-    screens: [],
+    screens: [
+      { file: 'orders.jpg', alt: 'Orders waiting to be packed, each with one button for the next step' },
+      { file: 'order-timeline.jpg', alt: 'What the customer sees: each step of the order with its date, now out for delivery' }
+    ],
     steps: [
       'The order arrives with its stock held',
       'You pack it and hand it to your courier',
@@ -110,7 +119,9 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     head: 'The right total, every time.',
     intro: 'Offers, coupons, GST and delivery charges are added up for you.',
     description: 'Cash on delivery and online payment through your own Razorpay, with offers, coupons, GST and delivery charges added up for you.',
-    screens: [],
+    screens: [
+      { file: 'offers.jpg', alt: 'Running and scheduled offers: percent off, buy 2 get 1 free, and an amount off' }
+    ],
     steps: [
       'Set your prices and GST rate',
       'Add offers, coupons and a free-delivery amount',
@@ -140,7 +151,9 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     head: 'Give new buyers a reason to trust you.',
     intro: 'Real reviews on your products, and a record of who buys from you.',
     description: 'Star ratings with a verified purchase badge, customer groups, enquiries and accounts, so new buyers have a reason to trust your shop.',
-    screens: [],
+    screens: [
+      { file: 'reviews.jpg', alt: 'Reviews with stars, the customer’s words and a verified purchase badge' }
+    ],
     steps: [
       'A customer orders and receives the product',
       'They rate it on your store',
@@ -168,8 +181,10 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     nav: 'Reports',
     head: 'See what sells, and what sits.',
     intro: 'Sales, best sellers and repeat customers, from your real orders.',
-    description: 'Sales, best sellers, products that did not sell and repeat customers, from your real orders. Download any report as CSV.',
-    screens: [],
+    description: 'Sales, best sellers, products that did not sell and repeat customers, from your real orders. Download sales and product reports as CSV.',
+    screens: [
+      { file: 'reports-sales.jpg', alt: 'Thirty days of sales: revenue, orders, average order, refunds and a chart by day' }
+    ],
     steps: [
       'Orders come in',
       'Reports fill themselves',
@@ -183,10 +198,10 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
       'Products that did not sell',
       'New and returning customers, and repeat rate',
       'Top customers',
-      'CSV downloads'
+      'CSV downloads for sales and products'
     ],
     faq: [
-      { q: 'Can I open reports in Excel?', a: 'Yes. Download the CSV and open it.' },
+      { q: 'Can I open reports in Excel?', a: 'Yes. Sales and product reports download as CSV files, which Excel opens.' },
       { q: 'Do you count visitors?', a: 'No. Reports cover orders, products and customers.' }
     ]
   }

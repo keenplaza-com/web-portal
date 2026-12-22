@@ -68,6 +68,7 @@ for (const p of AREAS) {
   const main = /<main[\s\S]*<\/main>/.exec(pages[p])[0]
   for (const other of AREAS) if (other !== p) assert.ok(main.includes(`href="${other}"`), `${p} links to ${other}`)
   assert.ok(main.includes('id="contact"') && main.includes('href="#contact"'), `${p}: enquiry button leads to its own form`)
+  assert.ok(/<img\b[^>]*src="\/screens\//.test(main) && text(main).includes('Sample data'), `${p}: has a labelled product screenshot`)
 }
 
 assert.ok(text(read('/404.html')).includes('That page isn’t here.'), '404 page')
