@@ -2,14 +2,14 @@ import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// robots.txt and sitemap.xml name this build's own domain (keenplaza.in or keenplaza.com).
+// robots.txt names this build's own domain (keenplaza.in or keenplaza.com); scripts/prerender.mjs writes
+// sitemap.xml from the routes.
 function seoFiles(site: string): Plugin {
   return {
     name: 'seo-files',
     apply: 'build',
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n` })
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/features", "/use-cases", "/pricing", "/privacy", "/terms", "/contact"].map((p) => `  <url><loc>${site}${p}</loc></url>\n`).join("")}</urlset>\n` })
     }
   }
 }

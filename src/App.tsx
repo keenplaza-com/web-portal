@@ -2,28 +2,18 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
 import { Button, ColorModeToggle, Icon, LogoMark, Wordmark } from '@keenvector/kvcl'
 import { leadsOnline } from './api'
 import { WHATSAPP_URL } from './Contact'
-import { ContactPage, PrivacyPage, TermsPage } from './legal'
-import { FeaturesPage, HomePage, PricingPage, UseCasesPage } from './pages'
+import { NOT_FOUND_TITLE, ROUTES } from './routes'
 
 // KeenPlaza's marketing site (ADR 0016), redesigned 2026-12-19 from design-prototype/: home, features,
 // use cases and pricing (owner decision on docs/01_Platform/architecture/redesign-port-gap-analysis.md).
-// Public, no login, no tenant; the only call is the lead form. Paths are real (/features …): nginx
-// (plaza-chart) and vercel.json send every path to index.html.
+// Public, no login, no tenant; the only call is the lead form. Paths are real (/features …): the
+// build writes an HTML file for each (scripts/prerender.mjs).
 
 export const ADMIN_URL = import.meta.env.VITE_ADMIN_URL ?? 'http://localhost:5173'
 // Self sign-up lives in the store admin; ?signup opens its Sign up tab.
 export const SIGNUP_URL = `${ADMIN_URL}/?signup`
 export const WRAP = 'mx-auto w-full max-w-[1240px] px-5 md:px-10'
 
-const ROUTES: Record<string, { title: string; page: () => ReactNode }> = {
-  '/': { title: 'KeenPlaza — Online store for Indian businesses', page: HomePage },
-  '/features': { title: 'Features — KeenPlaza', page: FeaturesPage },
-  '/use-cases': { title: 'Use cases — KeenPlaza', page: UseCasesPage },
-  '/pricing': { title: 'Pricing — KeenPlaza', page: PricingPage },
-  '/privacy': { title: 'Privacy policy — KeenPlaza', page: PrivacyPage },
-  '/terms': { title: 'Terms of service — KeenPlaza', page: TermsPage },
-  '/contact': { title: 'Contact — KeenPlaza', page: ContactPage }
-}
 const NAV = [
   ['/features', 'Features'],
   ['/use-cases', 'Use cases'],
@@ -39,8 +29,8 @@ const LEGAL_NAV = [
 const clean = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p)
 
 /** Path routing without a router: a link inside the site pushes history; Back and Forward re-render. */
-function usePath() {
-  const [path, setPath] = useState(() => clean(window.location.pathname))
+function usePath(initial: string) {
+  const [path, setPath] = useState(() => clean(initial))
   useEffect(() => {
     const on = () => setPath(clean(window.location.pathname))
     window.addEventListener('popstate', on)
@@ -48,7 +38,8 @@ function usePath() {
   }, [])
   useEffect(() => {
     const r = ROUTES[path]
-    document.title = r?.title ?? 'Page not found — KeenPlaza'
+    document.title = r?.title ?? NOT_FOUND_TITLE
+    if (r) document.querySelector('meta[name="description"]')?.setAttribute('content', r.description)
     // canonical and og:url follow the page; the site's origin comes from index.html (VITE_SITE_URL)
     const canon = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (canon) {
@@ -233,8 +224,9 @@ function NotFound() {
   )
 }
 
-export function App() {
-  const path = usePath()
+// initialPath: the build renders each page without a browser (src/prerender.tsx).
+export function App({ initialPath = window.location.pathname }: { initialPath?: string }) {
+  const path = usePath(initialPath)
   const Page = ROUTES[path]?.page ?? NotFound
   // a link to /#contact from another page lands on the form
   useEffect(() => {

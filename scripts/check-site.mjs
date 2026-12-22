@@ -1,0 +1,66 @@
+// Runs at the end of `npm run build`: reads the HTML the build wrote and fails on a missing page,
+// a repeated title, a dead link, a heavy or undescribed picture, or a claim the product cannot keep.
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, statSync } from 'node:fs'
+
+const DIST = new URL('../dist', import.meta.url).pathname
+const read = (f) => readFileSync(DIST + f, 'utf8')
+const decode = (s) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+const text = (html) => decode(html.replace(/<!-- -->/g, '').replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '))
+const count = (html, re) => (html.match(re) ?? []).length
+
+const paths = [...read('/sitemap.xml').matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/')
+assert.ok(paths.length >= 7, 'sitemap lists the pages')
+const fileOf = (p) => (p === '/' ? '/index.html' : `${p}/index.html`)
+const pages = Object.fromEntries(
+  paths.map((p) => {
+    assert.ok(existsSync(DIST + fileOf(p)), `dist${fileOf(p)} exists`)
+    return [p, read(fileOf(p))]
+  })
+)
+
+// kb/14-market-positioning.md "Do not claim", NOT_IN_V1.md, and wording the site once got wrong.
+const NEVER = /tracking recorded|days you set|Blue ?Dart|warranty reminder|birthday|campaign|workflow|mobile app|chatbot/i
+const seen = { title: new Map(), description: new Map() }
+
+function checkImages(name, html) {
+  for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
+    assert.ok(/\balt="[^"]+"/.test(img), `${name}: picture without alt text: ${img}`)
+    const src = /\bsrc="([^"]+)"/.exec(img)[1]
+    assert.ok(existsSync(DIST + src), `${name}: missing picture ${src}`)
+    assert.ok(statSync(DIST + src).size <= 200 * 1024, `${name}: ${src} is over 200 KB`)
+  }
+}
+
+for (const [p, html] of Object.entries(pages)) {
+  assert.equal(count(html, /<h1[\s>]/g), 1, `${p}: exactly one h1`)
+  const title = decode(/<title>([^<]*)<\/title>/.exec(html)[1])
+  const description = decode(/<meta name="description" content="([^"]*)"/.exec(html)[1])
+  for (const [kind, value] of Object.entries({ title, description })) {
+    assert.ok(!seen[kind].has(value), `${p}: same ${kind} as ${seen[kind].get(value)}`)
+    seen[kind].set(value, p)
+  }
+  assert.ok(description.length >= 50 && description.length <= 160, `${p}: description is ${description.length} characters`)
+  const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)[1]
+  assert.equal(new URL(canonical).pathname, p, `${p}: canonical`)
+  assert.ok(html.includes(`<meta property="og:url" content="${canonical}"`), `${p}: og:url`)
+  assert.ok(decode(html).includes(`<meta property="og:title" content="${title}"`), `${p}: og:title`)
+
+  for (const [, raw] of html.slice(html.indexOf('<body')).matchAll(/\bhref="([^"]+)"/g)) {
+    const href = decode(raw)
+    if (!/^[/#]/.test(href)) continue
+    const [to, id] = href.split('#')
+    const target = pages[to || p]
+    assert.ok(target, `${p}: dead link ${href}`)
+    if (id) assert.ok(target.includes(`id="${id}"`), `${p}: ${href} has no such section`)
+  }
+  checkImages(p, html)
+  if (p !== '/privacy' && p !== '/terms') {
+    const bad = NEVER.exec(text(html))
+    assert.ok(!bad, `${p}: must not say "${bad?.[0]}"`)
+  }
+}
+
+assert.ok(text(read('/404.html')).includes('That page isn’t here.'), '404 page')
+
+console.log(`site check: ${paths.length} pages ok`)

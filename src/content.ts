@@ -9,7 +9,7 @@ export const FEATURES: { title: string; text: string; soon?: boolean }[] = [
   { title: 'Pricing that sells', text: 'Offers on products or whole categories, coupon codes, GST on every bill, free delivery above an amount you set. Every total is computed server-side.' },
   { title: 'Stock you can trust', text: 'Per-warehouse ledger, checkout holds that expire on their own, low-stock alerts, transfers.' },
   { title: 'Cash or online', text: 'Cash on delivery and online payment through your own Razorpay account. Turn either off per store.' },
-  { title: 'Delivery, tracked', text: 'Ship with your courier and record each step: shipped, out for delivery, delivered. Customers follow the same timeline. Courier booking from the admin is coming soon.' },
+  { title: 'Delivery, tracked', text: 'Ship with your courier and mark each step: shipped, out for delivery, delivered. Customers follow the same timeline. Courier booking from the admin is coming soon.' },
   { title: 'Returns and refunds', text: 'Customers request a return within 7 days; you accept or decline. Online orders refund automatically.' },
   { title: 'Email and password login', text: 'You and your customers sign in with email and a password; you can also continue with Google. A WhatsApp code login is coming soon.' },
   { title: 'Staff logins with roles', text: 'Give your team the access they need and nothing more.' },
@@ -35,9 +35,9 @@ export const ORDER_STEPS = [
   { title: 'Paid', text: 'Online through your Razorpay, or cash on delivery' },
   { title: 'Confirmed', text: 'Prices as your offers set them' },
   { title: 'Packed', text: 'Marked by you or your team' },
-  { title: 'Shipped', text: 'With your courier, tracking recorded' },
+  { title: 'Shipped', text: 'Handed to your courier' },
   { title: 'Out for delivery', text: 'The customer sees the same step' },
-  { title: 'Delivered', text: 'Returns open for the days you set' }
+  { title: 'Delivered', text: 'Returns open for 7 days' }
 ]
 
 export const FAQ = [
