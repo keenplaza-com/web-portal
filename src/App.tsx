@@ -2,28 +2,19 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
 import { Button, ColorModeToggle, Icon, LogoMark, Wordmark } from '@keenvector/kvcl'
 import { leadsOnline } from './api'
 import { WHATSAPP_URL } from './Contact'
-import { ContactPage, PrivacyPage, TermsPage } from './legal'
-import { FeaturesPage, HomePage, PricingPage, UseCasesPage } from './pages'
+import { FEATURE_PAGES } from './features'
+import { NOT_FOUND_TITLE, ROUTES } from './routes'
 
 // KeenPlaza's marketing site (ADR 0016), redesigned 2026-12-19 from design-prototype/: home, features,
 // use cases and pricing (owner decision on docs/01_Platform/architecture/redesign-port-gap-analysis.md).
-// Public, no login, no tenant; the only call is the lead form. Paths are real (/features …): nginx
-// (plaza-chart) and vercel.json send every path to index.html.
+// Public, no login, no tenant; the only call is the lead form. Paths are real (/features …): the
+// build writes an HTML file for each (scripts/prerender.mjs).
 
 export const ADMIN_URL = import.meta.env.VITE_ADMIN_URL ?? 'http://localhost:5173'
 // Self sign-up lives in the store admin; ?signup opens its Sign up tab.
 export const SIGNUP_URL = `${ADMIN_URL}/?signup`
 export const WRAP = 'mx-auto w-full max-w-[1240px] px-5 md:px-10'
 
-const ROUTES: Record<string, { title: string; page: () => ReactNode }> = {
-  '/': { title: 'KeenPlaza — Online store for Indian businesses', page: HomePage },
-  '/features': { title: 'Features — KeenPlaza', page: FeaturesPage },
-  '/use-cases': { title: 'Use cases — KeenPlaza', page: UseCasesPage },
-  '/pricing': { title: 'Pricing — KeenPlaza', page: PricingPage },
-  '/privacy': { title: 'Privacy policy — KeenPlaza', page: PrivacyPage },
-  '/terms': { title: 'Terms of service — KeenPlaza', page: TermsPage },
-  '/contact': { title: 'Contact — KeenPlaza', page: ContactPage }
-}
 const NAV = [
   ['/features', 'Features'],
   ['/use-cases', 'Use cases'],
@@ -38,9 +29,12 @@ const LEGAL_NAV = [
 
 const clean = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p)
 
+/** The enquiry form: on this page if it has one (ContactBand), else on the home page. */
+const enquiry = (path: string) => (path === '/' || path === '/use-cases' || (path.startsWith('/features') && path in ROUTES) ? '#contact' : '/#contact')
+
 /** Path routing without a router: a link inside the site pushes history; Back and Forward re-render. */
-function usePath() {
-  const [path, setPath] = useState(() => clean(window.location.pathname))
+function usePath(initial: string) {
+  const [path, setPath] = useState(() => clean(initial))
   useEffect(() => {
     const on = () => setPath(clean(window.location.pathname))
     window.addEventListener('popstate', on)
@@ -48,7 +42,8 @@ function usePath() {
   }, [])
   useEffect(() => {
     const r = ROUTES[path]
-    document.title = r?.title ?? 'Page not found — KeenPlaza'
+    document.title = r?.title ?? NOT_FOUND_TITLE
+    if (r) document.querySelector('meta[name="description"]')?.setAttribute('content', r.description)
     // canonical and og:url follow the page; the site's origin comes from index.html (VITE_SITE_URL)
     const canon = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (canon) {
@@ -95,7 +90,7 @@ function Header({ path }: { path: string }) {
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(false), [path])
   const link = (to: string) =>
-    `rounded-md px-3 py-2 text-[15px] no-underline transition-colors hover:bg-fg/5 ${path === to ? 'font-semibold text-fg' : 'text-fg-muted hover:text-fg'}`
+    `rounded-md px-3 py-2 text-[15px] no-underline transition-colors hover:bg-fg/5 ${path === to || path.startsWith(`${to}/`) ? 'font-semibold text-fg' : 'text-fg-muted hover:text-fg'}`
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-surface">
       <nav aria-label="Main" className={`${WRAP} flex h-[68px] items-center gap-2`}>
@@ -111,7 +106,7 @@ function Header({ path }: { path: string }) {
         <span className="max-sm:hidden">
           <ColorModeToggle />
         </span>
-        <a href={ADMIN_URL} className={`${link('')} font-semibold !text-fg max-sm:hidden`}>
+        <a href={ADMIN_URL} className={`${link(ADMIN_URL)} font-semibold !text-fg max-sm:hidden`}>
           Log in
         </a>
         <Button as="a" href={SIGNUP_URL} size="sm" className="whitespace-nowrap">
@@ -131,8 +126,8 @@ function Header({ path }: { path: string }) {
       {open ? (
         <div id="mk-menu" className="border-t border-line bg-surface md:hidden">
           <div className={`${WRAP} grid py-3`}>
-            {[...NAV, ['/#contact', 'Request a callback'] as const].map(([to, label]) => (
-              <Go key={to} to={to} className="kp-heading border-b border-line py-3 text-[26px] text-fg no-underline last:border-0">
+            {[...NAV, [enquiry(path), 'Request a callback'] as const].map(([to, label]) => (
+              <Go key={to} to={to} onClick={() => setOpen(false)} className="kp-heading border-b border-line py-3 text-[26px] text-fg no-underline last:border-0">
                 {label}
               </Go>
             ))}
@@ -146,13 +141,13 @@ function Header({ path }: { path: string }) {
   )
 }
 
-function Footer() {
+function Footer({ path }: { path: string }) {
   const col = 'grid content-start gap-2.5 text-[15px]'
   const a = 'text-white/75 no-underline hover:text-white'
   return (
     <footer className="bg-[#000] pt-16 pb-8 text-white md:pt-24" data-kv-mode="dark">
       <div className={WRAP}>
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
             <Brand slogan />
             <p className="mt-5 max-w-[32ch] text-[15px] text-white/65">Online stores for Indian businesses. ₹, GST and cash on delivery built in.</p>
@@ -166,6 +161,14 @@ function Footer() {
             ))}
           </div>
           <div className={col}>
+            <b className="mb-1 font-semibold">Features</b>
+            {FEATURE_PAGES.map((f) => (
+              <Go key={f.slug} to={`/features/${f.slug}`} className={a}>
+                {f.nav}
+              </Go>
+            ))}
+          </div>
+          <div className={col}>
             <b className="mb-1 font-semibold">Your store</b>
             <a href={SIGNUP_URL} className={a}>
               Sign up
@@ -173,7 +176,7 @@ function Footer() {
             <a href={ADMIN_URL} className={a}>
               Log in
             </a>
-            <Go to="/#contact" className={a}>
+            <Go to={enquiry(path)} className={a}>
               Request a callback
             </Go>
           </div>
@@ -212,7 +215,7 @@ function CallbackBar({ path }: { path: string }) {
           Message us on WhatsApp
         </Button>
       ) : (
-        <Button as="a" href="/#contact" block tabIndex={hidden ? -1 : undefined}>
+        <Button as="a" href={enquiry(path)} block tabIndex={hidden ? -1 : undefined}>
           Request a callback
         </Button>
       )}
@@ -233,8 +236,9 @@ function NotFound() {
   )
 }
 
-export function App() {
-  const path = usePath()
+// initialPath: the build renders each page without a browser (src/prerender.tsx).
+export function App({ initialPath = window.location.pathname }: { initialPath?: string }) {
+  const path = usePath(initialPath)
   const Page = ROUTES[path]?.page ?? NotFound
   // a link to /#contact from another page lands on the form
   useEffect(() => {
@@ -250,7 +254,7 @@ export function App() {
         <Page />
       </main>
       <CallbackBar path={path} />
-      <Footer />
+      <Footer path={path} />
       <div className="h-[72px] md:hidden" aria-hidden="true" />
     </>
   )

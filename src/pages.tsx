@@ -1,17 +1,18 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Button, Icon } from '@keenvector/kvcl'
 import { leadsOnline } from './api'
 import { ArtCard, type Kind, type Tone } from './Art'
 import { DirectContact, LeadForm } from './Contact'
 import { COMING_SOON, EARLY_ACCESS, FACTS, FAQ, FEATURES, ORDER_STEPS, STEPS, USE_CASES } from './content'
+import { FEATURE_PAGES } from './features'
 import { ADMIN_URL, Go, SIGNUP_URL, WRAP } from './App'
 
 /* ------------------------------------------------------------------ shared pieces */
 const H1 = 'kp-heading m-0 text-[clamp(42px,5.4vw,84px)] leading-[0.98]'
-const H2 = 'kp-heading m-0 text-[clamp(34px,4.6vw,64px)] leading-[1.02]'
+export const H2 = 'kp-heading m-0 text-[clamp(34px,4.6vw,64px)] leading-[1.02]'
 const LEAD = 'mt-6 max-w-[560px] text-[17px] leading-relaxed md:text-[19px]'
 
-function PageHero({ lines, text, children }: { lines: string[]; text: string; children?: ReactNode }) {
+export function PageHero({ lines, text, children }: { lines: string[]; text: string; children?: ReactNode }) {
   return (
     <section className="bg-page pt-16 pb-12 md:pt-24 md:pb-20">
       <div className={WRAP}>
@@ -29,7 +30,7 @@ function PageHero({ lines, text, children }: { lines: string[]; text: string; ch
   )
 }
 
-function Faq({ items }: { items: { q: string; a: string }[] }) {
+export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="border-t border-line">
       {items.map((f) => (
@@ -77,7 +78,7 @@ function ExampleStore({ name, url, head, kind, tone, bg, accent }: { name: strin
   )
 }
 
-function ContactBand() {
+export function ContactBand() {
   return (
     <section id="contact" className="scroll-mt-20 bg-brand-500 py-20 text-white md:py-28">
       <div className={`${WRAP} grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]`}>
@@ -152,9 +153,7 @@ export function HomePage() {
         <div className={WRAP}>
           <h2 className={`${H2} max-w-[820px]`}>Run the whole business from one admin.</h2>
           <div className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.filter((f) => !f.soon)
-              .slice(0, 6)
-              .map((f) => (
+            {FEATURES.map((f) => (
                 <div key={f.title} className="border-t-2 border-fg pt-4">
                   <h3 className="kp-heading m-0 text-[26px]">{f.title}</h3>
                   <p className="mt-2 leading-relaxed text-fg-muted">{f.text}</p>
@@ -237,19 +236,23 @@ export function FeaturesPage() {
       <section className="bg-page pb-20 md:pb-28">
         <div className={WRAP}>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((f, i) => (
-              <article
-                key={f.title}
-                className={`rounded-[24px] p-7 ${
-                  i === 0 ? 'bg-[#000] text-white sm:col-span-2' : f.soon ? 'border-2 border-dashed border-[#C9820F]' : 'border border-line bg-surface'
-                }`}
+            {FEATURE_PAGES.map((f) => (
+              <Go
+                key={f.slug}
+                to={`/features/${f.slug}`}
+                className="flex flex-col rounded-[24px] border border-line bg-surface p-7 text-fg no-underline transition-colors hover:border-brand-500"
               >
-                <h2 className="kp-heading m-0 flex flex-wrap items-center gap-3 text-[28px]">
-                  {f.title}
-                  {f.soon ? <span className="rounded-full bg-[#FBEFD9] px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal [font-stretch:100%] text-[#7A4F1B]">Coming soon</span> : null}
-                </h2>
-                <p className={`mt-3 leading-relaxed ${i === 0 ? 'text-white/80' : 'text-fg-muted'}`}>{f.text}</p>
-              </article>
+                <h2 className="kp-heading m-0 text-[28px]">{f.nav}</h2>
+                <p className="mt-3 leading-relaxed text-fg-muted">{f.intro}</p>
+                <ul className="m-0 mt-5 grid list-none gap-2 p-0 text-[15px]">
+                  {f.features.slice(0, 3).map((x) => (
+                    <li key={x} className="flex gap-2.5">
+                      <Icon name="check" size={18} className="mt-0.5 flex-none text-brand-500" /> {x}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-auto pt-6 font-semibold text-brand-500">See all of it</span>
+              </Go>
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-2.5 rounded-[24px] bg-[#FBEFD9] p-6 text-[#141414]">
@@ -268,53 +271,49 @@ export function FeaturesPage() {
 }
 
 /* ------------------------------------------------------------------ use cases */
+const DAY = ['morning', 'afternoon', 'evening'] as const
+
 export function UseCasesPage() {
-  const [id, setId] = useState(USE_CASES[1].id)
-  const u = USE_CASES.find((x) => x.id === id)!
   return (
     <>
-      <PageHero lines={['Whatever you sell,', 'it fits.']} text="From the corner kirana to an electronics showroom, the same platform adapts to how you work." />
+      <PageHero lines={['Whatever you sell,', 'it fits.']} text="From the corner kirana to an electronics showroom, the same platform adapts to how you work.">
+        {USE_CASES.map((u) => (
+          <a key={u.id} href={`#${u.id}`} className="rounded-full border-[1.5px] border-line-strong px-5 py-2.5 text-[15px] font-semibold text-fg no-underline hover:border-fg">
+            {u.label}
+          </a>
+        ))}
+      </PageHero>
       <section className="bg-page pb-20 md:pb-28">
-        <div className={WRAP}>
-          <div role="tablist" aria-label="Kinds of store" className="mb-8 flex flex-wrap gap-2">
-            {USE_CASES.map((x) => (
-              <button
-                key={x.id}
-                type="button"
-                role="tab"
-                id={`uc-${x.id}`}
-                aria-selected={x.id === id}
-                aria-controls="uc-panel"
-                onClick={() => setId(x.id)}
-                className={`rounded-full border-[1.5px] px-5 py-2.5 text-[15px] font-semibold transition-colors ${
-                  x.id === id ? 'border-fg bg-fg text-page' : 'border-line-strong text-fg hover:border-fg'
-                }`}
-              >
-                {x.label}
-              </button>
-            ))}
-          </div>
-          <div
-            id="uc-panel"
-            role="tabpanel"
-            aria-labelledby={`uc-${u.id}`}
-            className="grid items-center gap-10 rounded-[40px] p-7 text-[#141414] md:grid-cols-[1.1fr_0.9fr] md:p-14"
-            style={{ background: u.bg }}
-          >
-            <div>
-              <h2 className="kp-heading m-0 text-[clamp(26px,3vw,40px)] leading-tight">{u.head}</h2>
-              <ul className="mt-8 grid list-none gap-3 p-0">
-                {u.points.map((p) => (
-                  <li key={p} className="flex items-center gap-3 text-[17px]">
-                    <Icon name="check" size={20} /> {p}
-                  </li>
+        <div className={`${WRAP} grid gap-8`}>
+          {USE_CASES.map((u) => (
+            <article key={u.id} id={u.id} className="scroll-mt-24 rounded-[32px] p-6 text-[#141414] md:rounded-[40px] md:p-14" style={{ background: u.bg }}>
+              <div className="grid items-center gap-10 md:grid-cols-[1.4fr_0.6fr]">
+                <div>
+                  <p className="m-0 text-[17px] font-semibold text-[#4A4A4A]">{u.label}</p>
+                  <h2 className="kp-heading m-0 mt-2 text-[clamp(26px,3vw,40px)] leading-tight">{u.head}</h2>
+                  <ul className="mt-6 grid list-none gap-3 p-0">
+                    {u.points.map((p) => (
+                      <li key={p} className="flex gap-3 text-[17px]">
+                        <Icon name="check" size={20} className="mt-0.5 flex-none" /> {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mx-auto w-full max-w-[220px] max-md:hidden">
+                  <ArtCard kind={u.kind} tone={u.tone} bg="rgba(255,255,255,.6)" arch ratio="4 / 5" />
+                </div>
+              </div>
+              <h3 className="kp-heading m-0 mt-10 text-[24px]">A sample day</h3>
+              <dl className="m-0 mt-4 grid gap-5 md:grid-cols-3">
+                {DAY.map((d) => (
+                  <div key={d} className="border-t-2 border-[#141414] pt-3">
+                    <dt className="text-[15px] font-semibold capitalize">{d}</dt>
+                    <dd className="m-0 mt-1 text-[17px] leading-relaxed">{u.day[d]}</dd>
+                  </div>
                 ))}
-              </ul>
-            </div>
-            <div className="mx-auto w-full max-w-[340px]">
-              <ArtCard kind={u.kind} tone={u.tone} bg="rgba(255,255,255,.6)" arch ratio="4 / 5" />
-            </div>
-          </div>
+              </dl>
+            </article>
+          ))}
         </div>
       </section>
       <ContactBand />
@@ -323,6 +322,8 @@ export function UseCasesPage() {
 }
 
 /* ------------------------------------------------------------------ pricing */
+const PRICING_FAQ = ['Do I need my own Razorpay account?', 'Can I use my own domain?', 'What does it cost to start?']
+
 export function PricingPage() {
   return (
     <>
@@ -363,7 +364,7 @@ export function PricingPage() {
               ))}
             </ul>
             <div className="mt-10">
-              <Faq items={FAQ.filter((f) => /Razorpay|domain|cost/.test(f.q))} />
+              <Faq items={FAQ.filter((f) => PRICING_FAQ.includes(f.q))} />
             </div>
             <p className="mt-6 text-[15px] text-fg-muted">
               Already selling with us?{' '}
