@@ -92,7 +92,8 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
       'One button for the next step',
       'Today page listing what needs you',
       'Customer order page with a timeline',
-      'Return requests within 7 days of delivery, accepted or declined by you',
+      'Return requests, accepted or declined by you',
+      'Return days set for each product, or no returns',
       'Automatic refund on online orders',
       'Pay now for unfinished payments',
       'Buy again for repeat orders'

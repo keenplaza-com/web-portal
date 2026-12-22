@@ -10,7 +10,7 @@ export const FEATURES: { title: string; text: string; soon?: boolean }[] = [
   { title: 'Stock you can trust', text: 'Per-warehouse ledger, checkout holds that expire on their own, low-stock alerts, transfers.' },
   { title: 'Cash or online', text: 'Cash on delivery and online payment through your own Razorpay account. Turn either off per store.' },
   { title: 'Delivery, tracked', text: 'Ship with your courier and mark each step: shipped, out for delivery, delivered. Customers follow the same timeline. Courier booking from the admin is coming soon.' },
-  { title: 'Returns and refunds', text: 'Customers request a return within 7 days; you accept or decline. Online orders refund automatically.' },
+  { title: 'Returns and refunds', text: 'Customers request a return within the days you set; you accept or decline. Online orders refund automatically.' },
   { title: 'Email and password login', text: 'You and your customers sign in with email and a password; you can also continue with Google. A WhatsApp code login is coming soon.' },
   { title: 'Staff logins with roles', text: 'Give your team the access they need and nothing more.' },
   { title: 'Services and bookings', text: 'Bookings, slots and professionals in the same cart: buy the AC, book the installation. Not available yet.', soon: true }
@@ -37,7 +37,7 @@ export const ORDER_STEPS = [
   { title: 'Packed', text: 'Marked by you or your team' },
   { title: 'Shipped', text: 'Handed to your courier' },
   { title: 'Out for delivery', text: 'The customer sees the same step' },
-  { title: 'Delivered', text: 'Returns open for 7 days' }
+  { title: 'Delivered', text: 'Returns open for the days you set' }
 ]
 
 export const FAQ = [
@@ -49,13 +49,13 @@ export const FAQ = [
 ]
 
 // One plan until billing exists: nothing enforces tiers, so selling them would promise gates that aren't there.
-export const EARLY_ACCESS = ['Your storefront at yourstore.shop.keenplaza.com', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST on every bill', 'Staff logins with roles', 'Returns within 7 days, refunds for online orders']
+export const EARLY_ACCESS = ['Your storefront at yourstore.shop.keenplaza.com', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST on every bill', 'Staff logins with roles', 'Returns within the days you set, refunds for online orders']
 export const COMING_SOON = ['Your own domain', 'Services and bookings', 'Marketplace listings', 'WhatsApp code login', 'Courier booking from the admin']
 
 // Use cases: each point is one of the features above, said for that trade. No rental (bookings are not built).
 export const USE_CASES: { id: string; label: string; kind: Kind; tone: Tone; bg: string; head: string; points: string[] }[] = [
   { id: 'kirana', label: 'Kirana & grocery', kind: 'bottle', tone: 'sage', bg: '#E4ECE6', head: 'Weekly staples, delivered by the shop people already trust.', points: ['Cash on delivery for regulars', 'Low-stock alerts before the shelf is empty', 'Free delivery above an amount you set'] },
-  { id: 'fashion', label: 'Fashion', kind: 'dress', tone: 'terracotta', bg: '#F2E1D8', head: 'Collections with variants and a brand you control.', points: ['A variant for each size and colour, each with its own stock', 'Returns within 7 days', 'A home page in your colours'] },
+  { id: 'fashion', label: 'Fashion', kind: 'dress', tone: 'terracotta', bg: '#F2E1D8', head: 'Collections with variants and a brand you control.', points: ['A variant for each size and colour, each with its own stock', 'Return days set for each product', 'A home page in your colours'] },
   { id: 'electronics', label: 'Electronics', kind: 'watch', tone: 'charcoal', bg: '#E9E7E2', head: 'High-value orders that need careful stock and payments.', points: ['Online payment through your Razorpay', 'GST on every bill', 'Stock holds that expire on their own'] },
   { id: 'home', label: 'Home & kitchen', kind: 'lamp', tone: 'sand', bg: '#EFE6D8', head: 'Bulky goods, several warehouses, one clear stock count.', points: ['Transfers between warehouses', 'Free delivery above an amount you set', 'Offers on whole categories'] },
   { id: 'beauty', label: 'Beauty', kind: 'bottle', tone: 'blush', bg: '#F5E8E2', head: 'Small-batch products with launches and coupons.', points: ['Coupon codes for launches', 'Offers on products or categories', 'Automatic refunds on online orders'] }

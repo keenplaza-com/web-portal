@@ -19,8 +19,9 @@ const pages = Object.fromEntries(
   })
 )
 
-// kb/14-market-positioning.md "Do not claim", NOT_IN_V1.md, and wording the site once got wrong.
-const NEVER = /tracking recorded|days you set|Blue ?Dart|warranty reminder|birthday|campaign|workflow|mobile app|chatbot/i
+// kb/14-market-positioning.md "Do not claim", NOT_IN_V1.md, and wording the site once got wrong
+// (the shop sets return days per product, 0 to 365; it is not a fixed 7).
+const NEVER = /tracking recorded|(within|for) 7 days|Blue ?Dart|warranty reminder|birthday|campaign|workflow|mobile app|chatbot/i
 const seen = { title: new Map(), description: new Map() }
 
 function checkImages(name, html) {
