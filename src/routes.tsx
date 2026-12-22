@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { ContactPage, PrivacyPage, TermsPage } from './legal'
+import { FeaturePage } from './FeaturePage'
+import { FEATURE_PAGES } from './features'
 import { FeaturesPage, HomePage, PricingPage, UseCasesPage } from './pages'
 
 // Every page of the site. The build writes one HTML file and one sitemap line per entry
@@ -15,6 +17,9 @@ export const ROUTES: Record<string, { title: string; description: string; page: 
     description: 'Everything KeenPlaza does today: your own store, stock by size and colour, orders, returns, offers, GST, reviews and reports.',
     page: FeaturesPage
   },
+  ...Object.fromEntries(
+    FEATURE_PAGES.map((f) => [`/features/${f.slug}`, { title: `${f.nav} — KeenPlaza`, description: f.description, page: () => <FeaturePage copy={f} /> }])
+  ),
   '/use-cases': {
     title: 'Use cases — KeenPlaza',
     description: 'How a kirana, fashion, electronics, home or beauty shop runs its online store on KeenPlaza, from morning to evening.',

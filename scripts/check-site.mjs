@@ -61,6 +61,14 @@ for (const [p, html] of Object.entries(pages)) {
   }
 }
 
+const AREAS = ['online-store', 'products-and-stock', 'orders-and-returns', 'payments-and-pricing', 'customers-and-reviews', 'reports'].map((s) => `/features/${s}`)
+for (const p of AREAS) {
+  assert.ok(pages[p], `${p} is a page`)
+  const main = /<main[\s\S]*<\/main>/.exec(pages[p])[0]
+  for (const other of AREAS) if (other !== p) assert.ok(main.includes(`href="${other}"`), `${p} links to ${other}`)
+  assert.ok(main.includes('id="contact"') && main.includes('href="#contact"'), `${p}: enquiry button leads to its own form`)
+}
+
 assert.ok(text(read('/404.html')).includes('That page isn’t here.'), '404 page')
 
 console.log(`site check: ${paths.length} pages ok`)

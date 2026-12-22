@@ -4,14 +4,15 @@ import { leadsOnline } from './api'
 import { ArtCard, type Kind, type Tone } from './Art'
 import { DirectContact, LeadForm } from './Contact'
 import { COMING_SOON, EARLY_ACCESS, FACTS, FAQ, FEATURES, ORDER_STEPS, STEPS, USE_CASES } from './content'
+import { FEATURE_PAGES } from './features'
 import { ADMIN_URL, Go, SIGNUP_URL, WRAP } from './App'
 
 /* ------------------------------------------------------------------ shared pieces */
 const H1 = 'kp-heading m-0 text-[clamp(42px,5.4vw,84px)] leading-[0.98]'
-const H2 = 'kp-heading m-0 text-[clamp(34px,4.6vw,64px)] leading-[1.02]'
+export const H2 = 'kp-heading m-0 text-[clamp(34px,4.6vw,64px)] leading-[1.02]'
 const LEAD = 'mt-6 max-w-[560px] text-[17px] leading-relaxed md:text-[19px]'
 
-function PageHero({ lines, text, children }: { lines: string[]; text: string; children?: ReactNode }) {
+export function PageHero({ lines, text, children }: { lines: string[]; text: string; children?: ReactNode }) {
   return (
     <section className="bg-page pt-16 pb-12 md:pt-24 md:pb-20">
       <div className={WRAP}>
@@ -29,7 +30,7 @@ function PageHero({ lines, text, children }: { lines: string[]; text: string; ch
   )
 }
 
-function Faq({ items }: { items: { q: string; a: string }[] }) {
+export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="border-t border-line">
       {items.map((f) => (
@@ -77,7 +78,7 @@ function ExampleStore({ name, url, head, kind, tone, bg, accent }: { name: strin
   )
 }
 
-function ContactBand() {
+export function ContactBand() {
   return (
     <section id="contact" className="scroll-mt-20 bg-brand-500 py-20 text-white md:py-28">
       <div className={`${WRAP} grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]`}>
@@ -237,19 +238,23 @@ export function FeaturesPage() {
       <section className="bg-page pb-20 md:pb-28">
         <div className={WRAP}>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((f, i) => (
-              <article
-                key={f.title}
-                className={`rounded-[24px] p-7 ${
-                  i === 0 ? 'bg-[#000] text-white sm:col-span-2' : f.soon ? 'border-2 border-dashed border-[#C9820F]' : 'border border-line bg-surface'
-                }`}
+            {FEATURE_PAGES.map((f) => (
+              <Go
+                key={f.slug}
+                to={`/features/${f.slug}`}
+                className="flex flex-col rounded-[24px] border border-line bg-surface p-7 text-fg no-underline transition-colors hover:border-brand-500"
               >
-                <h2 className="kp-heading m-0 flex flex-wrap items-center gap-3 text-[28px]">
-                  {f.title}
-                  {f.soon ? <span className="rounded-full bg-[#FBEFD9] px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal [font-stretch:100%] text-[#7A4F1B]">Coming soon</span> : null}
-                </h2>
-                <p className={`mt-3 leading-relaxed ${i === 0 ? 'text-white/80' : 'text-fg-muted'}`}>{f.text}</p>
-              </article>
+                <h2 className="kp-heading m-0 text-[28px]">{f.nav}</h2>
+                <p className="mt-3 leading-relaxed text-fg-muted">{f.intro}</p>
+                <ul className="m-0 mt-5 grid list-none gap-2 p-0 text-[15px]">
+                  {f.features.slice(0, 3).map((x) => (
+                    <li key={x} className="flex gap-2.5">
+                      <Icon name="check" size={18} className="mt-0.5 flex-none text-brand-500" /> {x}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-auto pt-6 font-semibold text-brand-500">See all of it</span>
+              </Go>
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-2.5 rounded-[24px] bg-[#FBEFD9] p-6 text-[#141414]">

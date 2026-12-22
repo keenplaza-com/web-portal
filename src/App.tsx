@@ -2,6 +2,7 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
 import { Button, ColorModeToggle, Icon, LogoMark, Wordmark } from '@keenvector/kvcl'
 import { leadsOnline } from './api'
 import { WHATSAPP_URL } from './Contact'
+import { FEATURE_PAGES } from './features'
 import { NOT_FOUND_TITLE, ROUTES } from './routes'
 
 // KeenPlaza's marketing site (ADR 0016), redesigned 2026-12-19 from design-prototype/: home, features,
@@ -86,7 +87,7 @@ function Header({ path }: { path: string }) {
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(false), [path])
   const link = (to: string) =>
-    `rounded-md px-3 py-2 text-[15px] no-underline transition-colors hover:bg-fg/5 ${path === to ? 'font-semibold text-fg' : 'text-fg-muted hover:text-fg'}`
+    `rounded-md px-3 py-2 text-[15px] no-underline transition-colors hover:bg-fg/5 ${path === to || path.startsWith(`${to}/`) ? 'font-semibold text-fg' : 'text-fg-muted hover:text-fg'}`
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-surface">
       <nav aria-label="Main" className={`${WRAP} flex h-[68px] items-center gap-2`}>
@@ -102,7 +103,7 @@ function Header({ path }: { path: string }) {
         <span className="max-sm:hidden">
           <ColorModeToggle />
         </span>
-        <a href={ADMIN_URL} className={`${link('')} font-semibold !text-fg max-sm:hidden`}>
+        <a href={ADMIN_URL} className={`${link(ADMIN_URL)} font-semibold !text-fg max-sm:hidden`}>
           Log in
         </a>
         <Button as="a" href={SIGNUP_URL} size="sm" className="whitespace-nowrap">
@@ -143,7 +144,7 @@ function Footer() {
   return (
     <footer className="bg-[#000] pt-16 pb-8 text-white md:pt-24" data-kv-mode="dark">
       <div className={WRAP}>
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
             <Brand slogan />
             <p className="mt-5 max-w-[32ch] text-[15px] text-white/65">Online stores for Indian businesses. ₹, GST and cash on delivery built in.</p>
@@ -153,6 +154,14 @@ function Footer() {
             {NAV.map(([to, label]) => (
               <Go key={to} to={to} className={a}>
                 {label}
+              </Go>
+            ))}
+          </div>
+          <div className={col}>
+            <b className="mb-1 font-semibold">Features</b>
+            {FEATURE_PAGES.map((f) => (
+              <Go key={f.slug} to={`/features/${f.slug}`} className={a}>
+                {f.nav}
               </Go>
             ))}
           </div>
