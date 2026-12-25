@@ -7,7 +7,9 @@ Public, no login.
 
 ## Status
 
-Built 2026-09-17: one page in `src/App.tsx` — hero, features, plans, contact form. The form is
+Built 2026-09-17: one page in `src/App.tsx` — hero, features, plans, contact form. Since 2026-12-19
+scroll-driven sections live in `src/Showcase.tsx` (see your store, order flow, store gallery), with GSAP,
+Motion and Lenis set up in `src/motion.ts`. The form is
 the only API call (`leadsApi.create` → public `POST /v1/leads`); leads are worked in the super
 admin portal (Leads → contacted / drop / Convert to tenant). Copy comes from
 `keenplaza-claude/README.md`; edit the `FEATURES` and `PLANS` arrays to change it. `.env`:

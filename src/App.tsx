@@ -1,14 +1,19 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent } from 'react'
+import { LazyMotion, MotionConfig } from 'motion/react'
 import { useMutation } from '@tanstack/react-query'
 import { Button, ColorModeToggle, Icon, LogoMark, TextArea, TextField, Wordmark } from '@keenvector/kvcl'
 import type { ApiError, IconName } from '@keenvector/kvcl'
 import { leads, leadsOnline } from './api'
+import { gsap, MQ, SplitText, useSmoothScroll } from './motion'
+import { OrderFlow, StoreGallery, StoreStory } from './Showcase'
 import './site.css'
 
 // KeenPlaza's marketing site (ADR 0016): one page — what KeenPlaza is, what a store gets, early access, and a
 // contact form that creates a lead the platform team works in the super admin portal. Copy comes
 // from keenplaza-claude/README.md (owner decision 2026-09-17). Public, no login, no tenant.
-// Motion is CSS + IntersectionObserver only; everything settles to its final state under
+// Motion: CSS + IntersectionObserver for reveals and loops, GSAP ScrollTrigger for the hero
+// timeline and the scroll-driven sections (Showcase.tsx), Motion for React for small component
+// transitions, Lenis for wheel smoothing (motion.ts). Everything settles to its final state under
 // prefers-reduced-motion.
 // Every claim here must hold today: anything NOT_IN_V1.md lists as missing or unproven is either
 // absent or says "coming soon" (services, marketplace, WhatsApp login, a named courier).
@@ -88,6 +93,32 @@ function useReveal() {
   }, [])
 }
 
+/**
+ * Hero entrance (one timeline: headline lines rise out of a mask, then copy, CTAs and the order card)
+ * and a gentle parallax as the hero scrolls away. Runs before paint, so nothing flashes; skipped
+ * entirely under reduced motion, where the hero is simply there.
+ */
+function useHeroMotion() {
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.9 } })
+      const split = SplitText.create('.mk-h1', { type: 'lines', mask: 'lines', autoSplit: true })
+      tl.from('.mk-hero [data-hero]:not(.mk-h1):not(.mk-hero-visual)', { y: 24, autoAlpha: 0, stagger: 0.08 }, 0)
+        .from(split.lines, { yPercent: 105, duration: 1, stagger: 0.1, ease: 'power4.out' }, 0.1)
+        .from('.mk-hero-visual', { y: 40, scale: 0.96, autoAlpha: 0, duration: 1.2 }, 0.25)
+      return () => split.revert()
+    })
+    // Parallax: the card drifts up faster than the copy, the aurora lags behind.
+    const scrub = { trigger: '.mk-hero', start: 'top top', end: 'bottom top', scrub: true }
+    mm.add(MQ.desktop, () => {
+      gsap.to('.mk-hero-par', { yPercent: -18, ease: 'none', scrollTrigger: scrub })
+      gsap.to('.mk-hero > .mk-aurora', { yPercent: 12, ease: 'none', scrollTrigger: scrub })
+    })
+    return () => mm.revert()
+  }, [])
+}
+
 // Cursor spotlight on the bento cards: writes the pointer position into CSS vars.
 function spotlight(e: PointerEvent<HTMLElement>) {
   const card = (e.target as HTMLElement).closest<HTMLElement>('.mk-bento-card')
@@ -107,6 +138,7 @@ function Brand({ slogan = false }: { slogan?: boolean }) {
 }
 
 const NAV = [
+  { href: '#your-store', label: 'Your store' },
   { href: '#features', label: 'Features' },
   { href: '#how', label: 'How it works' },
   { href: '#plans', label: 'Plans' },
@@ -149,10 +181,16 @@ function CallbackBar() {
   )
 }
 
+const loadMotion = () => import('./motion-features').then((mod) => mod.default)
+
 export function App() {
   useReveal()
+  useHeroMotion()
+  useSmoothScroll()
   return (
-    <>
+    // Motion's layout features load after first paint; they are only needed once someone picks a colour.
+    <LazyMotion features={loadMotion} strict>
+    <MotionConfig reducedMotion="user">
       <header className="mk-header">
         <div className={`${CONTAINER} mk-header-row`}>
           <Brand />
@@ -172,29 +210,30 @@ export function App() {
           <div className="mk-grid-bg" aria-hidden="true" />
           <div className={`${CONTAINER} mk-hero-grid`}>
             <div>
-              <span className="mk-pill mk-in" style={cssVar('--d', '0ms')}>
+              <span className="mk-pill" data-hero>
                 <span className="mk-dot" /> Online stores for Indian businesses
               </span>
-              <h1 className="mk-h1 mk-in" style={cssVar('--d', '80ms')}>
+              <h1 className="mk-h1" data-hero>
                 Your own online store, <span className="mk-grad">ready to sell.</span>
               </h1>
-              <p className="mk-lead mk-in" style={cssVar('--d', '160ms')}>
+              <p className="mk-lead" data-hero>
                 KeenPlaza runs your online store: catalog, stock, pricing, payments, delivery and returns, built for Indian businesses. Your brand, your domain, your Razorpay, your couriers.
               </p>
-              <div className="mk-ctas mk-in" style={cssVar('--d', '240ms')}>
+              <div className="mk-ctas" data-hero>
                 <Button as="a" href="#contact" size="lg" className="mk-shine" iconEnd={<Icon name="chevron" size={18} />}>
                   Start your store
                 </Button>
                 <Button as="a" href="#features" size="lg" variant="outline" className="mk-glass-btn">See what you get</Button>
               </div>
-              <ul className="mk-badges mk-in" style={cssVar('--d', '320ms')}>
+              <ul className="mk-badges" data-hero>
                 <li><Icon name="pin" size={14} /> Built for India: ₹, GST, cash on delivery</li>
                 <li><Icon name="shield" size={14} /> Your data stays yours</li>
                 <li><Icon name="zap" size={14} /> Selling the same week</li>
               </ul>
             </div>
 
-            <div className="mk-hero-visual mk-in" style={cssVar('--d', '200ms')}>
+            <div className="mk-hero-par">
+            <div className="mk-hero-visual" data-hero>
               <div className="mk-float mk-float-a" aria-hidden="true">
                 <span className="mk-float-ic mk-ic-green"><Icon name="wallet" size={16} /></span>
                 <span><b>₹31,099</b><small>Paid via UPI</small></span>
@@ -222,6 +261,7 @@ export function App() {
                 <p className="mk-order-note">Every step recorded, visible to you and the customer.</p>
               </div>
             </div>
+            </div>
           </div>
         </section>
 
@@ -236,6 +276,8 @@ export function App() {
             ))}
           </div>
         </section>
+
+        <StoreStory />
 
         <section className="mk-section" id="features">
           <div className={CONTAINER}>
@@ -268,6 +310,10 @@ export function App() {
             ))}
           </div>
         </section>
+
+        <OrderFlow />
+
+        <StoreGallery />
 
         <section className="mk-section" id="how">
           <div className={CONTAINER}>
@@ -368,7 +414,8 @@ export function App() {
           </span>
         </div>
       </footer>
-    </>
+    </MotionConfig>
+    </LazyMotion>
   )
 }
 
