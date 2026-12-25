@@ -124,7 +124,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
       { file: 'offers.jpg', admin: true, alt: 'Running and scheduled offers: percent off, buy 2 get 1 free, and an amount off' }
     ],
     steps: [
-      'Set your prices and GST rate',
+      'Set your prices and confirm your GST codes',
       'Add offers, coupons and a free-delivery amount',
       'Choose cash on delivery, online payment or both'
     ],
@@ -137,13 +137,13 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
       'Coupon codes with usage shown',
       'Delivery options with your own fees',
       'Free delivery above an amount, with "add ₹X more" at checkout',
-      'GST added at the rate you set for your store',
+      'GST added from the HSN code you confirm for each category',
       'MRP and selling price'
     ],
     faq: [
       { q: 'Do I need Razorpay?', a: 'Only for online payments. Cash on delivery works without it.' },
       { q: 'Does KeenPlaza hold my money?', a: 'No. Online payments settle to your Razorpay account.' },
-      { q: 'Can I set a different GST rate for each product?', a: 'Not yet. One rate applies to the whole store.' }
+      { q: 'Can products have different GST rates?', a: 'Yes. Each product follows the HSN code of its category, or its own code. You confirm the codes; ask your accountant if you are unsure.' }
     ]
   },
   {
