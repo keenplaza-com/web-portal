@@ -10,7 +10,7 @@ export const FEATURES: { title: string; text: string }[] = [
   { title: 'Pricing that sells', text: 'Offers on products or whole categories, coupon codes, GST at the rate you set, free delivery above an amount you set. Every total is computed server-side.' },
   { title: 'Stock you can trust', text: 'Per-warehouse ledger, checkout holds that expire on their own, low-stock alerts, transfers.' },
   { title: 'Cash or online', text: 'Cash on delivery and online payment through your own Razorpay account. Turn either off per store.' },
-  { title: 'Delivery, tracked', text: 'Ship with your courier and mark each step: shipped, out for delivery, delivered. Customers follow the same timeline. Courier booking from the admin is coming soon.' },
+  { title: 'Delivery, tracked', text: 'Ship with your courier and mark each step: shipped, out for delivery, delivered. Customers follow the same timeline. Connect your own Shiprocket account to compare couriers and book from the order.' },
   { title: 'Returns and refunds', text: 'Customers request a return within the days you set; you accept or decline. Online orders refund automatically.' },
   { title: 'Reviews buyers can trust', text: 'Ratings from your customers, with a badge for verified purchases.' },
   { title: 'Reports without a spreadsheet', text: 'Sales, best sellers and repeat customers from your real orders.' },
@@ -43,14 +43,14 @@ export const ORDER_STEPS = [
 
 export const FAQ = [
   { q: 'Do I need my own Razorpay account?', a: 'Yes for online payments: you connect your keys in Settings → Payments and money settles straight to you. Cash on delivery works without it.' },
-  { q: 'Can I use my own domain?', a: 'Not yet. Every store runs at yourstore.shop.keenplaza.com with its own https address; your own domain is coming soon.' },
+  { q: 'Can I use my own domain?', a: 'Yes. Every store starts at yourstore.shop.keenplaza.com with its own https address. Already own a domain? Tell us, and we connect it for you.' },
   { q: 'How do customers log in?', a: 'With email and a password, or with Google. Login with a one-time code on WhatsApp is coming soon.' },
   { q: 'How do I log in to my store admin?', a: 'At admin.keenplaza.com with your email and password, or Continue with Google.' },
   { q: 'Can my staff have their own login?', a: 'Yes. Tell us who, and we add them for you.' },
   { q: 'What does it cost to start?', a: 'Nothing during early access. Paid plans are announced before billing launches.' },
   { q: 'What do I need to start?', a: 'Your product photos, prices and a phone number. We help with the rest.' },
   { q: 'Can I sell without online payment?', a: 'Yes. Turn on cash on delivery only.' },
-  { q: 'Do you deliver my orders?', a: 'No. You use your own courier or delivery person.' },
+  { q: 'Do you deliver my orders?', a: 'No. You use your own courier or delivery person, or book a courier from the order with your own Shiprocket account.' },
   { q: 'How do returns work?', a: 'Customers ask within the days you set for each product; you accept or decline.' },
   { q: 'Can I sell sizes and colours?', a: 'Yes, each with its own price and stock.' },
   { q: 'Do customers need an app?', a: 'No. Your store opens in the phone’s browser.' },
@@ -60,8 +60,8 @@ export const FAQ = [
 ]
 
 // One plan until billing exists: nothing enforces tiers, so selling them would promise gates that aren't there.
-export const EARLY_ACCESS = ['Your storefront at yourstore.shop.keenplaza.com', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST at the rate you set', 'Returns within the days you set, refunds for online orders']
-export const COMING_SOON = ['Your own domain', 'Services and bookings', 'Marketplace listings', 'WhatsApp code login', 'Courier booking from the admin']
+export const EARLY_ACCESS = ['Your storefront at yourstore.shop.keenplaza.com, or on your own domain', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST at the rate you set', 'Returns within the days you set, refunds for online orders']
+export const COMING_SOON = ['Services and bookings', 'Marketplace listings', 'WhatsApp code login']
 
 // Use cases: each point is one of the features above, said for that trade. No rental (bookings are not built).
 export const USE_CASES: { id: string; label: string; kind: Kind; tone: Tone; bg: string; head: string; points: string[]; day: { morning: string; afternoon: string; evening: string } }[] = [

@@ -45,7 +45,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
     faq: [
       { q: 'Do I need a designer?', a: 'No. You choose colours and fill in text and photos; the layout is ready.' },
       { q: 'Does it work on phones?', a: 'Yes. Every store page is made for phones as well as computers.' },
-      { q: 'Can I use my own domain?', a: 'Not yet. It is coming soon.' }
+      { q: 'Can I use my own domain?', a: 'Yes. Your store starts on a free keenplaza.com address. Tell us your domain, and we connect it for you.' }
     ]
   },
   {
@@ -109,7 +109,7 @@ export const FEATURE_PAGES: FeaturePageCopy[] = [
       'Buy again for repeat orders'
     ],
     faq: [
-      { q: 'Do you deliver?', a: 'No. You use your own courier or delivery person. Booking a courier from the admin is coming soon.' },
+      { q: 'Do you deliver?', a: 'No. You use your own courier or delivery person. With your own Shiprocket account you can also compare couriers and book one from the order. You pay Shiprocket directly.' },
       { q: 'Who decides on a return?', a: 'You do.' },
       { q: 'Can a customer change the total?', a: 'No. Totals are worked out by KeenPlaza, not in the browser.' }
     ]
