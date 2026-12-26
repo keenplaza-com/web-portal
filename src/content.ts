@@ -47,7 +47,7 @@ export const FAQ = [
   { q: 'How do customers log in?', a: 'With email and a password, or with Google. Login with a one-time code on WhatsApp is coming soon.' },
   { q: 'How do I log in to my store admin?', a: 'At admin.keenplaza.com with your email and password, or Continue with Google.' },
   { q: 'Can my staff have their own login?', a: 'Yes. Tell us who, and we add them for you.' },
-  { q: 'What does it cost to start?', a: 'Nothing. Your first 3 months are free. After that, KeenPlaza with KeenVector is ₹2,500 per month. We tell you by email before any billing starts.' },
+  { q: 'What does it cost to start?', a: 'Nothing. Your first 3 months are free. After that, KeenPlaza with KeenVector is ₹2,500 per month, or ₹25,000 per year, which is 2 months free. We tell you by email before any billing starts.' },
   { q: 'What do I need to start?', a: 'Your product photos, prices and a phone number. We help with the rest.' },
   { q: 'Can I sell without online payment?', a: 'Yes. Turn on cash on delivery only.' },
   { q: 'Do you deliver my orders?', a: 'No. You use your own courier or delivery person, or book a courier from the order with your own Shiprocket account.' },
@@ -61,7 +61,7 @@ export const FAQ = [
 
 // One plan: nothing enforces tiers, so selling them would promise gates that aren't there. Billing isn't
 // built yet, so the price always stands next to the free months (the terms promise an e-mail before billing).
-export const PLAN = { name: 'KeenPlaza with KeenVector', price: '₹2,500' }
+export const PLAN = { name: 'KeenPlaza with KeenVector', monthly: '₹2,500', yearly: '₹25,000' }
 export const PLAN_KEENVECTOR = ['One inbox for WhatsApp, Instagram, website chat and email', 'Leads and contacts in one place', 'A chat assistant on your store']
 export const PLAN_STORE = ['Your storefront at yourstore.shop.keenplaza.com, or on your own domain', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST by HSN code', 'Returns within the days you set, refunds for online orders']
 export const COMING_SOON = ['Services and bookings', 'Marketplace listings', 'WhatsApp code login']
