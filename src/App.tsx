@@ -245,6 +245,8 @@ export function App({ initialPath = window.location.pathname }: { initialPath?: 
   useEffect(() => {
     if (window.location.hash) requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView())
   }, [path])
+  // the product tour is a full-screen deck: no menu, footer or callback bar
+  if (path === '/ppt') return <Page />
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-3">
