@@ -123,3 +123,4 @@
 @media (prefers-reduced-motion: reduce) { .dk, .dk * { animation: none !important; transition: none !important; } }
 .dk-logo-dark, .dk:is([data-tone="dark"], [data-tone="brand"]) .dk-logo-light { display: none; }
 .dk:is([data-tone="dark"], [data-tone="brand"]) .dk-logo-dark { display: block; }
+.dk-code { margin: 0; padding: 12px 16px; border-radius: 12px; background: #121317; color: #e2e8ff; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
