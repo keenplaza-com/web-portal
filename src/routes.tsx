@@ -22,12 +22,12 @@ export const ROUTES: Record<string, { title: string; description: string; page: 
   ),
   '/use-cases': {
     title: 'Use cases — KeenPlaza',
-    description: 'How a kirana, fashion, electronics, home or beauty shop runs its online store on KeenPlaza, from morning to evening.',
+    description: 'How a kirana, fashion, electronics, home, beauty or Ayurvedic shop runs its online store on KeenPlaza, from morning to evening.',
     page: UseCasesPage
   },
   '/pricing': {
     title: 'Pricing — KeenPlaza',
-    description: 'KeenPlaza is free during early access. No card and no setup fee. Paid plans are announced before billing launches.',
+    description: 'KeenPlaza with KeenVector is ₹2,500 per month: your online store and your customer messages. First 3 months free, no card and no setup fee.',
     page: PricingPage
   },
   '/privacy': {
@@ -37,7 +37,7 @@ export const ROUTES: Record<string, { title: string; description: string; page: 
   },
   '/terms': {
     title: 'Terms of service — KeenPlaza',
-    description: 'The terms for running an online store on KeenPlaza: your account, your sales, payments, early access and how either side can end it.',
+    description: 'The terms for running an online store on KeenPlaza: your account, your sales, payments, fees and how either side can end it.',
     page: TermsPage
   },
   '/contact': {
