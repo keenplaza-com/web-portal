@@ -3,6 +3,7 @@ import { SIGNUP_URL } from '../App'
 import { ArtCard } from '../Art'
 import { WHATSAPP_URL } from '../Contact'
 import { ORDER_STEPS, PLAN } from '../content'
+import { Connect, StoreApp } from './connect'
 import { TRADES, type Trade } from './data'
 import type { Slide } from './Deck'
 import { AgentDemo, CoverForm, Everything, inr, Pick, Sample, type Tile } from './demos'
@@ -264,6 +265,7 @@ function Reports({ trade }: { trade: Trade }) {
 
 const TILES: Tile[] = [
   { t: 'Online store', s: 'Your colours, your home page and your catalog at yourstore.shop.keenplaza.com, or on your own domain. Works on phones and computers.', to: 'store' },
+  { t: 'Android app', s: 'Your shop as its own app, with your name, icon and colour. Build it with one button and publish it from your own Google Play account.', to: 'app' },
   { t: 'AI agent on your store', s: 'KeenVector’s AI agent replies to shoppers according to your business details.', to: 'agent' },
   { t: 'Sizes and colours', s: 'Each combination has its own photo, price and stock. Add them together on one grid.', to: 'stock' },
   { t: 'Stock', s: 'Type the shelf count or receive a delivery on one grid. Several warehouses, with transfers and a restock list.', to: 'stock' },
@@ -271,10 +273,13 @@ const TILES: Tile[] = [
   { t: 'GST and delivery', s: 'GST from the HSN code you confirm for each category, your own delivery fees, and free delivery above an amount.', to: 'pricing' },
   { t: 'Payments', s: 'Cash on delivery, and online payment through your own Razorpay account. Turn either off.', to: 'pricing' },
   { t: 'Orders', s: 'Separate lists for what to pack, what is shipped and what came back. Book a courier from the order with your own Shiprocket account.', to: 'orders' },
+  { t: 'Courier booking', s: 'Compare couriers and book one from the order, with your own Shiprocket account.', to: 'connect' },
   { t: 'Returns and refunds', s: 'You accept or decline each request. Online orders refund automatically.', to: 'after' },
   { t: 'Reviews', s: 'Star ratings from signed-in customers, with a verified purchase badge.', to: 'after' },
   { t: 'Customers', s: 'A list with addresses and recent orders, grouped by orders, spend or last order. Give one group its own offer.' },
-  { t: 'Reports', s: 'Sales, best sellers, products that did not sell and repeat customers. Download as CSV.', to: 'reports' }
+  { t: 'Reports', s: 'Sales, best sellers, products that did not sell and repeat customers. Download as CSV.', to: 'reports' },
+  { t: 'Your own domain', s: 'Your store starts on a free keenplaza.com address. Tell us your domain, and we connect it for you.', to: 'connect' },
+  { t: 'Connected accounts', s: 'Razorpay, Shiprocket, Google Play and KeenVector, each in your own name.', to: 'connect' }
 ]
 
 export function useSlides(): Slide[] {
@@ -288,7 +293,7 @@ export function useSlides(): Slide[] {
       body: ({ go }) => (
         <div className="dk-2">
           <div className="dk-stack">
-            <div className="dk-head"><h1>From DMs to a real store.</h1><p>Type your shop’s name and see it open: products, stock, orders and an AI agent. Try everything as you go.</p></div>
+            <div className="dk-head"><h1>From DMs to a real store.</h1><p>Type your shop’s name and see it open: products, stock, orders, an Android app and an AI agent. Try everything as you go.</p></div>
             <CoverForm name={name} setName={setName} placeholder={trade.name} trades={TRADES} trade={tradeId} setTrade={setTrade} onStart={() => go('change')} />
           </div>
           <div className="dk-card" aria-hidden="true">
@@ -300,6 +305,7 @@ export function useSlides(): Slide[] {
     },
     { id: 'change', name: 'Before and after', body: () => <Change /> },
     { id: 'store', name: 'Your store', body: () => <Store key={tradeId} shop={name || trade.name} trade={trade} setName={setName} /> },
+    { id: 'app', name: 'Your Android app', body: ({ active }) => <StoreApp key={tradeId} shop={shop} trade={trade} active={active} /> },
     {
       id: 'agent', name: 'AI agent', tone: 'dark',
       body: ({ active }) => (
@@ -315,6 +321,7 @@ export function useSlides(): Slide[] {
     { id: 'orders', name: 'Orders', body: () => <Orders shop={shop} trade={trade} /> },
     { id: 'after', name: 'Returns and reviews', body: () => <After trade={trade} /> },
     { id: 'reports', name: 'Reports', body: () => <Reports trade={trade} /> },
+    { id: 'connect', name: 'Connections', body: () => <Connect /> },
     { id: 'everything', name: 'Everything you get', body: ({ go }) => <><div className="dk-head"><h2>Everything in one admin.</h2><p>Pick any feature to read about it.</p></div><Everything tiles={TILES} go={go} /></> },
     {
       id: 'keenvector', name: 'With KeenVector', tone: 'dark',
