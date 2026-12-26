@@ -195,7 +195,8 @@ export function TermsPage() {
       </Part>
       <Part heading="Fees">
         <p>
-          Your first 3 months on KeenPlaza are free. After that, KeenPlaza with KeenVector costs ₹2,500 per month,
+          Your first 3 months on KeenPlaza are free. For stores that joined before 26 December 2026, the 3 months start on
+          that date. After that, KeenPlaza with KeenVector costs ₹2,500 per month,
           or ₹25,000 per year if you pay by the year. We
           tell you by email before any billing starts. KeenVector message charges are extra, and fees are exclusive of
           applicable taxes.
