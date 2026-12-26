@@ -3,6 +3,7 @@ import { ContactPage, PrivacyPage, TermsPage } from './legal'
 import { FeaturePage } from './FeaturePage'
 import { FEATURE_PAGES } from './features'
 import { FeaturesPage, HomePage, PricingPage, UseCasesPage } from './pages'
+import { Ppt } from './ppt/Ppt'
 
 // Every page of the site. The build writes one HTML file and one sitemap line per entry
 // (scripts/prerender.mjs), so a page added here needs nothing else.
@@ -29,6 +30,11 @@ export const ROUTES: Record<string, { title: string; description: string; page: 
     title: 'Pricing — KeenPlaza',
     description: 'KeenPlaza with KeenVector is ₹2,500 per month or ₹25,000 per year: your online store and your customer messages. First 3 months free, no card and no setup fee.',
     page: PricingPage
+  },
+  '/ppt': {
+    title: 'Product tour — KeenPlaza',
+    description: 'Try a KeenPlaza store in your browser: products, stock, offers, GST, orders, returns, reports and an AI agent, with your own shop name.',
+    page: Ppt
   },
   '/privacy': {
     title: 'Privacy policy — KeenPlaza',

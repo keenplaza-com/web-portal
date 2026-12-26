@@ -71,7 +71,7 @@ for (const [p, html] of Object.entries(pages)) {
 
 // The menu and footer tell screen readers which page is open.
 for (const p of paths) {
-  if (p === '/' || p === '/contact') continue
+  if (p === '/' || p === '/contact' || p === '/ppt') continue // /ppt is a full-screen deck without the menu
   for (const [a] of pages[p].matchAll(/<a\b[^>]*>/g)) if (a.includes(`href="${p}"`)) assert.ok(a.includes('aria-current="page"'), `${p}: link to the open page without aria-current: ${a}`)
   assert.ok(pages[p].includes('aria-current="page"'), `${p}: no link marked as the open page`)
 }
