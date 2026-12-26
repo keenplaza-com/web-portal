@@ -11,7 +11,7 @@ const LEGAL = {
   location: 'Gandhinagar, Gujarat 382041, India',
   email: 'support@keenvector.in',
   // Bump a page's date when its text changes. The terms date is also `termsVersion` in core-engine's tenant service.
-  updated: { terms: '22 December 2026', privacy: '20 December 2026', contact: '20 December 2026' }
+  updated: { terms: '26 December 2026', privacy: '20 December 2026', contact: '20 December 2026' }
 }
 const phone = CONTACT_PHONE.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2')
 const A = 'font-semibold text-brand-500 underline-offset-2 hover:underline'
@@ -195,8 +195,9 @@ export function TermsPage() {
       </Part>
       <Part heading="Fees">
         <p>
-          KeenPlaza is free during early access. We will announce paid plans, and tell you by email, before any billing
-          starts. Fees will be exclusive of applicable taxes.
+          Your first 3 months on KeenPlaza are free. After that, KeenPlaza with KeenVector costs ₹2,500 per month. We
+          tell you by email before any billing starts. KeenVector message charges are extra, and fees are exclusive of
+          applicable taxes.
         </p>
       </Part>
       <Part heading="Suspension and closing">

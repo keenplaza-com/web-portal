@@ -90,16 +90,24 @@ for (const p of AREAS) {
   assert.ok(/<img\b[^>]*src="\/screens\//.test(main) && text(main).includes('Sample data'), `${p}: has a labelled product screenshot`)
 }
 
-const trades = ['Weekly staples, delivered by the shop people already trust.', 'Collections with variants and a brand you control.', 'High-value orders that need careful stock and payments.', 'Bulky goods, several warehouses, one clear stock count.', 'Small-batch products with launches and coupons.']
+// Ayurvedic: how the shop runs, never what a product does for health.
+assert.ok(!/\b(cures?|heals?|treats?|remed(y|ies)|immunity)\b/i.test(text(pages['/use-cases'])), '/use-cases: no health claims')
+for (const p of paths) assert.ok(!/early access/i.test(text(pages[p])), `${p}: the offer is 3 free months, not early access`)
+const trades = ['Weekly staples, delivered by the shop people already trust.', 'Collections with variants and a brand you control.', 'High-value orders that need careful stock and payments.', 'Bulky goods, several warehouses, one clear stock count.', 'Small-batch products with launches and coupons.', 'Every jar and packet size, with its own price and stock.']
 for (const t of trades) assert.ok(text(pages['/use-cases']).includes(t), `/use-cases shows: ${t}`)
-assert.equal(count(text(pages['/use-cases']), /A sample day/g), 5, '/use-cases: a sample day for each trade')
+assert.equal(count(text(pages['/use-cases']), /A sample day/g), 6, '/use-cases: a sample day for each trade')
 for (const t of ['Reviews buyers can trust', 'Reports without a spreadsheet', 'Count stock by typing']) assert.ok(text(pages['/']).includes(t), `/ shows: ${t}`)
 assert.equal(count(pages['/'], /<details/g), 15, '/: 15 questions')
 assert.equal(count(pages['/pricing'], /<details/g), 3, '/pricing: 3 questions')
 
 // No screen adds a person: KeenPlaza adds staff by hand, so the site must say to ask us.
 assert.ok(text(pages['/']).includes('Yes. Tell us who, and we add them for you.'), '/: staff logins are added by us')
+// One plan, announced before billing exists: the price never stands without the free months.
+for (const t of ['KeenPlaza with KeenVector', '₹2,500', 'per month', 'First 3 months free', 'KeenVector message charges are extra']) assert.ok(text(pages['/pricing']).includes(t), `/pricing shows: ${t}`)
+assert.ok(text(pages['/']).includes('₹2,500 per month'), '/: the cost question names the price')
 assert.ok(!text(pages['/pricing']).includes('Staff logins with roles'), '/pricing: staff logins are not coming soon, and not self-service')
+
+assert.ok(text(pages['/terms']).includes('₹2,500 per month'), '/terms: the fee matches the pricing page')
 
 // KeenPlaza adds GST to orders but makes no bill, and sellers mark delivery steps themselves.
 assert.ok(!/GST bill|delivery tracking/i.test(text(pages['/terms'])), '/terms: promises GST bills or delivery tracking')

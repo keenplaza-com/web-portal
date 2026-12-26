@@ -3,7 +3,7 @@ import { Button, Icon } from '@keenvector/kvcl'
 import { leadsOnline } from './api'
 import { ArtCard, type Kind, type Tone } from './Art'
 import { DirectContact, LeadForm } from './Contact'
-import { COMING_SOON, EARLY_ACCESS, FACTS, FAQ, FEATURES, ORDER_STEPS, STEPS, USE_CASES } from './content'
+import { COMING_SOON, FACTS, FAQ, FEATURES, ORDER_STEPS, PLAN, PLAN_KEENVECTOR, PLAN_STORE, STEPS, USE_CASES } from './content'
 import { FEATURE_PAGES } from './features'
 import { ADMIN_URL, Go, SIGNUP_URL, WRAP } from './App'
 
@@ -327,28 +327,37 @@ const PRICING_FAQ = ['Do I need my own Razorpay account?', 'Can I use my own dom
 export function PricingPage() {
   return (
     <>
-      <PageHero lines={['Free while we are', 'in early access.']} text="No card, no setup fee. Paid plans are announced before billing launches." />
+      <PageHero lines={['One plan.', 'Store and messages.']} text={`${PLAN.price} per month for KeenPlaza with KeenVector. Your first 3 months are free: no card, no setup fee, and we email you before any billing starts.`} />
       <section className="bg-page pb-20 md:pb-28">
         <div className={`${WRAP} grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]`}>
           <article className="flex flex-col rounded-[32px] bg-[#000] p-8 text-white md:p-10">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="kp-heading m-0 text-[30px]">Early access</h2>
-              <span className="rounded-full bg-[#FBEFD9] px-3 py-1 text-xs font-semibold text-[#7A4F1B]">Available now</span>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="kp-heading m-0 text-[30px]">{PLAN.name}</h2>
+              <span className="rounded-full bg-[#FBEFD9] px-3 py-1 text-xs font-semibold text-[#7A4F1B]">First 3 months free</span>
             </div>
             <p className="my-6">
-              <span className="kp-figure text-[72px] leading-none">₹0</span>
-              <span className="ml-2 text-sm text-white/70">while we are in early access</span>
+              <span className="kp-figure text-[72px] leading-none">{PLAN.price}</span>
+              <span className="ml-2 text-sm text-white/70">per month, after 3 free months</span>
             </p>
-            <ul className="mb-8 grid flex-1 list-none gap-3 p-0">
-              {EARLY_ACCESS.map((f) => (
-                <li key={f} className="flex gap-3 text-[16px]">
-                  <span className="mt-0.5 flex-none text-[#F2B33D]">
-                    <Icon name="check" size={18} />
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
+            {[
+              { from: 'Your store, by KeenPlaza', items: PLAN_STORE },
+              { from: 'Your messages, by KeenVector', items: PLAN_KEENVECTOR }
+            ].map((g) => (
+              <div key={g.from} className="mb-7">
+                <h3 className="m-0 mb-3 text-[15px] font-semibold text-white/70">{g.from}</h3>
+                <ul className="m-0 grid list-none gap-3 p-0">
+                  {g.items.map((f) => (
+                    <li key={f} className="flex gap-3 text-[16px]">
+                      <span className="mt-0.5 flex-none text-[#F2B33D]">
+                        <Icon name="check" size={18} />
+                      </span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <p className="mt-0 mb-8 text-sm text-white/70">KeenVector message charges are extra. Prices exclude applicable taxes.</p>
             <Button as="a" href={SIGNUP_URL} size="lg">
               Sign up free
             </Button>

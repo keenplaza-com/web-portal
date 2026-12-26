@@ -19,7 +19,7 @@ export const FEATURES: { title: string; text: string }[] = [
 
 // Facts about the product, not traction: shown still, never counted up like a metric.
 export const FACTS = [
-  { value: '₹0', label: 'to open your store during early access' },
+  { value: '₹0', label: 'for your first 3 months' },
   { value: '7', label: 'order steps on one timeline' },
   { value: 'Same week', label: 'from first call to selling' },
   { value: 'Your Razorpay', label: 'online payments settle to you' }
@@ -47,7 +47,7 @@ export const FAQ = [
   { q: 'How do customers log in?', a: 'With email and a password, or with Google. Login with a one-time code on WhatsApp is coming soon.' },
   { q: 'How do I log in to my store admin?', a: 'At admin.keenplaza.com with your email and password, or Continue with Google.' },
   { q: 'Can my staff have their own login?', a: 'Yes. Tell us who, and we add them for you.' },
-  { q: 'What does it cost to start?', a: 'Nothing during early access. Paid plans are announced before billing launches.' },
+  { q: 'What does it cost to start?', a: 'Nothing. Your first 3 months are free. After that, KeenPlaza with KeenVector is ₹2,500 per month. We tell you by email before any billing starts.' },
   { q: 'What do I need to start?', a: 'Your product photos, prices and a phone number. We help with the rest.' },
   { q: 'Can I sell without online payment?', a: 'Yes. Turn on cash on delivery only.' },
   { q: 'Do you deliver my orders?', a: 'No. You use your own courier or delivery person, or book a courier from the order with your own Shiprocket account.' },
@@ -59,8 +59,11 @@ export const FAQ = [
   { q: 'Can I see my sales?', a: 'Yes, with best sellers and repeat customers.' }
 ]
 
-// One plan until billing exists: nothing enforces tiers, so selling them would promise gates that aren't there.
-export const EARLY_ACCESS = ['Your storefront at yourstore.shop.keenplaza.com, or on your own domain', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST by HSN code', 'Returns within the days you set, refunds for online orders']
+// One plan: nothing enforces tiers, so selling them would promise gates that aren't there. Billing isn't
+// built yet, so the price always stands next to the free months (the terms promise an e-mail before billing).
+export const PLAN = { name: 'KeenPlaza with KeenVector', price: '₹2,500' }
+export const PLAN_KEENVECTOR = ['One inbox for WhatsApp, Instagram, website chat and email', 'Leads and contacts in one place', 'A chat assistant on your store']
+export const PLAN_STORE = ['Your storefront at yourstore.shop.keenplaza.com, or on your own domain', 'Cash on delivery and online payments (your Razorpay)', 'Stock across warehouses, with transfers', 'Offers, coupon codes and GST by HSN code', 'Returns within the days you set, refunds for online orders']
 export const COMING_SOON = ['Services and bookings', 'Marketplace listings', 'WhatsApp code login']
 
 // Use cases: each point is one of the features above, said for that trade. No rental (bookings are not built).
@@ -69,5 +72,7 @@ export const USE_CASES: { id: string; label: string; kind: Kind; tone: Tone; bg:
   { id: 'fashion', label: 'Fashion', kind: 'dress', tone: 'terracotta', bg: '#F2E1D8', head: 'Collections with variants and a brand you control.', points: ['A variant for each size and colour, each with its own stock', 'Return days set for each product', 'A home page in your colours'], day: { morning: 'Add a kurta in 3 colours and 5 sizes on one grid', afternoon: 'Sell a red M; only that count drops', evening: 'Accept a return request' } },
   { id: 'electronics', label: 'Electronics', kind: 'watch', tone: 'charcoal', bg: '#E9E7E2', head: 'High-value orders that need careful stock and payments.', points: ['Online payment through your Razorpay', 'GST from the HSN codes you confirm', 'Stock holds that expire on their own'], day: { morning: 'Fill specifications so buyers can compare', afternoon: 'An online payment goes to your Razorpay', evening: 'Check which models did not sell' } },
   { id: 'home', label: 'Home & kitchen', kind: 'lamp', tone: 'sand', bg: '#EFE6D8', head: 'Bulky goods, several warehouses, one clear stock count.', points: ['Transfers between warehouses', 'Free delivery above an amount you set', 'Offers on whole categories'], day: { morning: 'Transfer lamps between warehouses', afternoon: 'Start an offer on a whole category', evening: 'Look at average order for the month' } },
-  { id: 'beauty', label: 'Beauty', kind: 'bottle', tone: 'blush', bg: '#F5E8E2', head: 'Small-batch products with launches and coupons.', points: ['Coupon codes for launches', 'Offers on products or categories', 'Automatic refunds on online orders'], day: { morning: 'Share a coupon code for a launch', afternoon: 'Watch how often the code is used', evening: 'Read new reviews' } }
+  { id: 'beauty', label: 'Beauty', kind: 'bottle', tone: 'blush', bg: '#F5E8E2', head: 'Small-batch products with launches and coupons.', points: ['Coupon codes for launches', 'Offers on products or categories', 'Automatic refunds on online orders'], day: { morning: 'Share a coupon code for a launch', afternoon: 'Watch how often the code is used', evening: 'Read new reviews' } },
+  // Only how the shop runs: what a product does for health is a claim we must not make.
+  { id: 'ayurvedic', label: 'Ayurvedic store', kind: 'bottle', tone: 'emerald', bg: '#E3EEE7', head: 'Every jar and packet size, with its own price and stock.', points: ['100 g, 250 g and 500 g as variants of one product', 'Ingredients and how to use, in each product’s details', 'Return days set for each product, or no returns'], day: { morning: 'Receive a delivery of oils and powders on one grid', afternoon: 'Pack cash on delivery and online orders together', evening: 'See the best sellers and what is running low' } }
 ]
