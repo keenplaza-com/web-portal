@@ -337,7 +337,7 @@ export function useSlides(): Slide[] {
           <div className="dk-head"><h2>Customers message you too? KeenVector is in the plan.</h2><p>KeenPlaza takes the orders. KeenVector, from the same team, talks to your customers.</p></div>
           <div className="dk-2 dk-even">
             <div className="dk-card dk-pad dk-stack"><h3>KeenPlaza</h3><p>Your store, stock, prices, orders, returns and reports.</p></div>
-            <div className="dk-card dk-pad dk-stack"><h3>KeenVector</h3><p>WhatsApp, Instagram, website chat and email in one inbox, with an AI agent that replies according to your business details.</p><div><a className="dk-btn" href="https://www.keenvector.in/ppt">See the KeenVector tour</a></div></div>
+            <div className="dk-card dk-pad dk-stack"><h3>KeenVector</h3><p>WhatsApp, Instagram, website chat and email in one inbox, with an AI agent that replies according to your business details.</p><p>KeenVector is a Meta Tech Provider: you connect your own WhatsApp and Instagram, with no reseller in between.</p><div><a className="dk-btn" href="https://www.keenvector.in/ppt">See the KeenVector tour</a></div></div>
           </div>
         </>
       )
