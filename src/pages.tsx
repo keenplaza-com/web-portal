@@ -327,7 +327,7 @@ const PRICING_FAQ = ['Do I need my own Razorpay account?', 'Can I use my own dom
 export function PricingPage() {
   return (
     <>
-      <PageHero lines={['One plan.', 'Store and messages.']} text={`${PLAN.price} per month for KeenPlaza with KeenVector. Your first 3 months are free: no card, no setup fee, and we email you before any billing starts.`} />
+      <PageHero lines={['One plan.', 'Store and messages.']} text={`${PLAN.monthly} per month, or ${PLAN.yearly} per year, for KeenPlaza with KeenVector. Your first 3 months are free: no card, no setup fee, and we email you before any billing starts.`} />
       <section className="bg-page pb-20 md:pb-28">
         <div className={`${WRAP} grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]`}>
           <article className="flex flex-col rounded-[32px] bg-[#000] p-8 text-white md:p-10">
@@ -335,10 +335,24 @@ export function PricingPage() {
               <h2 className="kp-heading m-0 text-[30px]">{PLAN.name}</h2>
               <span className="rounded-full bg-[#FBEFD9] px-3 py-1 text-xs font-semibold text-[#7A4F1B]">First 3 months free</span>
             </div>
-            <p className="my-6">
-              <span className="kp-figure text-[72px] leading-none">{PLAN.price}</span>
-              <span className="ml-2 text-sm text-white/70">per month, after 3 free months</span>
-            </p>
+            <dl className="mt-6 mb-3 grid gap-3 sm:grid-cols-2">
+              {[
+                { name: 'Monthly', price: PLAN.monthly, per: 'per month' },
+                { name: 'Yearly', price: PLAN.yearly, per: 'per year', note: '2 months free' }
+              ].map((o) => (
+                <div key={o.name} className="rounded-2xl border border-white/20 p-5">
+                  <dt className="flex min-h-6 items-center justify-between gap-2 text-[15px] font-semibold">
+                    {o.name}
+                    {o.note ? <span className="text-[13px] text-[#F2B33D]">{o.note}</span> : null}
+                  </dt>
+                  <dd className="m-0 mt-3">
+                    <span className="kp-figure block text-[52px] leading-none">{o.price}</span>
+                    <span className="mt-1 block text-sm text-white/70">{o.per}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-0 mb-7 text-sm text-white/70">Pay by month or by year, after your 3 free months.</p>
             {[
               { from: 'Your store, by KeenPlaza', items: PLAN_STORE },
               { from: 'Your messages, by KeenVector', items: PLAN_KEENVECTOR }

@@ -27,7 +27,7 @@ export const ROUTES: Record<string, { title: string; description: string; page: 
   },
   '/pricing': {
     title: 'Pricing — KeenPlaza',
-    description: 'KeenPlaza with KeenVector is ₹2,500 per month: your online store and your customer messages. First 3 months free, no card and no setup fee.',
+    description: 'KeenPlaza with KeenVector is ₹2,500 per month or ₹25,000 per year: your online store and your customer messages. First 3 months free, no card and no setup fee.',
     page: PricingPage
   },
   '/privacy': {
