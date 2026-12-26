@@ -107,7 +107,7 @@ for (const t of ['KeenPlaza with KeenVector', '₹2,500', 'per month', '₹25,00
 assert.ok(text(pages['/']).includes('₹2,500 per month'), '/: the cost question names the price')
 assert.ok(!text(pages['/pricing']).includes('Staff logins with roles'), '/pricing: staff logins are not coming soon, and not self-service')
 
-for (const t of ['₹2,500 per month', '₹25,000 per year']) assert.ok(text(pages['/terms']).includes(t), `/terms: the fee matches the pricing page: ${t}`)
+for (const t of ['₹2,500 per month', '₹25,000 per year', 'joined before 26 December 2026, the 3 months start on that date']) assert.ok(text(pages['/terms']).includes(t), `/terms: the fee matches the pricing page: ${t}`)
 
 // KeenPlaza adds GST to orders but makes no bill, and sellers mark delivery steps themselves.
 assert.ok(!/GST bill|delivery tracking/i.test(text(pages['/terms'])), '/terms: promises GST bills or delivery tracking')
