@@ -37,3 +37,4 @@
 .kp-ppt-app-tabs { display: flex; border-top: 1px solid #dcdfe6; } .kp-ppt-app-tabs button { flex: 1; min-height: 52px; border: 0; background: none; color: #565a66; font-weight: 650; font-size: 14.5px; cursor: pointer; }
 .kp-ppt-progress { height: 8px; border-radius: 8px; background: #e6e8ee; overflow: hidden; } .kp-ppt-progress i { display: block; height: 100%; border-radius: 8px; transition: width .9s; }
 .kp-ppt-points { margin: 0; padding-left: 20px; list-style: disc; display: grid; gap: 4px; color: var(--muted); font-size: 15.5px; }
+.kp-ppt-figures.kp-ppt-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

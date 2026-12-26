@@ -5,6 +5,7 @@ import { WHATSAPP_URL } from '../Contact'
 import { ORDER_STEPS, PLAN } from '../content'
 import { Connect, StoreApp } from './connect'
 import { TRADES, type Trade } from './data'
+import { CodRules, Money } from './money'
 import type { Slide } from './Deck'
 import { AgentDemo, CoverForm, Everything, inr, Pick, Sample, type Tile } from './demos'
 
@@ -265,19 +266,23 @@ function Reports({ trade }: { trade: Trade }) {
 
 const TILES: Tile[] = [
   { t: 'Online store', s: 'Your colours, your home page and your catalog at yourstore.shop.keenplaza.com, or on your own domain. Works on phones and computers.', to: 'store' },
-  { t: 'Android app', s: 'Your shop as its own app, with your name, icon and colour. Build it with one button and publish it from your own Google Play account.', to: 'app' },
+  { t: 'Android app', s: 'Your shop as its own app, with your name, icon and colour. Build it with one button and publish it from your own Google Play account. Shoppers can search, save items, share a product and order again.', to: 'app' },
   { t: 'AI agent on your store', s: 'KeenVector’s AI agent replies to shoppers according to your business details.', to: 'agent' },
   { t: 'Sizes and colours', s: 'Each combination has its own photo, price and stock. Add them together on one grid.', to: 'stock' },
   { t: 'Stock', s: 'Type the shelf count or receive a delivery on one grid. Several warehouses, with transfers and a restock list.', to: 'stock' },
   { t: 'Offers and coupons', s: 'Offers on products, brands or whole categories, scheduled ahead if you like, plus coupon codes.', to: 'pricing' },
   { t: 'GST and delivery', s: 'GST from the HSN code you confirm for each category, your own delivery fees, and free delivery above an amount.', to: 'pricing' },
   { t: 'Payments', s: 'Cash on delivery, and online payment through your own Razorpay account. Turn either off.', to: 'pricing' },
+  { t: 'COD rules', s: 'A COD fee, an order limit, PIN codes without COD, and a confirm step before you pack.', to: 'cod' },
   { t: 'Orders', s: 'Separate lists for what to pack, what is shipped and what came back. Book a courier from the order with your own Shiprocket account.', to: 'orders' },
-  { t: 'Courier booking', s: 'Compare couriers and book one from the order, with your own Shiprocket account.', to: 'connect' },
+  { t: 'Couriers', s: 'Compare couriers and book one from the order, with your own Shiprocket account. If a delivery fails, record the next try or the return.', to: 'connect' },
+  { t: 'Invoices', s: 'Open the invoice from the order, then print it or save it as PDF.', to: 'orders' },
   { t: 'Returns and refunds', s: 'You accept or decline each request. Online orders refund automatically.', to: 'after' },
   { t: 'Reviews', s: 'Star ratings from signed-in customers, with a verified purchase badge.', to: 'after' },
   { t: 'Customers', s: 'A list with addresses and recent orders, grouped by orders, spend or last order. Give one group its own offer.' },
   { t: 'Reports', s: 'Sales, best sellers, products that did not sell and repeat customers. Download as CSV.', to: 'reports' },
+  { t: 'Profit and GST', s: 'What you earned each month after product cost, and a GST report for your accountant.', to: 'money' },
+  { t: 'Pages and enquiries', s: 'Write your About us and Contact us pages. Messages from shoppers arrive in one list.' },
   { t: 'Your own domain', s: 'Your store starts on a free keenplaza.com address. Tell us your domain, and we connect it for you.', to: 'connect' },
   { t: 'Connected accounts', s: 'Razorpay, Shiprocket, Google Play and KeenVector, each in your own name.', to: 'connect' }
 ]
@@ -318,9 +323,11 @@ export function useSlides(): Slide[] {
     },
     { id: 'stock', name: 'Stock', body: () => <Stock key={tradeId} trade={trade} /> },
     { id: 'pricing', name: 'Prices and payment', body: () => <Pricing trade={trade} /> },
+    { id: 'cod', name: 'COD rules', body: () => <CodRules /> },
     { id: 'orders', name: 'Orders', body: () => <Orders shop={shop} trade={trade} /> },
     { id: 'after', name: 'Returns and reviews', body: () => <After trade={trade} /> },
     { id: 'reports', name: 'Reports', body: () => <Reports trade={trade} /> },
+    { id: 'money', name: 'Profit and GST', body: () => <Money trade={trade} /> },
     { id: 'connect', name: 'Connections', body: () => <Connect /> },
     { id: 'everything', name: 'Everything you get', body: ({ go }) => <><div className="dk-head"><h2>Everything in one admin.</h2><p>Pick any feature to read about it.</p></div><Everything tiles={TILES} go={go} /></> },
     {
