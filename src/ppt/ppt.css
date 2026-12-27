@@ -38,3 +38,8 @@
 .kp-ppt-progress { height: 8px; border-radius: 8px; background: #e6e8ee; overflow: hidden; } .kp-ppt-progress i { display: block; height: 100%; border-radius: 8px; transition: width .9s; }
 .kp-ppt-points { margin: 0; padding-left: 20px; list-style: disc; display: grid; gap: 4px; color: var(--muted); font-size: 15.5px; }
 .kp-ppt-figures.kp-ppt-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+/* Edit with AI */
+.kp-ppt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .kp-ppt-pair figure { margin: 0; } .kp-ppt-pair figcaption { margin-bottom: 6px; font-weight: 650; }
+.kp-ppt-photo { aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; padding: 12%; border-radius: 12px; background: repeating-linear-gradient(96deg, #a98a67 0 34px, #9a7b59 34px 37px, #b39470 37px 80px, #8f7150 80px 82px); } .kp-ppt-photo > div { width: 100%; }
+.kp-ppt-photo[data-plain="true"] { background: #fff; box-shadow: inset 0 0 0 1px #dcdfe6; }
+.kp-ppt-wait { padding: 14px; background: #eef0f4; color: #565a66; text-align: center; }

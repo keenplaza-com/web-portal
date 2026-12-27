@@ -84,6 +84,7 @@ const LINKS = [
   { id: 'ship', label: 'Shiprocket', t: 'Couriers', s: 'Compare couriers and book one from the order. You pay Shiprocket directly.', you: 'Connect your own Shiprocket account.' },
   { id: 'domain', label: 'Your domain', t: 'Your own web address', s: 'Your store opens at your own name, with https.', you: 'Tell us the domain, and we connect it for you.' },
   { id: 'play', label: 'Google Play', t: 'Your app in the Play Store', s: 'Publish your Android app under your own Google Play account.', you: 'Upload the file KeenPlaza makes for you.' },
+  { id: 'gemini', label: 'Google Gemini', t: 'Edit photos with AI', s: 'Say what to change in a product photo and see the result before you use it. Google charges you directly for each edit.', you: 'Create a Gemini key with Google, set up billing there, and paste the key once.' },
   { id: 'kv', label: 'KeenVector', t: 'Messages and AI agent', s: 'WhatsApp, Instagram, website chat and email in one inbox. Webhooks tell your other software about each message, and connectors let the AI agent look things up in it.', you: 'It is part of your KeenPlaza plan.' }
 ] as const
 export function Connect() {
