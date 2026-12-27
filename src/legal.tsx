@@ -11,7 +11,7 @@ const LEGAL = {
   location: 'Gandhinagar, Gujarat 382041, India',
   email: 'support@keenvector.in',
   // Bump a page's date when its text changes. The terms date is also `termsVersion` in core-engine's tenant service.
-  updated: { terms: '26 December 2026', privacy: '20 December 2026', contact: '20 December 2026' }
+  updated: { terms: '26 December 2026', privacy: '27 December 2026', contact: '20 December 2026' }
 }
 const phone = CONTACT_PHONE.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2')
 const A = 'font-semibold text-brand-500 underline-offset-2 hover:underline'
@@ -108,8 +108,9 @@ export function PrivacyPage() {
         </p>
         <p>
           <strong>Service providers</strong> that run KeenPlaza for us: Amazon Web Services (servers, databases and file
-          storage, in the Sydney region, Australia), Vercel (this website), and KeenVector's messaging platform with
-          Meta (WhatsApp) for order and sign-in messages.
+          storage, in the Sydney region, Australia), Vercel (this website), KeenVector's messaging platform with
+          Meta (WhatsApp) for order and sign-in messages, and Google Firebase, which delivers order updates to phones
+          that have a store's Android app and allow notifications.
         </p>
         <p>
           <strong>Authorities</strong>, when the law requires it.
