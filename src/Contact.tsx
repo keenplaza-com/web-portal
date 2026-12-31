@@ -4,7 +4,7 @@ import { Button, Icon, TextArea, TextField } from '@keenvector/kvcl'
 import type { ApiError } from '@keenvector/kvcl'
 import { leads } from './api'
 
-// Who a visitor reaches without the lead form: an E.164 number, e.g. +917285082801.
+// Who a visitor reaches without the lead form: an E.164 number, e.g. +919712122107.
 export const CONTACT_PHONE = (import.meta.env.VITE_CONTACT_PHONE as string | undefined) ?? ''
 export const WHATSAPP_URL = CONTACT_PHONE
   ? `https://wa.me/${CONTACT_PHONE.replace(/\D/g, '')}?text=${encodeURIComponent("Hi KeenPlaza, I'd like to open my store online.")}`
