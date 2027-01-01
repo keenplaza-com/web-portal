@@ -19,6 +19,25 @@
         document.documentElement.dataset.kvMode = m === 'light' || m === 'dark' ? m : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
       } catch (e) { document.documentElement.dataset.kvMode = 'light' }
     </script>
+    <!-- A page opened just as a release goes out can name files that are already gone, which leaves it
+         unstyled or with dead buttons. Reload once per missing file to get the new page. -->
+    <script>
+      addEventListener('error', function (e) {
+        var file = e.target && (e.target.src || e.target.href)
+        if (!file || file.indexOf(location.origin + '/assets/') !== 0) return
+        try {
+          if (sessionStorage.getItem('kp-reloaded') === file) return
+          sessionStorage.setItem('kp-reloaded', file)
+        } catch (_) {
+          return // nowhere to remember the reload, so it could loop
+        }
+        // The browser keeps an /assets/ answer for a year, "not found" too: ask for the file afresh first.
+        setTimeout(function () {
+          var reload = function () { location.reload() }
+          fetch(file, { cache: 'reload' }).then(reload, reload)
+        }, 1000)
+      }, true)
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
