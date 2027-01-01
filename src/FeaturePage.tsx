@@ -26,7 +26,7 @@ function Screen({ file, alt, admin }: { file: string; alt: string; admin?: true 
 export function FeaturePage({ copy }: { copy: FeaturePageCopy }) {
   return (
     <>
-      <PageHero lines={[copy.head]} text={copy.intro}>
+      <PageHero lines={[copy.head]} text={copy.intro} scene={copy.slug === 'online-store' ? 'store' : undefined}>
         <Button as="a" href={SIGNUP_URL} size="lg">
           Start your store
         </Button>

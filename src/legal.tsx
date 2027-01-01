@@ -1,3 +1,4 @@
+import { HeroScene } from './hero/HeroScene'
 import type { ReactNode } from 'react'
 import { CONTACT_PHONE, WHATSAPP_URL } from './Contact'
 import { Go, WRAP } from './App'
@@ -27,14 +28,15 @@ const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
   </a>
 )
 
-function Page({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
+function Page({ title, updated, side, children }: { title: string; updated: string; side?: ReactNode; children: ReactNode }) {
   return (
-    <section className={`${WRAP} py-16 md:py-24`}>
+    <section className={`${WRAP} py-16 md:py-24 ${side ? 'grid items-start gap-12 lg:grid-cols-[1fr_1.05fr]' : ''}`}>
       <div className="max-w-[760px]">
         <h1 className="kp-heading m-0 text-[clamp(38px,5vw,64px)] leading-none">{title}</h1>
         <p className="mt-3 text-sm text-fg-muted">Last updated: {updated}</p>
         <div className="mt-10 grid gap-9 text-[17px] leading-relaxed text-fg-muted">{children}</div>
       </div>
+      {side}
     </section>
   )
 }
@@ -234,7 +236,7 @@ export function TermsPage() {
 
 export function ContactPage() {
   return (
-    <Page title="Contact" updated={LEGAL.updated.contact}>
+    <Page title="Contact" updated={LEGAL.updated.contact} side={<HeroScene name="callback" className="mx-auto max-w-[460px] max-lg:-order-1 lg:max-w-none" />}>
       <Part heading="Talk to us">
         <p>
           Email <Mail />
