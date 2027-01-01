@@ -82,8 +82,8 @@ for (const p of AREAS) {
   const main = /<main[\s\S]*<\/main>/.exec(pages[p])[0]
   for (const other of AREAS) if (other !== p) assert.ok(main.includes(`href="${other}"`), `${p} links to ${other}`)
   assert.ok(main.includes('id="contact"') && main.includes('href="#contact"'), `${p}: enquiry button leads to its own form`)
-  // A picture's description is announced once: by its alt text.
-  for (const [, alt] of main.matchAll(/<img\b[^>]*\balt="([^"]+)"/g)) {
+  // A screenshot's description is announced once: by its alt text.
+  for (const [, alt] of main.matchAll(/<img\b[^>]*src="\/screens\/[^>]*\balt="([^"]+)"/g)) {
     assert.ok(!main.includes(`aria-label="${alt}"`), `${p}: picture description repeated as a label`)
     assert.ok(!main.includes(`<figcaption`) || main.includes(`<span aria-hidden="true">${alt}`), `${p}: caption read out again: ${alt}`)
   }

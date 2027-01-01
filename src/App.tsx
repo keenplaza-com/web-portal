@@ -2,6 +2,7 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
 import { Button, ColorModeToggle, Icon, LogoMark, Wordmark } from '@keenvector/kvcl'
 import { leadsOnline } from './api'
 import { WHATSAPP_URL } from './Contact'
+import { Cursor } from './Cursor'
 import { FEATURE_PAGES } from './features'
 import { NOT_FOUND_TITLE, ROUTES } from './routes'
 
@@ -259,6 +260,7 @@ export function App({ initialPath = window.location.pathname }: { initialPath?: 
       <CallbackBar path={path} />
       <Footer path={path} />
       <div className="h-[72px] md:hidden" aria-hidden="true" />
+      <Cursor />
     </>
   )
 }

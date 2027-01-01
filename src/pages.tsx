@@ -1,30 +1,41 @@
 import type { ReactNode } from 'react'
 import { Button, Icon } from '@keenvector/kvcl'
 import { leadsOnline } from './api'
-import { ArtCard, type Kind, type Tone } from './Art'
 import { DirectContact, LeadForm } from './Contact'
 import { COMING_SOON, FACTS, FAQ, FEATURES, ORDER_STEPS, PLAN, PLAN_KEENVECTOR, PLAN_STORE, STEPS, USE_CASES } from './content'
 import { FEATURE_PAGES } from './features'
 import { ADMIN_URL, Go, SIGNUP_URL, WRAP } from './App'
+import { HeroScene, type SceneName } from './hero/HeroScene'
+import { GodownLive } from './live/GodownLive'
+import { SKY, TradesLive } from './live/TradesLive'
+import { OrderLive } from './live/OrderLive'
+import { StockLive } from './live/StockLive'
+import { StoreLive } from './live/StoreLive'
 
 /* ------------------------------------------------------------------ shared pieces */
 const H1 = 'kp-heading m-0 text-[clamp(42px,5.4vw,84px)] leading-[0.98]'
+/** Beside a 3D picture the column is half as wide. */
+const H1_SIDE = 'kp-heading m-0 text-[clamp(40px,4vw,58px)] leading-[1]'
 export const H2 = 'kp-heading m-0 text-[clamp(34px,4.6vw,64px)] leading-[1.02]'
 const LEAD = 'mt-6 max-w-[560px] text-[17px] leading-relaxed md:text-[19px]'
 
-export function PageHero({ lines, text, children }: { lines: string[]; text: string; children?: ReactNode }) {
+/** `scene`: the 3D picture beside the headline. */
+export function PageHero({ lines, text, scene, children }: { lines: string[]; text: string; scene?: SceneName; children?: ReactNode }) {
   return (
     <section className="bg-page pt-16 pb-12 md:pt-24 md:pb-20">
-      <div className={WRAP}>
-        <h1 className={H1}>
-          {lines.map((l) => (
-            <span key={l} className="block">
-              {l}
-            </span>
-          ))}
-        </h1>
-        <p className={`${LEAD} text-fg-muted`}>{text}</p>
-        {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
+      <div className={`${WRAP} ${scene ? 'grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12' : ''}`}>
+        <div>
+          <h1 className={scene ? H1_SIDE : H1}>
+            {lines.map((l) => (
+              <span key={l} className="block">
+                {l}
+              </span>
+            ))}
+          </h1>
+          <p className={`${LEAD} text-fg-muted`}>{text}</p>
+          {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
+        </div>
+        {scene ? <HeroScene name={scene} /> : null}
       </div>
     </section>
   )
@@ -44,36 +55,6 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
           <p className="m-0 max-w-[62ch] pb-5 leading-relaxed text-fg-muted">{f.a}</p>
         </details>
       ))}
-    </div>
-  )
-}
-
-/** A browser window around a drawn example store: its name, a headline and two products. */
-function ExampleStore({ name, url, head, kind, tone, bg, accent }: { name: string; url: string; head: string; kind: Kind; tone: Tone; bg: string; accent: string }) {
-  return (
-    <div className="overflow-hidden rounded-[18px] border border-white/10 bg-white text-[#141414]">
-      <div className="flex h-9 items-center gap-1.5 border-b border-[#DADDE3] bg-[#F3F4F6] px-3">
-        {['#E9A9A0', '#EBCB8B', '#A9C9A4'].map((c) => (
-          <i key={c} className="size-2.5 rounded-full" style={{ background: c }} />
-        ))}
-        <span className="ml-3 truncate rounded-full bg-white px-3 py-0.5 text-[11px] text-[#676C77]">{url}</span>
-      </div>
-      <div className="flex items-center justify-between px-4 py-2.5 text-[13px] font-bold">
-        {name}
-        <span className="flex gap-3 text-[11px] font-medium text-[#676C77]">
-          <span>New in</span>
-          <span>Shop all</span>
-        </span>
-      </div>
-      <div className="grid grid-cols-[1.2fr_1fr] items-center gap-3 px-4 pb-4" style={{ background: bg }}>
-        <div className="py-5">
-          <b className="kp-heading block text-[22px] leading-tight">{head}</b>
-          <span className="mt-3 inline-block rounded-md px-3 py-1.5 text-[11px] font-semibold text-white" style={{ background: accent }}>
-            Shop now
-          </span>
-        </div>
-        <ArtCard kind={kind} tone={tone} bg="rgba(255,255,255,.55)" arch ratio="4 / 5" />
-      </div>
     </div>
   )
 }
@@ -107,18 +88,41 @@ export function ContactBand() {
 export function HomePage() {
   return (
     <>
-      <section className="bg-surface pt-14 pb-16 md:pt-24 md:pb-28">
-        <div className={`${WRAP} grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]`}>
-          <div>
-            <h1 className={H1}>
-              <span className="block">Your store,</span>
-              <span className="block">your brand,</span>
+      <section className="bg-surface pt-10 pb-16 md:pt-12 md:pb-24">
+        <div className={WRAP}>
+          <div className="grid items-end gap-x-12 lg:grid-cols-[1.35fr_1fr]">
+            <h1 className="kp-heading m-0 text-[clamp(42px,4.6vw,68px)] leading-none">
+              <span className="block lg:inline">Your store, </span>
+              <span className="block lg:inline">your brand, </span>
               <span className="block">one platform.</span>
             </h1>
-            <p className={`${LEAD} text-fg-muted`}>
-              KeenPlaza runs your online store: catalog, stock, pricing, payments, delivery and returns, built for Indian businesses.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div>
+              <p className="m-0 max-w-[560px] text-[17px] leading-relaxed text-fg-muted max-lg:mt-5">
+                KeenPlaza runs your online store: catalog, stock, pricing, payments, delivery and returns, built for Indian businesses.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button as="a" href={SIGNUP_URL} size="lg">
+                  Start your store
+                </Button>
+                <Button as="a" href="#contact" size="lg" variant="outline">
+                  Request a callback
+                </Button>
+              </div>
+            </div>
+          </div>
+          <GodownLive />
+        </div>
+      </section>
+
+      <section className="bg-page py-16 md:py-24">
+        <div className={WRAP}>
+          <HeroScene name="shops" className="overflow-hidden rounded-[24px] bg-linear-to-b from-[#6482B6] via-[#B9A0A6] to-[#F2C79C]" />
+          <div className="mt-8 grid items-end gap-x-12 gap-y-6 lg:grid-cols-[1.35fr_1fr]">
+            <div>
+              <h2 className={H2}>It's time to set up your shop on KeenPlaza.</h2>
+              <p className={`${LEAD} text-fg-muted`}>Every shop on this street is a website with its own address. Yours can be next, with your name over the door.</p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
               <Button as="a" href={SIGNUP_URL} size="lg">
                 Start your store
               </Button>
@@ -126,10 +130,6 @@ export function HomePage() {
                 Request a callback
               </Button>
             </div>
-            <p className="mt-8 max-w-[52ch] text-[15px] text-fg-subtle">Prices in rupees with GST and cash on delivery. Online payments go to your own Razorpay. Selling the same week.</p>
-          </div>
-          <div className="mx-auto w-full max-w-[420px] rounded-[32px] bg-[#FBEFD9] p-8 dark:bg-surface-2">
-            <ArtCard kind="tote" tone="sand" bg="transparent" arch ratio="4 / 5" />
           </div>
         </div>
       </section>
@@ -138,14 +138,10 @@ export function HomePage() {
         <div className={WRAP}>
           <h2 className={`${H2} max-w-[820px] text-white`}>A storefront as individual as your brand.</h2>
           <p className={`${LEAD} text-white/75`}>
-            Each business gets its own address, colours and home page. The same engine runs underneath, so stock, orders and payments always agree.
+            Each business gets its own address, colours and home page. The same engine runs underneath, so stock, orders and payments always agree. Try it with your own name.
           </p>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            <ExampleStore name="Sharma Home & Kitchen" url="sharmahome.shop.keenplaza.com" head="Warm light for every room." kind="lamp" tone="sand" bg="#EFE6D8" accent="#8A5A12" />
-            <ExampleStore name="Aarna Atelier" url="aarna.shop.keenplaza.com" head="The monsoon edit." kind="dress" tone="terracotta" bg="#F2E1D8" accent="#C4684A" />
-            <ExampleStore name="Court & Co." url="courtco.shop.keenplaza.com" head="Built to walk all day." kind="sneaker" tone="teal" bg="#DCEBE9" accent="#2F2A8F" />
-          </div>
-          <p className="mt-5 text-sm text-white/55">Example stores, drawn for this page.</p>
+          <StoreLive />
+          <p className="mt-5 text-sm text-white/55">Example products and prices. Nothing you type here is saved or sent.</p>
         </div>
       </section>
 
@@ -170,20 +166,17 @@ export function HomePage() {
         <div className={WRAP}>
           <h2 className={`${H2} max-w-[820px]`}>One order, every module in step.</h2>
           <p className={`${LEAD} text-fg-muted`}>You don't wire anything together. An order holds stock, takes its price from your offers, and delivery updates the timeline your customer sees.</p>
-          <ol className="mt-12 grid list-none gap-0 p-0 md:grid-cols-7">
-            {ORDER_STEPS.map((s, i) => (
-              <li key={s.title} className="relative flex gap-4 pb-6 md:block md:pb-0 md:pr-4">
-                <span className="relative z-10 grid size-9 flex-none place-items-center rounded-full border-2 border-brand-500 bg-surface text-sm font-bold text-brand-500">{i + 1}</span>
-                {i < ORDER_STEPS.length - 1 ? (
-                  <span aria-hidden="true" className="absolute top-9 left-[17px] h-full w-0.5 bg-line md:top-[17px] md:left-9 md:h-0.5 md:w-full" />
-                ) : null}
-                <span className="md:mt-4 md:block">
-                  <b className="block text-[17px]">{s.title}</b>
-                  <span className="text-[15px] text-fg-muted">{s.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+          <OrderLive />
+        </div>
+      </section>
+
+      <section className="bg-page py-20 md:py-28">
+        <div className={`${WRAP} grid items-center gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14`}>
+          <div>
+            <h2 className={H2}>Count the shelf. Type the number.</h2>
+            <p className={`${LEAD} text-fg-muted`}>New stock in the godown? Your team member types the new count, and your online store sells from it. Anything running low goes on the restock list.</p>
+          </div>
+          <StockLive />
         </div>
       </section>
 
@@ -232,7 +225,7 @@ export function HomePage() {
 export function FeaturesPage() {
   return (
     <>
-      <PageHero lines={['Everything a store needs,', 'nothing it does not.']} text="Every module talks to the others: an order holds stock, prices come from your offers, delivery updates the customer." />
+      <PageHero scene="modules" lines={['Everything a store needs,', 'nothing it does not.']} text="Every module talks to the others: an order holds stock, prices come from your offers, delivery updates the customer." />
       <section className="bg-page pb-20 md:pb-28">
         <div className={WRAP}>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -276,44 +269,48 @@ const DAY = ['morning', 'afternoon', 'evening'] as const
 export function UseCasesPage() {
   return (
     <>
-      <PageHero lines={['Whatever you sell,', 'it fits.']} text="From the corner kirana to an electronics showroom, the same platform adapts to how you work.">
-        {USE_CASES.map((u) => (
-          <a key={u.id} href={`#${u.id}`} className="rounded-full border-[1.5px] border-line-strong px-5 py-2.5 text-[15px] font-semibold text-fg no-underline hover:border-fg">
-            {u.label}
-          </a>
-        ))}
-      </PageHero>
-      <section className="bg-page pb-20 md:pb-28">
-        <div className={`${WRAP} grid gap-8`}>
-          {USE_CASES.map((u) => (
-            <article key={u.id} id={u.id} className="scroll-mt-24 rounded-[32px] p-6 text-[#141414] md:rounded-[40px] md:p-14" style={{ background: u.bg }}>
-              <div className="grid items-center gap-10 md:grid-cols-[1.4fr_0.6fr]">
+      <section className="bg-page pt-10 pb-14 md:pt-14 md:pb-20">
+        <div className={WRAP}>
+          <div className="grid items-end gap-x-12 lg:grid-cols-[1.45fr_1fr]">
+            <h1 className={H1_SIDE}>
+              <span className="block">Whatever you sell,</span>
+              <span className="block">it fits.</span>
+            </h1>
+            <p className={`${LEAD} text-fg-muted lg:mb-1`}>From the corner kirana to an electronics shop, the same platform adapts to how you work.</p>
+          </div>
+          <TradesLive />
+        </div>
+      </section>
+      <section className="pt-14 pb-20 md:pt-20 md:pb-28">
+        <div className={WRAP}>
+          <h2 className={H2}>How each shop uses it.</h2>
+          <div className="mt-4">
+            {USE_CASES.map((u) => (
+              <article key={u.id} id={u.id} className="grid scroll-mt-20 gap-7 border-b border-line py-10 last:border-b-0 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:py-14">
+                <img src={`/hero/trade-${u.id}.webp`} alt={u.shop} width={360} height={380} loading="lazy" className={`block h-auto w-full max-w-[420px] self-start rounded-[24px] ${SKY}`} />
                 <div>
-                  <p className="m-0 text-[17px] font-semibold text-[#4A4A4A]">{u.label}</p>
-                  <h2 className="kp-heading m-0 mt-2 text-[clamp(26px,3vw,40px)] leading-tight">{u.head}</h2>
-                  <ul className="mt-6 grid list-none gap-3 p-0">
+                  <h3 className="kp-heading m-0 text-[clamp(26px,2.6vw,36px)] leading-tight">{u.label}</h3>
+                  <p className="m-0 mt-2 max-w-[560px] text-[19px] leading-relaxed text-fg-muted">{u.head}</p>
+                  <ul className="m-0 mt-5 grid list-none gap-2.5 p-0">
                     {u.points.map((p) => (
                       <li key={p} className="flex gap-3 text-[17px]">
-                        <Icon name="check" size={20} className="mt-0.5 flex-none" /> {p}
+                        <Icon name="check" size={20} className="mt-0.5 flex-none text-brand-500" /> {p}
                       </li>
                     ))}
                   </ul>
+                  <h4 className="m-0 mt-8 text-[17px] font-semibold">A sample day</h4>
+                  <dl className="m-0 mt-3 grid gap-4 lg:grid-cols-3 lg:gap-6">
+                    {DAY.map((d) => (
+                      <div key={d} className="max-lg:grid max-lg:grid-cols-[96px_1fr]">
+                        <dt className="text-[15px] font-semibold text-brand-500 capitalize">{d}</dt>
+                        <dd className="m-0 text-[16px] leading-relaxed lg:mt-1">{u.day[d]}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
-                <div className="mx-auto w-full max-w-[220px] max-md:hidden">
-                  <ArtCard kind={u.kind} tone={u.tone} bg="rgba(255,255,255,.6)" arch ratio="4 / 5" />
-                </div>
-              </div>
-              <h3 className="kp-heading m-0 mt-10 text-[24px]">A sample day</h3>
-              <dl className="m-0 mt-4 grid gap-5 md:grid-cols-3">
-                {DAY.map((d) => (
-                  <div key={d} className="border-t-2 border-[#141414] pt-3">
-                    <dt className="text-[15px] font-semibold capitalize">{d}</dt>
-                    <dd className="m-0 mt-1 text-[17px] leading-relaxed">{u.day[d]}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
       <ContactBand />
@@ -327,7 +324,7 @@ const PRICING_FAQ = ['Do I need my own Razorpay account?', 'Can I use my own dom
 export function PricingPage() {
   return (
     <>
-      <PageHero lines={['One plan.', 'Store and messages.']} text={`${PLAN.monthly} per month, or ${PLAN.yearly} per year, for KeenPlaza with KeenVector. Your first 3 months are free: no card, no setup fee, and we email you before any billing starts.`} />
+      <PageHero scene="months" lines={['One plan.', 'Store and messages.']} text={`${PLAN.monthly} per month, or ${PLAN.yearly} per year, for KeenPlaza with KeenVector. Your first 3 months are free: no card, no setup fee, and we email you before any billing starts.`} />
       <section className="bg-page pb-20 md:pb-28">
         <div className={`${WRAP} grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]`}>
           <article className="flex flex-col rounded-[32px] bg-[#000] p-8 text-white md:p-10">

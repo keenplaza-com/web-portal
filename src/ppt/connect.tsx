@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArtCard } from '../Art'
+import { Photo } from '../Photo'
 import type { Trade } from './data'
 import { inr, Pick, Sample } from './demos'
 
@@ -53,7 +53,7 @@ export function StoreApp({ shop, trade, active }: { shop: string; trade: Trade; 
                 const on = bag.includes(i)
                 return (
                   <div key={p.name}>
-                    <ArtCard kind={p.kind} tone={p.tone} bg={trade.bg} ratio="4 / 3" />
+                    <Photo id={p.photo} alt={p.name} ratio="4 / 3" />
                     <b>{p.name}</b>
                     <button type="button" className="dk-chip" aria-label={`${on ? 'Take out' : 'Put'} ${p.name} ${on ? 'of' : 'in'} the app bag`} aria-pressed={on} onClick={() => setBag(on ? bag.filter((x) => x !== i) : [...bag, i])}>{on ? 'In bag' : inr(p.price)}</button>
                   </div>

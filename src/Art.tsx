@@ -158,11 +158,3 @@ export function ProductArt({ kind, tone = 'sand', size = '100%' }: { kind: Kind;
   )
 }
 
-/** A product on a tinted backdrop: the standard card image. `arch` rounds the top into an arch. */
-export function ArtCard({ kind, tone, bg = C.sandSoft, ratio = '4 / 5', arch = false, pad = 8, className = '' }: { kind: Kind; tone?: Tone; bg?: string; ratio?: string; arch?: boolean; pad?: number; className?: string }) {
-  return (
-    <div className={`grid place-items-center overflow-hidden ${className}`} style={{ aspectRatio: ratio, background: bg, borderRadius: arch ? '999px 999px 20px 20px' : 16, padding: `${pad}%` }}>
-      <ProductArt kind={kind} tone={tone} />
-    </div>
-  )
-}

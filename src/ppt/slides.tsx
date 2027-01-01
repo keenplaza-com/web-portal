@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { SIGNUP_URL } from '../App'
-import { ArtCard } from '../Art'
+import { Photo } from '../Photo'
 import { WHATSAPP_URL } from '../Contact'
 import { ORDER_STEPS, PLAN } from '../content'
 import { Connect, StoreApp } from './connect'
 import { TRADES, type Trade } from './data'
 import { CodRules, Money } from './money'
 import { PhotoEdit } from './photo'
+import { OrderStory, ShopStreet, TradeStreet } from './scenes'
 import type { Slide } from './Deck'
 import { AgentDemo, CoverForm, Everything, inr, Pick, Sample, type Tile } from './demos'
 
@@ -75,7 +76,7 @@ function Store({ shop, trade, setName }: { shop: string; trade: Trade; setName: 
             const on = bag.includes(i)
             return (
               <div key={p.name}>
-                <ArtCard kind={p.kind} tone={p.tone} bg={trade.bg} ratio="1 / 1" />
+                <Photo id={p.photo} alt={p.name} />
                 <b>{p.name}</b>
                 <span>{inr(p.price)}</span>
                 <button type="button" className="dk-btn" style={{ background: on ? '#1e2025' : c }} aria-label={`${on ? 'Remove' : 'Add'} ${p.name}`} onClick={() => setBag(on ? bag.filter((x) => x !== i) : [...bag, i])}>{on ? 'Remove' : 'Add'}</button>
@@ -277,6 +278,7 @@ const TILES: Tile[] = [
   { t: 'Payments', s: 'Cash on delivery, and online payment through your own Razorpay account. Turn either off.', to: 'pricing' },
   { t: 'COD rules', s: 'A COD fee, an order limit, PIN codes without COD, and a confirm step before you pack.', to: 'cod' },
   { t: 'Orders', s: 'Separate lists for what to pack, what is shipped and what came back. Print an invoice from the order, or save it as PDF.', to: 'orders' },
+  { t: 'Order updates on WhatsApp', s: 'Customers hear when an order is confirmed, shipped, out for delivery, delivered or cancelled. Sent through KeenVector.', to: 'journey' },
   { t: 'Couriers', s: 'Compare couriers and book one from the order, with your own Shiprocket account. If a delivery fails, record the next try or the return.', to: 'connect' },
   { t: 'Returns and refunds', s: 'You accept or decline each request. Online orders refund automatically.', to: 'after' },
   { t: 'Reviews', s: 'Star ratings from signed-in customers, with a verified purchase badge.', to: 'after' },
@@ -295,7 +297,7 @@ export function useSlides(): Slide[] {
   const shop = name.trim() ? name : trade.name
   return [
     {
-      id: 'start', name: 'Start', tone: 'brand',
+      id: 'start', name: 'Start',
       body: ({ go }) => (
         <div className="dk-2">
           <div className="dk-stack">
@@ -304,12 +306,14 @@ export function useSlides(): Slide[] {
           </div>
           <div className="dk-card" aria-hidden="true">
             <div className="dk-pad"><b style={{ fontSize: 'clamp(24px,2.4vw,34px)', lineHeight: 1.1, overflowWrap: 'anywhere' }}>{shop}</b><p className="dk-muted">{trade.head}</p></div>
-            <div className="kp-ppt-cover">{trade.products.slice(0, 2).map((p) => <ArtCard key={p.name} kind={p.kind} tone={p.tone} bg={trade.bg} ratio="1 / 1" />)}</div>
+            <div className="kp-ppt-cover">{trade.products.slice(0, 2).map((p) => <Photo key={p.name} id={p.photo} alt={p.name} />)}</div>
           </div>
         </div>
       )
     },
     { id: 'change', name: 'Before and after', body: () => <Change /> },
+    { id: 'journey', name: 'One order', body: ({ active }) => <OrderStory active={active} /> },
+    { id: 'trades', name: 'Every kind of shop', body: ({ active }) => <TradeStreet key={tradeId} active={active} trade={tradeId} /> },
     { id: 'store', name: 'Your store', body: () => <Store key={tradeId} shop={name || trade.name} trade={trade} setName={setName} /> },
     { id: 'app', name: 'Your Android app', body: ({ active }) => <StoreApp key={tradeId} shop={shop} trade={trade} active={active} /> },
     {
@@ -345,9 +349,10 @@ export function useSlides(): Slide[] {
       )
     },
     {
-      id: 'begin', name: 'Open your store', tone: 'brand',
-      body: ({ go }) => (
-        <>
+      id: 'begin', name: 'Open your store',
+      body: ({ go, active }) => (
+        <div className="dk-2 dk-even">
+          <div className="dk-stack">
           <div className="dk-head"><h2>{name.trim() ? `Open ${name.trim()} this week.` : 'Open your store this week.'}</h2><p>Bring your product photos, prices and a phone number. We set it up with you, and your first 3 months are free.</p></div>
           <div className="dk-row">
             <a className="dk-btn dk-big" href={SIGNUP_URL}>Sign up</a>
@@ -355,7 +360,9 @@ export function useSlides(): Slide[] {
             <button type="button" className="dk-btn dk-big dk-quiet" onClick={() => go('start')}>Start over</button>
           </div>
           <p className="dk-lead">After the free months, {PLAN.name} is {PLAN.monthly} per month or {PLAN.yearly} per year, plus taxes. KeenVector message charges are extra. We email you before any billing starts.</p>
-        </>
+          </div>
+          <ShopStreet active={active} />
+        </div>
       )
     }
   ]
