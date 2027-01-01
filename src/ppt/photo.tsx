@@ -9,10 +9,10 @@ const IDEAS = ['Plain white background', 'Brighter, with even light', 'Straighte
 type Step = 'idle' | 'busy' | 'ready' | 'used'
 function Photo({ trade, done }: { trade: Trade; done: string[] }) {
   const has = (i: number) => done.includes(IDEAS[i])
-  const p = trade.products[0]
+  const [kind, tone] = trade.art
   return (
     <div className="kp-ppt-photo" data-plain={has(0)} style={{ filter: has(1) ? undefined : 'brightness(.7) sepia(.25)' }}>
-      <div style={{ transform: has(2) ? undefined : 'translate(9%, 4%) rotate(-11deg)', filter: has(3) ? 'drop-shadow(0 14px 10px rgb(0 0 0 / .32))' : undefined }}><ProductArt kind={p.kind} tone={p.tone} /></div>
+      <div style={{ transform: has(2) ? undefined : 'translate(9%, 4%) rotate(-11deg)', filter: has(3) ? 'drop-shadow(0 14px 10px rgb(0 0 0 / .32))' : undefined }}><ProductArt kind={kind} tone={tone} /></div>
     </div>
   )
 }

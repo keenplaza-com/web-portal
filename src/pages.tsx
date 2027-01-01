@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button, Icon } from '@keenvector/kvcl'
 import { leadsOnline } from './api'
-import { ArtCard } from './Art'
 import { DirectContact, LeadForm } from './Contact'
 import { COMING_SOON, FACTS, FAQ, FEATURES, ORDER_STEPS, PLAN, PLAN_KEENVECTOR, PLAN_STORE, STEPS, USE_CASES } from './content'
 import { FEATURE_PAGES } from './features'
@@ -142,7 +141,7 @@ export function HomePage() {
             Each business gets its own address, colours and home page. The same engine runs underneath, so stock, orders and payments always agree. Try it with your own name.
           </p>
           <StoreLive />
-          <p className="mt-5 text-sm text-white/55">Example products, drawn for this page. Nothing you type here is saved or sent.</p>
+          <p className="mt-5 text-sm text-white/55">Example products and prices. Nothing you type here is saved or sent.</p>
         </div>
       </section>
 

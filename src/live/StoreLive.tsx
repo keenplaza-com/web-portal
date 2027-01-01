@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { Icon } from '@keenvector/kvcl'
-import { ArtCard, type Kind, type Tone } from '../Art'
+import { Photo, type PhotoId } from '../Photo'
 import { useSteps } from './useSteps'
 
 // Home: a small store the visitor can make their own. Until they touch it, it walks through three examples.
-type Item = { name: string; kind: Kind; tone: Tone; price: number }
+type Item = { name: string; photo: PhotoId; price: number }
 const TRADES: { label: string; head: string; items: Item[] }[] = [
-  { label: 'Fashion', head: 'The monsoon edit.', items: [{ name: 'Rust midi dress', kind: 'dress', tone: 'terracotta', price: 1899 }, { name: 'Teal blazer', kind: 'blazer', tone: 'emerald', price: 3499 }, { name: 'Canvas tote', kind: 'tote', tone: 'sand', price: 799 }] },
-  { label: 'Home', head: 'Warm light for every room.', items: [{ name: 'Brass table lamp', kind: 'lamp', tone: 'sand', price: 1499 }, { name: 'Clay vase', kind: 'vase', tone: 'terracotta', price: 649 }, { name: 'Jute basket', kind: 'tote', tone: 'cream', price: 549 }] },
-  { label: 'Shoes', head: 'Built to walk all day.', items: [{ name: 'Violet court shoe', kind: 'sneaker', tone: 'teal', price: 2299 }, { name: 'Sage runner', kind: 'sneaker', tone: 'emerald', price: 2799 }, { name: 'Steel watch', kind: 'watch', tone: 'charcoal', price: 4999 }] }
+  { label: 'Fashion', head: 'The monsoon edit.', items: [{ name: 'Sleeveless dress', photo: 'dress', price: 1899 }, { name: 'Linen blazer', photo: 'blazer', price: 3499 }, { name: 'Canvas tote', photo: 'tote', price: 799 }] },
+  { label: 'Home', head: 'Warm light for every room.', items: [{ name: 'Brass table lamp', photo: 'table-lamp', price: 1499 }, { name: 'Clay vase', photo: 'clay-vase', price: 649 }, { name: 'Ring vase', photo: 'tall-vase', price: 549 }] },
+  { label: 'Shoes', head: 'Built to walk all day.', items: [{ name: 'Canvas court shoe', photo: 'canvas-shoe', price: 2299 }, { name: 'Leather loafer', photo: 'loafer', price: 2799 }, { name: 'Platform sandal', photo: 'sandal', price: 1999 }] }
 ]
 const COLOURS = [
   { name: 'Rust', accent: '#A8492A', bg: '#F2E1D8' },
@@ -83,7 +83,7 @@ export function StoreLive() {
           <ul className="m-0 mt-4 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 sm:gap-4">
             {trade.items.map((p, i) => (
               <li key={p.name} className={`grid content-between rounded-xl bg-white p-3 ${i === 2 ? 'max-sm:hidden' : ''}`}>
-                <ArtCard kind={p.kind} tone={p.tone} bg={colour.bg} ratio="1 / 1" className="!rounded-lg" />
+                <Photo id={p.photo} alt={p.name} />
                 <div className="mt-3">
                   <span className="block truncate text-[15px]">{p.name}</span>
                   <b className="block text-[18px]">{rupees(p.price)}</b>

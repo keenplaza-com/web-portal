@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { HeroScene } from '../hero/HeroScene'
+import { SKY } from './TradesLive'
 import { useMedia } from './useSteps'
 
 // Home: one online order from start to finish, beside the 3D scene in hero/godownScene.ts. Only what the product
 // does: the order, the count and "delivered" are there when a screen is next opened or looked at.
 // KeenPlaza has no delivery OTP of its own: it is the courier's, and the words must keep saying so.
-const STEPS = [
+export const STEPS = [
   { title: 'She orders from home', text: 'Your store shows the kurta in her size, in stock. She pays on her phone.' },
   { title: 'The order reaches you', text: 'It is in your KeenPlaza admin, already paid, and your stock drops from 12 to 11. She gets a WhatsApp message that it is confirmed.' },
   { title: 'Your godown packs it', text: 'Your team member packs the kurta and marks it packed. The rider collects it.' },
@@ -20,7 +21,7 @@ export function GodownLive() {
   const [picked, setPicked] = useState<{ n: number }>()
   return (
     <div className="mt-8">
-      <HeroScene name="godown" picked={picked} onStep={setStep} className="overflow-hidden rounded-[24px] bg-linear-to-b from-[#9DBBE3] to-[#F6E4D2]" />
+      <HeroScene name="godown" picked={picked} onStep={setStep} className={`overflow-hidden rounded-[24px] ${SKY}`} />
       <h2 className="kp-heading m-0 mt-7 text-[clamp(26px,2.6vw,36px)] leading-tight">One order, from her phone to her door.</h2>
       <ol className="m-0 mt-5 grid list-none gap-1 p-0 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-7 xl:grid-cols-6">
         {STEPS.map((s, i) => {
